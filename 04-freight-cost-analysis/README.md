@@ -10,26 +10,26 @@
 Read in this order, from the big picture down to the code:
 
 1. **This README**: the question and the main findings.
-2. [`reports/executive-summary.md`](reports/executive-summary.md): the story and the recommendation on one page.
-3. [`dashboards/freight_dashboard.html`](dashboards/freight_dashboard.html): the key numbers as charts (download and open in a browser).
-4. [`reports/01-plan.md`](reports/01-plan.md): the question, the rules, and the reasoning behind each choice.
-5. [`reports/02-analyze.md`](reports/02-analyze.md): data cleaning, median rates, and the mode, vendor, and country comparisons.
-6. [`reports/03-construct.md`](reports/03-construct.md): the regression.
-7. [`reports/04-execute.md`](reports/04-execute.md): the savings what-if.
-8. [`reports/business-report.md`](reports/business-report.md): the full write-up.
-9. **Finish with the code** in [`src/`](src/), in order: `analyze_freight.py`, `construct_freight.py`, `execute_freight.py`.
+2. [`01-reports/05-executive-summary.md`](01-reports/05-executive-summary.md): the story and the recommendation on one page.
+3. [`02-visualizations/01-freight_dashboard.html`](02-visualizations/01-freight_dashboard.html): the key numbers as charts (download and open in a browser).
+4. [`01-reports/01-plan.md`](01-reports/01-plan.md): the question, the rules, and the reasoning behind each choice.
+5. [`01-reports/02-analyze.md`](01-reports/02-analyze.md): data cleaning, median rates, and the mode, vendor, and country comparisons.
+6. [`01-reports/03-construct.md`](01-reports/03-construct.md): the regression.
+7. [`01-reports/04-execute.md`](01-reports/04-execute.md): the savings what-if.
+8. [`01-reports/06-business-report.md`](01-reports/06-business-report.md): the full write-up.
+9. **Finish with the code** in [`04-src/`](04-src/), in order: `01-analyze_freight.py`, `02-construct_freight.py`, `03-execute_freight.py`.
 
 ## Business Question
 What drives freight cost per kg / per shipment (mode, country, vendor, INCO term, weight), and where can freight spend be reduced?
 
 ## Data
-See [`data/README.md`](data/README.md) for the source, license, and file inventory.
+See [`03-data/README.md`](03-data/README.md) for the source, license, and file inventory.
 
 ## Approach (PACE: Plan, Analyze, Construct, Execute)
-- **Plan:** the question, the shipment grain, and the freight metrics we will trust. See [`reports/01-plan.md`](reports/01-plan.md).
-- **Analyze:** the raw-string gate failed, and the accepted rule (2026-09-29) is the Yes line of each ASN/DN. Median freight per kg on the weighed set, with the mean beside it, is in [`reports/02-analyze.md`](reports/02-analyze.md). No regression is fit at this stage.
-- **Construct:** OLS of log freight per kilogram on the weighed shipments that have a named mode. See [`reports/03-construct.md`](reports/03-construct.md). No savings scenario at this stage.
-- **Execute:** the heavy-air what-if, the recommendation, and the Tableau status are in [`reports/04-execute.md`](reports/04-execute.md). The one-page write-up is [`reports/executive-summary.md`](reports/executive-summary.md), and the longer one is [`reports/business-report.md`](reports/business-report.md). Tableau Public was not published.
+- **Plan:** the question, the shipment grain, and the freight metrics we will trust. See [`01-reports/01-plan.md`](01-reports/01-plan.md).
+- **Analyze:** the raw-string gate failed, and the accepted rule (2026-09-29) is the Yes line of each ASN/DN. Median freight per kg on the weighed set, with the mean beside it, is in [`01-reports/02-analyze.md`](01-reports/02-analyze.md). No regression is fit at this stage.
+- **Construct:** OLS of log freight per kilogram on the weighed shipments that have a named mode. See [`01-reports/03-construct.md`](01-reports/03-construct.md). No savings scenario at this stage.
+- **Execute:** the heavy-air what-if, the recommendation, and the Tableau status are in [`01-reports/04-execute.md`](01-reports/04-execute.md). The one-page write-up is [`01-reports/05-executive-summary.md`](01-reports/05-executive-summary.md), and the longer one is [`01-reports/06-business-report.md`](01-reports/06-business-report.md). Tableau Public was not published.
 
 ## Key Findings
 - On the weighed set, median freight per kg is $7.26 (n = 6,174), against a mean of $38.93. Air's weighed median is $10.02 (n = 4,096), compared with truck at $2.50 and ocean at $1.68.
@@ -43,11 +43,11 @@ Use the median rate, not the mean, to describe a typical shipment, and challenge
 Not a booked saving. This is an upper-bound what-if only: $25.8 million if every one of 1,477 heavy air notes had moved at the observed heavy-truck median of $1.53 per kg, or $6.45 million at a 25 percent share of that gap. Prices are historical, delivered to client 2006-05-02 through 2015-09-14, and included-in-price and invoiced-separately freight are not in the figure.
 
 ## Tools
-Python (pandas, statsmodels) and SQL for the Analyze rate checks. The openable stand-in is [dashboards/freight_dashboard.html](dashboards/freight_dashboard.html). Tableau Public is still not published; the extract is dashboards/shipment_weighed.csv (6,174 weighed shipments).
+Python (pandas, statsmodels) and SQL for the Analyze rate checks. The openable stand-in is [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html). Tableau Public is still not published; the extract is 02-visualizations/42-shipment_weighed.csv (6,174 weighed shipments).
 
 ## How to Reproduce
-1. Download the raw data into `data/raw/` (see `data/README.md`). The project copy is already on disk and stays git-ignored.
-2. Run the scripts in `src/` in order (`analyze_freight.py`, `construct_freight.py`, `execute_freight.py`); the SQL checks are in `sql/`.
-3. The Execute scenario is `python src/execute_freight.py` from this folder, or `python 04-freight-cost-analysis/src/execute_freight.py` from the repo root.
-4. Processed outputs go to `data/processed/`; charts to `images/`; dashboards to `dashboards/`; write-ups to `reports/`.
-5. Open [`dashboards/freight_dashboard.html`](dashboards/freight_dashboard.html) in a browser. That HTML is the openable stand-in; Tableau Public is still not published.
+1. Download the raw data into `03-data/01-raw/` (see `03-data/README.md`). The project copy is already on disk and stays git-ignored.
+2. Run the scripts in `04-src/` in order (`01-analyze_freight.py`, `02-construct_freight.py`, `03-execute_freight.py`); the SQL checks are in `05-sql/`.
+3. The Execute scenario is `python 04-src/03-execute_freight.py` from this folder, or `python 04-freight-cost-analysis/04-src/03-execute_freight.py` from the repo root.
+4. Processed outputs go to `03-data/02-processed/`; charts to `02-visualizations/`; dashboards to `02-visualizations/`; write-ups to `01-reports/`.
+5. Open [`02-visualizations/01-freight_dashboard.html`](02-visualizations/01-freight_dashboard.html) in a browser. That HTML is the openable stand-in; Tableau Public is still not published.

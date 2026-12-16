@@ -15,12 +15,12 @@ Consistency is not a cosmetic choice here. Every project shares the same layout,
 ```
 NN-project/
 ├── README.md          # executive summary (PACE)
-├── data/
+├── 03-data/
 │   ├── README.md      # source, license, download date, file list, row counts
-│   ├── raw/           # original downloads (git-ignored — see data/README.md to re-download)
+│   ├── raw/           # original downloads (git-ignored — see 03-data/README.md to re-download)
 │   └── processed/     # cleaned / derived data
-├── notebooks/  sql/  src/  reports/  dashboards/  images/
+├── notebooks/  05-sql/  04-src/  01-reports/  02-visualizations/  02-visualizations/
 ```
 
 ## Reproducing
-Raw data is not committed, and the reason is mundane: the files are simply too large for the repository. That said, nothing is left to guesswork. Each `data/README.md` records the exact source URL and the download command, which means that every result in this portfolio can be rebuilt from the original source — and checked by anyone who doubts it.
+Raw data is not committed, and the reason is mundane: the files are simply too large for the repository. That said, nothing is left to guesswork. Each `03-data/README.md` records the exact source URL and the download command, which means that every result in this portfolio can be rebuilt from the original source — and checked by anyone who doubts it.

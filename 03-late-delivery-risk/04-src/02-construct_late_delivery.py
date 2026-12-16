@@ -26,7 +26,7 @@ Input (git-ignored, already on disk; this script does not copy it):
 
 Outputs under 03-late-delivery-risk/:
     03-data/02-processed/24-construct_*.csv to 39-construct_*.csv   small aggregate tables only
-    02-visualizations/04-test_auc_ap_by_model.png
+    02-visualizations/09-test_auc_ap_by_model.png
 
 No output is row-level, and names, email, password and street are never written.
 """
@@ -647,7 +647,7 @@ def save_chart(metrics: pd.DataFrame) -> None:
     ax.set_title("Test ROC AUC and average precision")
     ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
-    fig.savefig(IMG / "04-test_auc_ap_by_model.png", dpi=120)
+    fig.savefig(IMG / "09-test_auc_ap_by_model.png", dpi=120)
     plt.close(fig)
 
 
@@ -833,7 +833,7 @@ def main() -> None:
     # One tree model. A forest, not gradient boosting: the plan asked for
     # interactions a single coefficient misses, and a forest's impurity
     # importance does not need a learning rate or a tree-count search.
-    # This stage is not a tuning study and it does not add a fifth model.
+    # This is not a tuning study and it does not add a fifth model.
     # No XGBoost. The full one-hot (no dropped reference) is what the
     # importance list reads. Numeric columns stay in raw units.
     rf_pre = make_matrix(cat_lists, drop_reference=False, scale=False)

@@ -22,7 +22,7 @@ Input (git-ignored, already on disk; this script does not copy it):
 Outputs under 03-late-delivery-risk/:
     03-data/02-processed/*.csv   small aggregate tables only
     02-visualizations/02-late_rate_by_shipping_mode.png
-    02-visualizations/03-real_days_by_shipping_mode.png
+    02-visualizations/06-real_days_by_shipping_mode.png
 
 No output is row-level, and names, email, password and street are never written.
 """
@@ -209,7 +209,7 @@ def order_constancy(df: pd.DataFrame) -> pd.DataFrame:
     """Whether the shipping outcome is one fact per order or one per line.
 
     The flag is stored on the line. If two lines on the same Order Id
-    disagreed, an order-level late rate would need a rule this stage does
+    disagreed, an order-level late rate would need a rule the analysis does
     not invent. nunique > 1 is that disagreement.
     """
     nunique = df.groupby("Order Id")[list(WITHIN_ORDER_COLUMNS)].nunique()
@@ -815,7 +815,7 @@ def save_charts(by_mode: pd.DataFrame, days: pd.DataFrame, overall_rate: float) 
     ax.set_title("Actual shipping days by mode, non-canceled lines")
     ax.legend(frameon=False, ncol=2)
     fig.tight_layout()
-    fig.savefig(IMG / "03-real_days_by_shipping_mode.png", dpi=120)
+    fig.savefig(IMG / "06-real_days_by_shipping_mode.png", dpi=120)
     plt.close(fig)
 
 

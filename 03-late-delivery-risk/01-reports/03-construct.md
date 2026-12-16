@@ -1,8 +1,8 @@
 # Construct: late delivery risk (DataCo)
 
-PACE stage: **Construct**. On 34,272 held-out order lines, a rule that knows nothing but the shipping mode reaches a test ROC AUC of about 0.738, and neither a logistic regression nor a random forest beats it; this page shows the fits, the scores and why the gap runs the way it does. It fits two baselines and two models and scores them on held-out orders. It picks no operating threshold.
+On 34,272 held-out order lines, a rule that knows nothing but the shipping mode reaches a test ROC AUC of about 0.738, and neither a logistic regression nor a random forest beats it. This page shows the fits, the scores and why the gap runs the way it does. It fits two baselines and two models and scores them on held-out orders. It picks no operating threshold.
 
-Every figure comes from one run of `04-src/02-construct_late_delivery.py` on the local raw file (Latin-1). The metric tables are the `construct` files in [03-data/02-processed/](../03-data/02-processed/), numbered 24 to 39, and the chart is [04-test_auc_ap_by_model.png](../02-visualizations/04-test_auc_ap_by_model.png). The raw CSV stays git-ignored, no row-level prediction file was written, and no personal data value appears in `03-data/02-processed/`.
+Every figure comes from one run of `04-src/02-construct_late_delivery.py` on the local raw file (Latin-1). The metric tables are the `construct` files in [03-data/02-processed/](../03-data/02-processed/), numbered 24 to 39, and the chart is [09-test_auc_ap_by_model.png](../02-visualizations/09-test_auc_ap_by_model.png). The raw CSV stays git-ignored, no row-level prediction file was written, and no personal data value appears in `03-data/02-processed/`.
 
 ## What I built
 
@@ -15,7 +15,7 @@ The population is the one Analyze locked, every line whose `Delivery Status` is 
 | Logistic regression | scikit-learn 1.9.1, L2 (`l1_ratio` 0), `C` 1.0, `lbfgs`. Converged in 26 iterations (cap 2,000). |
 | Random forest | 200 trees, `min_samples_leaf` 50, `max_features` sqrt, `random_state` 42, one process. |
 
-I fit one tree model and ran no search. A forest was chosen over gradient boosting because the plan asked for the interactions a single coefficient misses, and a forest's impurity importance needs neither a learning rate nor a search over the number of trees. This stage is not a tuning study.
+I fit one tree model and ran no search. A forest was chosen over gradient boosting because the plan asked for the interactions a single coefficient misses, and a forest's impurity importance needs neither a learning rate nor a search over the number of trees. This is not a tuning study.
 
 These are the outputs.
 
@@ -38,7 +38,7 @@ These are the outputs.
 | `03-data/02-processed/37-construct_cardinality_kpi.csv` | Distinct levels on the 172,765 lines, and the keep-or-drop decision |
 | `03-data/02-processed/38-construct_electronics_departments.csv` | The one category name that sits in two departments |
 | `03-data/02-processed/39-construct_run.csv` | Library version and the fixed settings |
-| `02-visualizations/04-test_auc_ap_by_model.png` | Test ROC AUC and average precision for the four models |
+| `02-visualizations/09-test_auc_ap_by_model.png` | Test ROC AUC and average precision for the four models |
 
 ## Why these features, and why the others are out
 
@@ -136,7 +136,7 @@ Accuracy is not computed, because a rule that flags every line is right on 19,72
 
 | Model | ROC AUC | Average precision | Late recall at 0.5 | Late lines caught at 0.5 | Late recall at the training rate | Late lines caught in the top 19,613 |
 |---|---:|---:|---:|---:|---:|---:|
-| Majority baseline | 0.50 | 0.57 | 100% | 19,722 of 19,722 | 57.6% | 11,358 of 19,722 |
+| Majority baseline | 0.50 | 0.58 | 100% | 19,722 of 19,722 | 57.6% | 11,358 of 19,722 |
 | Shipping mode baseline | 0.74 | 0.78 | 53.6% | 10,580 of 19,722 | 70.1% | 13,828 of 19,722 |
 | Logistic regression | 0.74 | 0.83 | 53.9% | 10,626 of 19,722 | 69.9% | 13,790 of 19,722 |
 | Random forest | 0.73 | 0.83 | 56.1% | 11,070 of 19,722 | 69.8% | 13,762 of 19,722 |
@@ -173,7 +173,7 @@ Where the flag still varies, the mode baseline has a single score, so its within
 | Model | Mode | Test lines | Late lines | ROC AUC | Recall at 0.5 | Caught at 0.5 | Recall in the global top 19,613 | Caught in that top slice |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Logistic | Second Class | 6,735 | 5,317 | 0.47 | 1.0 | 5,317 / 5,317 | 1.0 | 5,317 / 5,317 |
-| Logistic | Same Day | 1,862 | 916 | 0.48 | 0.05 | 46 / 916 | 1.0 | 916 / 916 |
+| Logistic | Same Day | 1,862 | 916 | 0.49 | 0.05 | 46 / 916 | 1.0 | 916 / 916 |
 | Logistic | Standard Class | 20,412 | 8,226 | 0.50 | 0.0 | 0 / 8,226 | 0.28 | 2,294 / 8,226 |
 | Forest | Second Class | 6,735 | 5,317 | 0.47 | 1.0 | 5,317 / 5,317 | 1.0 | 5,317 / 5,317 |
 | Forest | Same Day | 1,862 | 916 | 0.51 | 0.54 | 490 / 916 | 0.99 | 910 / 916 |
@@ -184,7 +184,7 @@ Where the flag still varies, the mode baseline has a single score, so its within
 
 Both the logistic model and the forest fall below 0.5 inside Second Class and Standard Class, and the forest's Same Day AUC of about 0.505 on 1,862 lines, the only one above one half, is not a ranking a watchlist can use.
 
-![Test ROC AUC inside each mode](../02-visualizations/07-auc_inside_each_mode.png)
+![Test ROC AUC inside each mode](../02-visualizations/04-auc_inside_each_mode.png)
 
 The recall gap at 0.5 is a threshold artifact, not a better ranking. The mode baseline scores Same Day at its training rate of about 47.6%, below 0.5, so none of the 1,862 Same Day test lines is flagged. The logistic model flags 96 of them, 46 late, and that is its entire gain at 0.5: 46 more late lines against 50 more on-time lines flagged. The forest's mean score on Same Day test lines is about 0.501, just above 0.5, so it flags 1,012 Same Day lines, 490 of them late, paid for with 522 more on-time lines. Nobody flags Standard Class at 0.5. Moving Same Day from about 0.476 to about 0.501 does not mean the forest knows which Same Day lines will be late, and its AUC inside Same Day says plainly that it does not.
 
@@ -207,7 +207,7 @@ Odds ratios are the exponential of the coefficient; mode rows are measured again
 | Order Item Quantity | per training SD | -0.00 | 1.00 |
 | Order Item Product Price | per training SD | -0.00 | 1.00 |
 
-First Class is the model. Its coefficient is about 26 times the size of Canada's, the largest that is not a shipping mode, while the three numeric coefficients are noise beside a mode switch, with an odds ratio of about 0.994 for a one standard deviation change in discount. The interview question was whether the logistic model merely rediscovers First Class. It does.
+First Class is the model. Its coefficient is about 26 times the size of Canada's, the largest that is not a shipping mode, while the three numeric coefficients are noise beside a mode switch, with an odds ratio of about 0.994 for a one standard deviation change in discount. The question worth asking was whether the logistic model merely rediscovers First Class. It does.
 
 Canada's sign matches the scorecard, given that Analyze found Canada has the lowest regional late rate on 907 lines, and this fit never saw the test labels. That said, the coefficient is small beside the mode, and the within-mode AUC above shows that region does not rank the lines the mode leaves undecided; it justifies no regional program.
 
@@ -244,7 +244,7 @@ This is the same importance summed back to the original field.
 
 Summing dummies favors a field with more levels, because impurity can be spent across more cuts; yet category, with 50 levels, ranks only sixth at under 1%, while shipping mode, with 4 levels, ranks first at about 93%. The bias toward many levels does not create that gap. The tree simply is the mode.
 
-![Forest importance by field](../02-visualizations/08-forest_importance_by_field.png)
+![Forest importance by field](../02-visualizations/05-forest_importance_by_field.png)
 
 ## Confusion at 0.5 is not the decision
 
@@ -261,7 +261,9 @@ The rows add up to 34,272. The mode baseline's 11,998 flagged lines are First Cl
 
 ## What the chart shows
 
-The bars in the chart at the top of this page show the test scores from the table above, rounded to three decimals so that they fit. The mode baseline's orange bar is the tied-score average precision, 0.783, not the shuffled 0.833; a reader who stops at the chart would conclude that the models won on average precision, which they did not once the tie is treated consistently. The blue bars are the comparison that does not depend on that convention, and there the mode baseline has the highest ROC AUC of the four.
+![Test ROC AUC and average precision by model](../02-visualizations/09-test_auc_ap_by_model.png)
+
+The bars in the chart above show the test scores from the table above, rounded to three decimals so that they fit. The mode baseline's orange bar is the tied-score average precision, 0.783, not the shuffled 0.833; a reader who stops at the chart would conclude that the models won on average precision, which they did not once the tie is treated consistently. The blue bars are the comparison that does not depend on that convention, and there the mode baseline has the highest ROC AUC of the four.
 
 ## What this page does not claim
 

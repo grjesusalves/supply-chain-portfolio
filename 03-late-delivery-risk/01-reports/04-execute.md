@@ -1,6 +1,6 @@
 # Execute: late delivery risk (DataCo)
 
-PACE stage: **Execute**. Every one of the 26,513 First Class lines in this file arrived late, and no model trained on the other fields ranked late orders better than the shipping mode alone; this page turns those two facts into a decision a hiring manager can read in two minutes. It refits no model and picks no threshold, because the rates come from the Analyze scorecard and the model scores from the Construct holdout, used exactly as they came out.
+Every one of the 26,513 First Class lines in this file arrived late, and no model trained on the other fields ranked late orders better than the shipping mode alone; this page turns those two facts into a decision a busy reader can take in two minutes. It refits no model and picks no threshold, because the rates come from the Analyze scorecard and the model scores from the Construct holdout, used exactly as they came out.
 
 ## What I deliver
 
@@ -31,7 +31,7 @@ Once the mode is fixed, region does not move the rate. First Class is late in al
 
 The models lost to the mode rule. On held-out orders, with **19,722** late lines out of **34,272**, test ROC AUC is about **0.738** for the shipping mode baseline, **0.736** for the logistic regression and **0.735** for the random forest. When each rule flags the same share of lines, 19,613 of 34,272, the mode catches **13,828** late lines, the logistic model **13,790** and the forest **13,762**. Shipping mode carries about **93%** of the forest's impurity importance, category under 1%.
 
-![Test AUC and average precision by model](../02-visualizations/04-test_auc_ap_by_model.png)
+![Test AUC and average precision by model](../02-visualizations/09-test_auc_ap_by_model.png)
 
 ## Recommendation
 

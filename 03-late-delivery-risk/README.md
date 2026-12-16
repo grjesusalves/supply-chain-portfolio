@@ -8,16 +8,16 @@ Of 172,765 DataCo order lines that were a real delivery attempt, 98,977 arrived 
 
 ## Start here
 
-The files are numbered in reading order, which is also the order in which the work was done.
+The reports are numbered in the order the work was done, and the list below follows those numbers. A reader in a hurry can open the [executive summary](01-reports/05-executive-summary.md) alone, since it stands on its own.
 
 1. This README, which gives the question and the result.
-2. The [executive summary](01-reports/05-executive-summary.md), one page for a manager.
-3. The [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/03-late-delivery-risk/), which switches markets and sorts the region and category tables.
-4. [01-reports/01-plan.md](01-reports/01-plan.md), which defines 'late', fixes the KPI formulas and decides what the model may see.
-5. [01-reports/02-analyze.md](01-reports/02-analyze.md), the label checks and the scorecard by mode, region, market and category.
-6. [01-reports/03-construct.md](01-reports/03-construct.md), the order-level split, the two baselines, the two models and why they lost.
-7. [01-reports/04-execute.md](01-reports/04-execute.md) and the [business report](01-reports/06-business-report.md), which carry the recommendation.
-8. [02-visualizations/](02-visualizations/README.md), every chart in one place.
+2. [01-reports/01-plan.md](01-reports/01-plan.md), which defines 'late', fixes the KPI formulas and decides what the model may see.
+3. [01-reports/02-analyze.md](01-reports/02-analyze.md), the label checks and the scorecard by mode, region, market and category.
+4. [01-reports/03-construct.md](01-reports/03-construct.md), the order-level split, the two baselines, the two models and why they lost.
+5. [01-reports/04-execute.md](01-reports/04-execute.md), the decision and what was deliberately left undone.
+6. [01-reports/05-executive-summary.md](01-reports/05-executive-summary.md), one page for a manager.
+7. [01-reports/06-business-report.md](01-reports/06-business-report.md), the longer version for a fulfillment lead.
+8. [02-visualizations/](02-visualizations/README.md), the dashboard (file 01) and every chart in one place, together with the [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/03-late-delivery-risk/), which switches markets and sorts the region and category tables.
 9. [03-data/README.md](03-data/README.md), where the data came from and where the download goes.
 10. The code in [04-src/](04-src/), numbered in the order it runs, and the KPI queries in [05-sql/01-kpi_late_delivery.sql](05-sql/01-kpi_late_delivery.sql).
 
@@ -39,11 +39,11 @@ The files in [03-data/02-processed/](03-data/02-processed/) are small aggregate 
 
 **Analyze** ([02-analyze.md](01-reports/02-analyze.md)) confirms that the flag equals real days greater than scheduled days on every non-canceled line, shows that scheduled days are merely the shipping mode written as a number, and builds the scorecard, in which the mode gap dwarfs every regional, market and category gap.
 
-![Late rate by mode inside each market](02-visualizations/05-late_rate_by_mode_and_market.png)
+![Late rate by mode inside each market](02-visualizations/03-late_rate_by_mode_and_market.png)
 
 **Construct** ([03-construct.md](01-reports/03-construct.md)) splits by order, so that no order sits in both sets, and then scores a majority baseline, a shipping mode baseline, a logistic regression and a random forest. Neither model beats the mode, and inside the modes where lateness still varies, both rank at or below a coin flip.
 
-![Test ROC AUC inside each mode](02-visualizations/07-auc_inside_each_mode.png)
+![Test ROC AUC inside each mode](02-visualizations/04-auc_inside_each_mode.png)
 
 **Execute** ([04-execute.md](01-reports/04-execute.md) and the [business report](01-reports/06-business-report.md)) turns that into a recommendation for a fulfillment lead, and the [dashboard](https://grjesusalves.github.io/supply-chain-portfolio/03-late-delivery-risk/) shows the scorecard in a browser.
 
@@ -51,7 +51,7 @@ The files in [03-data/02-processed/](03-data/02-processed/) are small aggregate 
 
 First Class fails structurally, not occasionally, in every region and every market. Standard Class, by contrast, has both the most late lines (41,023) and the lowest late rate, about 39.8%. Whatever signal region, category or price carry, the mode has already captured it: the forest places about 93% of its importance on the shipping mode and under 1% on category.
 
-![Forest importance by field](02-visualizations/08-forest_importance_by_field.png)
+![Forest importance by field](02-visualizations/05-forest_importance_by_field.png)
 
 ## Recommendation and impact
 

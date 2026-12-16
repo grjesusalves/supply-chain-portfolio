@@ -12,4 +12,4 @@ The files go in `03-data/01-raw/`, which is git-ignored, because together they w
 | `DescriptionDataCoSupplyChain.csv` | 3.4 KB | 52 | 2 | utf-8 |
 | `tokenized_access_logs.csv` | 95.4 MB | 469,977 | 8 | utf-8 |
 
-Everything the scripts write goes to [02-processed/](02-processed/), numbered in the order the scripts write it. Those files are aggregates only; no row-level or personal data is committed.
+Everything the scripts write goes to [02-processed/](02-processed/), numbered in the order the scripts write it, not the order in which the reports cite it, so a report may mention file 05 before file 03. Files 01 to 23 come from `04-src/01-analyze_late_delivery.py`, files 24 to 39 from `04-src/02-construct_late_delivery.py`, and file 40, the mode scorecard the dashboard reads, from `04-src/03-make_charts.py`. Those files are aggregates only; no row-level or personal data is committed.

@@ -3,7 +3,8 @@
 The script neither refits a model nor rereads the raw file. It reads only the
 tables that 01-analyze_late_delivery.py and 02-construct_late_delivery.py
 already wrote to 03-data/02-processed, so every bar and dot is a number that
-can be looked up there.
+can be looked up there. It also writes 40-mode_scorecard.csv, a restatement of
+three of those tables in the shape the dashboard and chart 09 read.
 
 Run it from anywhere: python 04-src/03-make_charts.py
 """
@@ -52,7 +53,7 @@ def mode_by_market() -> None:
     ax.set_title("Inside each mode the five markets barely separate")
     ax.legend(frameon=False, ncol=5, fontsize=8, loc="upper right")
     tidy(ax)
-    save(fig, "05-late_rate_by_mode_and_market.png")
+    save(fig, "03-late_rate_by_mode_and_market.png")
 
 
 def region_vs_mix() -> None:
@@ -72,7 +73,7 @@ def region_vs_mix() -> None:
     ax.set_title("Most regions sit on the rate their mode mix implies\n(dot size is lines)")
     ax.legend(frameon=False, loc="upper left")
     tidy(ax)
-    save(fig, "06-region_rate_vs_mode_mix.png")
+    save(fig, "07-region_rate_vs_mode_mix.png")
 
 
 def auc_inside_modes() -> None:
@@ -98,7 +99,7 @@ def auc_inside_modes() -> None:
     ax.set_title("Inside the modes that vary, neither model ranks late lines")
     ax.legend(frameon=False, fontsize=8)
     tidy(ax)
-    save(fig, "07-auc_inside_each_mode.png")
+    save(fig, "04-auc_inside_each_mode.png")
 
 
 def importance_by_field() -> None:
@@ -112,7 +113,7 @@ def importance_by_field() -> None:
     ax.set_xlabel("Share of the forest's impurity importance, %")
     ax.set_title("The forest is the shipping mode")
     tidy(ax)
-    save(fig, "08-forest_importance_by_field.png")
+    save(fig, "05-forest_importance_by_field.png")
 
 
 def category_rate_vs_lines() -> None:
@@ -121,7 +122,7 @@ def category_rate_vs_lines() -> None:
     overall = pd.read_csv(PROC / "40-mode_scorecard.csv").iloc[0]["late_rate"]
     fig, ax = plt.subplots(figsize=(8, 4.8))
     ax.scatter(t["lines"], t["late_rate"] * 100, color=BLUE, alpha=0.75)
-    ax.axhline(overall * 100, color=GREY, ls="--", lw=1, label=f"All lines, {overall * 100:.1f}%")
+    ax.axhline(overall * 100, color=GREY, ls="--", lw=1, label=f"All non-canceled lines, {overall * 100:.1f}%")
     for name in ["Golf Bags & Carts", "Men's Golf Clubs", "Cleats", "Fan Shop"]:
         r = t[t["Category Name"].str.strip() == name]
         if len(r):
@@ -133,16 +134,47 @@ def category_rate_vs_lines() -> None:
     ax.set_title("The extreme category rates sit on the smallest categories")
     ax.legend(frameon=False)
     tidy(ax)
-    save(fig, "09-category_rate_vs_lines.png")
+    save(fig, "08-category_rate_vs_lines.png")
+
+
+def write_mode_scorecard() -> None:
+    """Write 40-mode_scorecard.csv, the table the dashboard and chart 09 read.
+
+    It restates numbers already in 04-kpi_overall.csv (the non-canceled row),
+    06-late_rate_by_shipping_mode.csv and 15-scheduled_days_by_shipping_mode.csv:
+    one row for all non-canceled lines, then one row per shipping mode, with
+    the median real days and the scheduled days beside the late rate.
+    """
+    k = pd.read_csv(PROC / "04-kpi_overall.csv")
+    k = k[k["population"] == "kpi_non_canceled_lines"].iloc[0]
+    m = pd.read_csv(PROC / "06-late_rate_by_shipping_mode.csv")
+    s = pd.read_csv(PROC / "15-scheduled_days_by_shipping_mode.csv")
+    sched = dict(zip(s["Shipping Mode"], s["Days for shipment (scheduled)"]))
+    rows = [{
+        "shipping_mode": "All non-canceled", "lines": k["lines"], "late_lines": k["late_lines"],
+        "on_time_lines": k["on_time_lines"], "late_rate": k["late_rate"], "median_slip": k["median_slip"],
+        "median_real_days": k["median_lead"], "scheduled_days": None,
+    }]
+    for _, r in m.iterrows():
+        rows.append({
+            "shipping_mode": r["Shipping Mode"], "lines": r["lines"], "late_lines": r["late_lines"],
+            "on_time_lines": r["on_time_lines"], "late_rate": r["late_rate"], "median_slip": r["median_slip"],
+            "median_real_days": r["median_lead"], "scheduled_days": sched[r["Shipping Mode"]],
+        })
+    out = pd.DataFrame(rows)
+    for col in ["lines", "late_lines", "on_time_lines", "median_slip", "median_real_days", "scheduled_days"]:
+        out[col] = out[col].astype("Int64")
+    out.to_csv(PROC / "40-mode_scorecard.csv", index=False)
 
 
 def main() -> None:
+    write_mode_scorecard()
     mode_by_market()
     region_vs_mix()
     auc_inside_modes()
     importance_by_field()
     category_rate_vs_lines()
-    print("Wrote charts 05 to 09 to", VIS)
+    print("Wrote charts 03, 04, 05, 07 and 08 to", VIS)
 
 
 if __name__ == "__main__":

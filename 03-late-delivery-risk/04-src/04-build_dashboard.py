@@ -153,7 +153,7 @@ def main() -> None:
     <div class="card"><div class="k">Late rate</div><div class="v high">{late / lines * 100:.1f}%</div><div class="s">{late:,} of {lines:,} non-canceled lines.</div></div>
     <div class="card"><div class="k">On-time rate</div><div class="v">{on_time / lines * 100:.1f}%</div><div class="s">{on_time:,} lines arrived on time or early.</div></div>
     <div class="card"><div class="k">First Class</div><div class="v high">{fc.late_rate * 100:.0f}% late</div><div class="s">It promises {int(fc.scheduled_days)} day and takes {int(fc.median_real_days)} on every line.</div></div>
-    <div class="card"><div class="k">Classifier</div><div class="v">Don't deploy</div><div class="s">Test ROC AUC {auc['shipping_mode_baseline']:.3f} for the mode rule, {auc['logistic_regression']:.3f} logistic, {auc['random_forest']:.3f} forest.</div></div>
+    <div class="card"><div class="k">Classifier</div><div class="v">Do not deploy</div><div class="s">Test ROC AUC {auc['shipping_mode_baseline']:.3f} for the mode rule, {auc['logistic_regression']:.3f} logistic, {auc['random_forest']:.3f} forest.</div></div>
   </div>
 
   <h2>Late rate by shipping mode</h2>

@@ -1,6 +1,6 @@
 # Analyze: late delivery risk (DataCo)
 
-PACE stage: **Analyze**. Of the 172,765 order lines that were genuinely a delivery attempt, 98,977 arrived late, and every single First Class line among them did; this page establishes those facts and asks what drives them. It checks the label, states the late rate and cuts it by shipping mode, region, market, category and department. It fits no classifier, baseline or threshold.
+Of the 172,765 order lines that were genuinely a delivery attempt, 98,977 arrived late, and every single First Class line among them did. This page establishes those facts and asks what drives them. It checks the label, states the late rate and cuts it by shipping mode, region, market, category and department. It fits no classifier, baseline or threshold.
 
 Every figure comes from `04-src/01-analyze_late_delivery.py`, run on the local raw file. The aggregate tables are in [03-data/02-processed/](../03-data/02-processed/), the same population and grouped rates are defined in [05-sql/01-kpi_late_delivery.sql](../05-sql/01-kpi_late_delivery.sql), and the charts are in [02-visualizations/](../02-visualizations/README.md). The raw CSV stays git-ignored, and no personal data value is written under `03-data/02-processed/`.
 
@@ -14,7 +14,7 @@ Ten data checks came first, and the KPIs were computed only on the population th
 |---|---|
 | File | `03-data/01-raw/DataCoSupplyChainDataset.csv` |
 | Encoding used | **latin-1** |
-| UTF-8 | Raises `UnicodeDecodeError`, so the file isn't UTF-8 |
+| UTF-8 | Raises `UnicodeDecodeError`, so the file is not UTF-8 |
 | Rows | **180,519** |
 | Columns | **53** |
 | `tokenized_access_logs.csv` | Not read |
@@ -234,7 +234,7 @@ These are computed on the 172,765 non-canceled lines.
 | Median schedule slip (real minus scheduled) | **1** |
 | Mean schedule slip | 97,698 days over 172,765 lines, about 0.57 |
 
-The line count is odd, so each median is a single middle line rather than an average of two, and the script stops if the two middle values ever differ. The median lead of 3 days describes the pooled line, not the median of any shipping mode, which are 0, 2, 4 and 4 below; a fulfillment lead who manages to '3 days, usually 1 day late' is therefore managing a mixture. The mean lead is about 3.50 against a median of 3 because the right tail of real days reaches 6, and the mean slip is about 0.57 against a median of 1 because Standard Class, the largest mode, has a mean slip just below 0 and pulls the pool down.
+The line count is odd, so each median is a single middle line rather than an average of two, and the script stops if the two middle values ever differ. The median lead of 3 days describes the pooled line, not the median of any shipping mode, which are 0, 2, 4 and 4 below; a fulfillment lead who manages to '3 days, usually 1 day late' is therefore managing a mixture. The mean lead is about 3.50 against a median of 3 because the right tail of real days reaches 6, and the mean slip is about 0.57 against a median of 1 because Standard Class, the largest mode, has a mean slip just below 0 and pulls the pool down. The pooled median, in short, hides the modes.
 
 ### Shipping mode
 
@@ -277,7 +277,7 @@ This is the day grid that produces those rates, on non-canceled lines only.
 | Standard Class | 4 | 5 | Late delivery | 1 | 1 | 20,231 |
 | Standard Class | 4 | 6 | Late delivery | 1 | 2 | 20,792 |
 
-![Actual shipping days by mode](../02-visualizations/03-real_days_by_shipping_mode.png)
+![Actual shipping days by mode](../02-visualizations/06-real_days_by_shipping_mode.png)
 
 Inside Second Class the four late day counts are 6,759, 6,759, 6,772 and 6,697, and inside Standard Class the five real day counts run from 20,231 to 20,873. The rate, in other words, is what results when real days land only on a short list of whole numbers and the promise is a single cut on that list. That is a description of these lines, not a property of any carrier outside this file.
 
@@ -305,7 +305,7 @@ Every region has a median slip of **1** and a median lead of **3**, so the media
 | Eastern Asia | 6,973 | 3,955 | 56.7% | 1 | 0.56 | 3 |
 | Central Asia | 542 | 306 | 56.5% | 1 | 0.63 | 3 |
 | Oceania | 9,733 | 5,482 | 56.3% | 1 | 0.56 | 3 |
-| Northern Europe | 9,408 | 5,292 | 56.2% | 1 | 0.54 | 3 |
+| Northern Europe | 9,408 | 5,292 | 56.3% | 1 | 0.54 | 3 |
 | Southern Africa | 1,100 | 617 | 56.1% | 1 | 0.48 | 3 |
 | Caribbean | 7,951 | 4,415 | 55.5% | 1 | 0.54 | 3 |
 | West Africa | 3,571 | 1,953 | 54.7% | 1 | 0.55 | 3 |
@@ -323,7 +323,7 @@ Market is the rollup, and its spread is narrower still.
 | LATAM | 49,309 | 28,044 | 56.9% | 1 | 0.55 | 3 |
 | Africa | 11,154 | 6,340 | 56.8% | 1 | 0.56 | 3 |
 
-The markets add up to 172,765. Europe has the highest market rate, about 57.7%, and Africa the lowest, about 56.8%, a range far smaller than the mode range from 100% to about 39.8%.
+The markets add up to 172,765. Europe has the highest market rate, about 57.7%, and Africa the lowest, about 56.8%, a range far smaller than the mode range from 100% to about 39.8%. Mode dwarfs region.
 
 ### Do region differences survive the mode mix?
 
@@ -354,7 +354,7 @@ This is a cross-tab, not a cause: the late rate by shipping mode inside each mar
 
 First Class is late on 100% of lines in all five markets. Standard Class runs only from about 39.5% in LATAM to about 40.0% in Pacific Asia, and Second Class from about 79.1% in LATAM to about 80.4% in Pacific Asia. Same Day, the smallest mode, has the widest market spread inside a mode, from about 45.4% in Pacific Asia to about 50.4% in LATAM; none of those gaps, however, resembles the gap between First Class and Standard Class.
 
-![Late rate by mode inside each market](../02-visualizations/05-late_rate_by_mode_and_market.png)
+![Late rate by mode inside each market](../02-visualizations/03-late_rate_by_mode_and_market.png)
 
 I also compared each region's late rate with the rate its own mode mix implies, that is, the sum over modes of the region's share of each mode times that mode's overall rate. Since the overall mode rate includes the region itself, this is not a held-out adjustment. `13-region_rate_vs_mode_mix.csv` has all 23 regions, and the table shows the largest gap, Canada, beside the highest-rate region and the two largest regions, so that the comparison is not drawn from the tails alone.
 
@@ -367,7 +367,7 @@ I also compared each region's late rate with the rate its own mode mix implies, 
 
 Central America sits within a tenth of a point of its mix, Western Europe about 0.7 points above and Central Africa about 2.4 points above on 1,616 lines, while Canada is about 6.5 points below on 907 lines. Canada, however, is not low because it avoids First Class, since its First Class lines are still all late; its miss against the mix shows up inside the modes.
 
-![Actual late rate against the rate implied by the mode mix](../02-visualizations/06-region_rate_vs_mode_mix.png)
+![Actual late rate against the rate implied by the mode mix](../02-visualizations/07-region_rate_vs_mode_mix.png)
 
 This is the worst region by late rate, Central Africa, by mode.
 
@@ -395,7 +395,7 @@ Once the mode is held fixed, therefore, market carries no gap that would change 
 
 The median slip is 1 for 49 of 50 categories; the exception is Men's Golf Clubs, late on 135 of 274 lines (about 49.3%) with a median slip of 0. The median lead is 3 for 42 categories and 4 for the other 8 (As Seen on  TV!, Strength Training, Kids' Golf Clubs, Video Games, DVDs, Children's Clothing, Soccer and Computers). The rate ranking is real, but volume does not line up with it. The highest rate is Golf Bags & Carts, at 42 of 61 (about 68.9%), whereas the largest categories sit on the overall rate: Cleats at about 57.4% of 23,514 lines, Men's Footwear at about 57.0% of 21,263, Women's Apparel at about 57.0% of 20,116, Indoor/Outdoor Games at about 57.2% of 18,470 and Fishing at about 57.3% of 16,595. A category manager who starts with Golf Bags is starting with 61 lines.
 
-![Category late rate against category size](../02-visualizations/09-category_rate_vs_lines.png)
+![Category late rate against category size](../02-visualizations/08-category_rate_vs_lines.png)
 
 | Category Name | Lines | Late lines | Late rate | Median slip | Median lead |
 |---|---:|---:|---:|---:|---:|
@@ -485,15 +485,15 @@ The plan allows calendar parts of the order date and forbids the shipping date i
 
 Both timestamps parse with `%m/%d/%Y %H:%M` on every row, and the script stops if any value fails that format. The calendar day gap, the date part of the shipping timestamp minus the date part of the order timestamp, equals `Days for shipping (real)` on every row, whereas a truncation to whole 24-hour periods does not: 4,657 lines show a truncated gap of 0 and real days of 1. Those lines are not a second definition of lateness; they merely show why subtracting the timestamps and taking `.days` is the wrong way to rebuild the column. `shipping date (DateOrders)` is therefore the outcome clock, not a feature, while the calendar parts of `order date (DateOrders)`, known at order time, stay allowed.
 
-## Decisions this stage locks
+## Decisions the analysis locks
 
 | Decision | Choice | Why |
 |---|---|---|
 | Target | `Late_delivery_risk` | On 172,765 non-canceled lines it matches real days greater than scheduled days with 0 disagreements, and the 4,423 disagreements are all canceled and all flagged 0. |
-| KPI population | Drop `Shipping canceled` (7,754 lines, 2,855 orders) | The flag calls every one of them on time, including 4,423 that missed the day rule, and a cancel isn't an on-time delivery. |
-| Grain | Order line | The flag doesn't vary inside an `Order Id`, and the order level sensitivity (36,048 of 62,897) isn't a second KPI. |
+| KPI population | Drop `Shipping canceled` (7,754 lines, 2,855 orders) | The flag calls every one of them on time, including 4,423 that missed the day rule, and a cancel is not an on-time delivery. |
+| Grain | Order line | The flag does not vary inside an `Order Id`, and the order level sensitivity (36,048 of 62,897) is not a second KPI. |
 | Scheduled days | Same fact as `Shipping Mode` | They map one to one (0, 1, 2 and 4), so a model uses one column and not both. |
 | Shipping date | Outcome field | The calendar day gap equals real days on all 180,519 rows. |
-| What the scorecard leads with | Shipping mode | First Class is late on 26,513 of 26,513 lines, Standard Class has the low rate and the high late count, and the regional median slip doesn't move. |
+| What the scorecard leads with | Shipping mode | First Class is late on 26,513 of 26,513 lines, Standard Class has the low rate and the high late count, and the regional median slip does not move. |
 | Personal data | Not in `03-data/02-processed/` | Names, email, password, street and the location fields listed in section 10. |
 | Model | Not fit | The class balance is measured and the majority share is the late rate above. |

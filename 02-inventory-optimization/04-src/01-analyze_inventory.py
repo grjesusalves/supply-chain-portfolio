@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Analyze stage: ABC volume and forecast-error size for CA_3 FOODS.
 
-This script describes the holdout. It does not compute a reorder point, a
-safety stock, an order quantity, an EOQ, a Solver model, or a simulation.
+I use this script to describe the holdout and nothing more, so it doesn't
+compute a reorder point, a safety stock, an order quantity, a Solver model or
+a simulation.
 
 Run from anywhere:
     python 02-inventory-optimization/04-src/01-analyze_inventory.py
@@ -388,7 +389,7 @@ def plot_errors(df: pd.DataFrame, class_a: set[str], path: Path) -> None:
         ax.hist(values, bins=bins, color=color, edgecolor="white", linewidth=0.3)
         ax.axvline(0, color="#222222", lw=1.0)
         ax.set_title(title)
-        ax.set_xlabel("Daily error (lgbm − actual), units")
+        ax.set_xlabel("Daily error (lgbm minus actual), units")
     axes[0].set_ylabel("Item-days")
     fig.suptitle(
         "Daily forecast error on the holdout (axis: 1st to 99th percentile)",

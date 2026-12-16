@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Construct stage: reorder point and safety stock for CA_3 FOODS class A.
 
-The class cut, the error definition, and the lead-time constant come from
-01-analyze_inventory.py. This script does not refit the forecast and it does
-not open sell_price. There is no unit cost, no holding-cost rate, and no
-order cost. Nothing here is a dollar.
+The class cut, the error definition and the lead time constant come from
+01-analyze_inventory.py. This script doesn't refit the forecast or open
+sell_price, and since there is no unit cost, holding cost rate or order cost,
+nothing here is in dollars.
 
 Run from anywhere:
     python 02-inventory-optimization/04-src/02-construct_policy.py
@@ -12,15 +12,12 @@ Run from anywhere:
 Input (already in the repo, not a raw CSV):
     01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv
     02-inventory-optimization/03-data/02-processed/01-abc_classes.csv is not read.
-    The class is recomputed with analyze_inventory.assign_abc so the cut
-    cannot drift from a hand-edited file.
+    The class is recomputed with assign_abc from 01-analyze_inventory.py, so
+    the cut can't drift from a hand-edited file.
 
 Outputs under 02-inventory-optimization/:
-    04-src/02-construct_policy.py
     03-data/02-processed/06-policy.csv
     03-data/02-processed/07-policy_summary.csv
-    01-reports/03-construct.md is written separately; this script does not
-    overwrite the interview note.
     01-reports/07-construct-solver.xlsx
     02-visualizations/04-class_a_safety_stock.png
 """
@@ -585,7 +582,7 @@ def write_workbook(
 
 
 def _write_example(ws, days, trace, chosen_ss, candidate_ss, candidate_z, candidate_fill) -> None:
-    ws["A1"] = "FOODS_3_090 — continuous review, one item, formula simulation"
+    ws["A1"] = "FOODS_3_090: continuous review, one item, formula simulation"
     ws["A1"].font = Font(bold=True, size=14)
     ws.merge_cells("A1:H1")
     ws["A2"] = (
@@ -824,7 +821,7 @@ def _write_search(ws, records: list[dict], chosen_ss: int) -> None:
 
 
 def _write_class(ws, policy: pd.DataFrame) -> None:
-    ws["A1"] = "Class A results — CA_3 FOODS holdout"
+    ws["A1"] = "Class A results: CA_3 FOODS holdout"
     ws["A1"].font = Font(bold=True, size=14)
     ws.merge_cells("A1:P1")
     ws["A2"] = (

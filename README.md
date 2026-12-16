@@ -2,13 +2,13 @@
 
 Five projects answer five supply chain questions, from Walmart demand to Brazilian freight, and underneath all of them sits a single question: what should the person responsible for the shelf, the shipment or the freight bill actually do? I assembled this portfolio as a Business Analytics student at **UMass Amherst**, with **entry-level supply chain analyst** roles in view. Each project follows the PACE framework (Plan, Analyze, Construct, Execute), and each closes with an executive summary written for the person who has to make the decision rather than for the person who wrote the code.
 
-| # | Project | Business question | Dataset | Key skills |
-|---|---|---|---|---|
-| 01 | [Demand Forecasting](01-demand-forecasting/) | Forecast 28-day item-store demand for Walmart | M5 Forecasting Accuracy (Walmart) | Time series, feature engineering, forecast accuracy (WRMSSE/MAPE) |
-| 02 | [Inventory Optimization](02-inventory-optimization/) | Set safety stock, reorder points and EOQ for a target service level | Output of Project 01 | Inventory policy, service level, cost trade-offs |
-| 03 | [Late Delivery Risk](03-late-delivery-risk/) | Predict and explain late deliveries | DataCo Smart Supply Chain (Mendeley) | Classification, feature importance, SQL |
-| 04 | [Freight Cost Analysis](04-freight-cost-analysis/) | What drives freight cost and where to save | USAID SCMS Shipment Pricing Data | Regression, cost drivers, spend analysis |
-| 05 | [Logistics Dashboard](05-logistics-dashboard/) | Where customers sit relative to sellers, and how distance affects delivery time and freight | Olist Brazilian E-Commerce | SQL joins, geographic analysis, interactive HTML dashboard (GitHub Pages) |
+| # | Project | Business question | Dataset | Headline result | Key skills |
+|---|---|---|---|---|---|
+| 01 | [Demand Forecasting](01-demand-forecasting/) | Forecast 28 days of item-level food demand at Walmart store CA_3 | M5 Forecasting Accuracy (Walmart) | On the CA_3 foods holdout, Apr 25 to May 22, 2016, LightGBM's WAPE is 64.9% against 77.7% for a seasonal naive copy | Time series, feature engineering, forecast accuracy (WAPE and MAPE) |
+| 02 | [Inventory Optimization](02-inventory-optimization/) | Set safety stock and reorder points that keep unfilled demand under 5% | Output of Project 01 | 558 class A items hold about 3.0% unfilled with 4,079 units of safety stock, ordering one week of forecast at a time | Inventory policy, service level, simulation in units |
+| 03 | [Late Delivery Risk](03-late-delivery-risk/) | Predict and explain late deliveries | DataCo Smart Supply Chain (Mendeley) | 57.3% of deliveries arrive late, and the shipping mode explains it; no classifier beats a rule that knows only the mode | Classification, feature importance, SQL |
+| 04 | [Freight Cost Analysis](04-freight-cost-analysis/) | What drives freight cost, and where could money come out | USAID SCMS Shipment Pricing Data | The typical weighed shipment costs $7.26 per kg; Orgenics stays high on air, and the only dollar figure is a $25.8 million upper bound | Regression, cost drivers, spend analysis |
+| 05 | [Logistics Dashboard](05-logistics-dashboard/) | Where customers sit relative to sellers, and how distance affects delivery time and freight | Olist Brazilian E-Commerce | 63.8% of items cross a state line, and the extra days sit in transit, 2.0 to 13.2 days, not in seller handling | SQL joins, geographic analysis, interactive HTML dashboard (GitHub Pages) |
 
 ## Dashboards
 

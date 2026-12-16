@@ -1,6 +1,6 @@
 # Business report: freight cost on USAID SCMS shipments
 
-This report is written for a procurement lead, a logistics lead and a finance partner. The one-page version is the [executive summary](05-executive-summary.md), and the stage note is [Execute](04-execute.md).
+A single 4 kg air charter in the USAID SCMS extract billed 124,351 USD in freight, and that one shipment explains why this report quotes medians rather than means. It speaks to a procurement lead, a logistics lead and a finance partner, and the one-page version is the [executive summary](05-executive-summary.md).
 
 ## Question
 
@@ -9,6 +9,8 @@ What drives freight cost across vendors, countries and shipping modes, and where
 The person who can act on the answer differs in each case. Procurement can challenge a vendor that stays expensive inside air and inside a weight band. Logistics can examine mode, but only on shipments heavy enough for a cheaper mode to be a genuine conversation. Finance can weigh a dollar figure only if the denominator, the dropped rows and the assumption are all on the page.
 
 ## Headline
+
+The extract holds 10,324 line items on 7,030 delivery notes (`ASN/DN #`), and a freight charge can repeat on every line of a note, so freight and weight are read once per note, from the one line the file marks `First Line Designation` Yes. The **weighed set** is the **6,174** notes on which that freight and that weight are both usable numbers. Notes whose freight is 'included in commodity cost' (**593**) or 'invoiced separately' (**239**) are excluded, not counted as zero, because their freight is real but invisible on this file. Every dollar comes from deliveries between 2006 and 2015, so none of it is a current market rate.
 
 On the weighed set:
 
@@ -36,7 +38,7 @@ The maximum is `DN-1683`, an Air Charter weighing **4** kg with freight of **124
 
 Air is the expensive named mode on the median, and charter's median sits below air's but above truck's and ocean's. That said, this unconditional order is not the regression, because charter's median weight on the model rows is far above air's: air's own median weight is **656** kg, whereas the weighed-set median across all modes is **1,054.5** kg.
 
-![The median is the typical shipment; the mean is the tail](../02-visualizations/06-median_vs_mean_by_mode.png)
+![The median is the typical shipment; the mean is the tail](../02-visualizations/05-median_vs_mean_by_mode.png)
 
 Inside a stated band of 500 to 5,000 kg inclusive, air still has the high median, **7.09 USD** on **1,971** shipments. That band is the scorecard's size control, not the savings population defined below.
 
@@ -44,7 +46,7 @@ Inside a stated band of 500 to 5,000 kg inclusive, air still has the high median
 
 Orgenics, Ltd is the vendor whose high median survives both air and the weight band: inside air and 500 to 5,000 kg, it has **390** weighed shipments at a median of **15.12 USD**, against the air-in-band reference of **7.09 USD**.
 
-![Air vendors with at least 50 weighed air shipments](../02-visualizations/07-air_vendor_medians.png)
+![Air vendors with at least 50 weighed air shipments](../02-visualizations/06-air_vendor_medians.png)
 
 In the log model, the Orgenics indicator is **0.573**, with an HC1 interval of **0.495** to **0.650**, so exp(coefficient) minus 1 is **0.773**: about 77% higher than other vendors, holding mode, log weight and grouped INCO constant. Yet **599** of its **600** model rows are air, so the indicator is an air comparison plus one ocean shipment. I would tell procurement that the rate stayed high after those controls; I would not quote 77% as a contract reduction.
 
@@ -78,7 +80,7 @@ Dropping weighed rates above **67.65 USD** leaves **5,658** model rows, and char
 
 Ocean is the result most easily misused. With mode and log weight only, ocean against air is **-0.447**, so exp(coefficient) minus 1 is **-0.360**, about 36% lower, with an interval that excludes zero; once INCO is added, the full-model interval includes zero. **193** of the **282** ocean rows in the model are DDP, and a DDP shipment whose Yes line says the freight is inside the commodity price never entered the regression at all. A low ocean median is therefore not a cheap mode to switch onto, nor is it the counterfactual in the scenario below.
 
-![Log freight per kilogram versus Air, full model and the 95th percentile cut](../02-visualizations/05-construct_mode_coefficients.png)
+![Log freight per kilogram versus Air, full model and the 95th percentile cut](../02-visualizations/07-construct_mode_coefficients.png)
 
 ## The savings what-if
 
@@ -94,14 +96,18 @@ The cheaper mode is truck, not ocean, because truck's unconditional median is be
 | Of which the rate is not above the truck median | 187 |
 | Notes in the dollar sum | 1,477 |
 | Kilograms on those 1,477 | 4.76 million |
-| Actual freight on those 1,477, USD | 33.1 million |
+| Actual freight on those 1,477, USD | $33.1 million |
 | Dollar difference, USD | $25.8 million |
 | 25 percent of that difference, USD | $6.45 million |
+
+The 1,477 notes come from the weighed set alone, so the 593 and 239 notes above are outside the sum. The figure assumes that those kilograms could have moved by truck at the heavy-truck median, that the INCO term did not hide part of the bill, and that prices from 2006 to 2015 still describe the lanes; none of the three has been checked.
 
 ![A what-if upper bound, not a booked saving](../02-visualizations/08-what_if_upper_bound.png)
 
 ## Recommendation
 
 Fitting another model is not the place to start. The 1,477 notes should instead go to someone who knows the lanes, who can say which of them could actually move by truck, and only that list should be repriced at the truck median on this slice; the result will be smaller than **6.45 million USD**, or it will be zero. Orgenics belongs in a procurement conversation inside air, separate from any mode shift. No ocean business case should be built until the DDP notes with hidden freight become visible, and the dollars should not be updated to current tariffs from a file that ends in 2015.
+
+Granted, a 25.8 million USD gap is a tempting number to put in a budget. It is, however, the price of an assumption nobody has tested, and the honest saving lies somewhere between that bound and zero. The lane list comes first; the money follows.
 
 The [interactive dashboard](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/) summarizes the weighed set.

@@ -16,4 +16,4 @@ The file goes in `03-data/01-raw/`, which is git-ignored.
 |---|---|---|---|---|
 | `SCMS_Delivery_History_Dataset.csv` | 3.8 MB | 10,324 | 33 | latin-1 |
 
-Everything the scripts write goes to [02-processed/](02-processed/), numbered in the order the scripts write it.
+Everything the scripts write goes to [02-processed/](02-processed/). The file numbers follow the order in which the scripts write the files, running `01-analyze_freight.py`, `02-construct_freight.py` and `03-execute_freight.py` in turn, so a lower number was always written first. Report citations may therefore reach these files out of numeric order.

@@ -6,9 +6,9 @@ The longer page is the [business report](06-business-report.md), and the stage n
 
 ## The rate I would plan from
 
-On the **6,174** weighed shipments, the median is **7.26 USD** per kilogram and the mean **38.93 USD**, a mean set by the tail: the 95th percentile is **67.65 USD**, and the maximum, about **31,088 USD** per kilogram, belongs to a 4 kg air charter. Freight runs at a median of **8.8%** of line item value on **6,186** shipments, and numeric freight, counted once, totals **68.8 million USD** on the priced set.
+On the **6,174** weighed shipments, that is, the delivery notes whose freight and weight, counted once per note, are both usable numbers, the median is **7.26 USD** per kilogram and the mean **38.93 USD**, a mean set by the tail: the 95th percentile is **67.65 USD**, and the maximum, about **31,088 USD** per kilogram, belongs to a 4 kg air charter. Freight runs at a median of **8.8%** of line item value on **6,186** shipments, and numeric freight, counted once, totals **68.8 million USD** on the priced set. The **593** notes whose freight is included in the commodity price and the **239** invoiced separately are excluded, not counted as zero, and every price dates from deliveries between 2006 and 2015.
 
-![The median is the typical shipment; the mean is the tail](../02-visualizations/06-median_vs_mean_by_mode.png)
+![The median is the typical shipment; the mean is the tail](../02-visualizations/05-median_vs_mean_by_mode.png)
 
 ## Mode, vendor, country
 
@@ -31,6 +31,8 @@ In the full log model, truck sits about 36% below air (exp(coefficient) minus 1 
 ## The what-if, with the assumption on it
 
 Heavy weighed air, at or above **1,054.5** kg, repriced at the truck median on that same slice, **1.53 USD**, gives **1,477** notes, **4.76 million** kg and **33.1 million USD** of actual freight, and a gap of **25.8 million USD**, a quarter of which is **6.45 million USD**. Both assume that those kilograms could have moved by truck, and the other assumptions that could make the figure wrong are set out in [Execute](04-execute.md).
+
+Granted, 25.8 million USD invites a budget line. It is, however, the price of an untested assumption, not a measured saving.
 
 ![A what-if upper bound, not a booked saving](../02-visualizations/08-what_if_upper_bound.png)
 

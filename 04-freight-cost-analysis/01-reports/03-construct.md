@@ -1,33 +1,33 @@
 # Construct: freight cost (USAID SCMS)
 
-PACE stage: **Construct**. Holding weight, INCO term and one vendor constant, truck freight runs about 36% cheaper per kilogram than air, air charter about 66% dearer, and ocean cannot be told apart from air; this page shows the regression behind those statements and why none of them is a saving. The outcome is freight per kilogram on the weighed set, and the model interpreted is OLS of the log of that rate. It prices no savings scenario, writes no executive summary and publishes no dashboard; the dashboard and the summary charts live in `02-visualizations/`.
+Holding weight, INCO term and one vendor constant, truck freight runs about 36% cheaper per kilogram than air, air charter about 66% dearer, and ocean cannot be told apart from air; this page shows the regression behind those statements and why none of them is a saving. The outcome is freight per kilogram on the weighed set, and the model interpreted is OLS of the log of that rate. It prices no savings scenario, writes no executive summary and publishes no dashboard; the dashboard and the summary charts live in `02-visualizations/`.
 
-Every figure below comes from one run of `04-src/02-construct_freight.py` on the local raw file (Latin-1). The shipment table is the Yes-line rollup from `04-src/01-analyze_freight.py`; this stage neither parses freight a second way nor chooses a new grain. Metric tables are the `construct` files in `03-data/02-processed/`, the chart is `02-visualizations/05-construct_mode_coefficients.png`, and the dashboard extract is `03-data/02-processed/42-shipment_weighed.csv`. The raw CSV stays git-ignored.
+Every figure below comes from one run of `04-src/02-construct_freight.py` on the local raw file (Latin-1). The shipment table is the Yes-line rollup from `04-src/01-analyze_freight.py`; the regression neither parses freight a second way nor chooses a new grain. Metric tables are the `construct` files in `03-data/02-processed/`, the chart is `02-visualizations/07-construct_mode_coefficients.png`, and the dashboard extract is `03-data/02-processed/53-shipment_weighed.csv`. The raw CSV stays git-ignored.
 
 ## What was built
 
 | File | What it is |
 |---|---|
 | `04-src/02-construct_freight.py` | The sample, the OLS fits, the chart, the dashboard extract |
-| `03-data/02-processed/47-construct_sample.csv` | Who is in the weighed set, who is dropped, and why there is no holdout |
-| `03-data/02-processed/43-construct_metrics.csv` | n, R-squared, and the formula for each fit |
-| `03-data/02-processed/44-construct_coefficients.csv` | Coefficients, HC1 95% intervals, classical intervals, exp(coefficient) - 1 on log outcomes |
-| `03-data/02-processed/45-construct_reference_levels.csv` | The level each dummy is compared with |
-| `03-data/02-processed/48-construct_grouping.csv` | INCO terms and countries kept or pooled, with the model-row count |
-| `03-data/02-processed/46-construct_sensitivity.csv` | Full model versus the same formula at or below the weighed-set p95 |
-| `03-data/02-processed/49-construct_wald.csv` | HC1 Wald tests: beyond mode, and the country block |
-| `03-data/02-processed/51-construct_mode_weight.csv` | Median weight and median rate by named mode, model rows |
-| `03-data/02-processed/52-construct_inco_by_mode.csv` | Grouped INCO term by mode, model rows |
-| `03-data/02-processed/50-construct_orgenics_by_mode.csv` | Where the 600 Orgenics rows sit |
-| `03-data/02-processed/53-construct_run.csv` | Library version and the headline formula |
-| `02-visualizations/05-construct_mode_coefficients.png` | Mode coefficients versus Air, full model and the p95 cut |
-| `03-data/02-processed/42-shipment_weighed.csv` | Weighed set, one row per ASN/DN, which the dashboard and the summary charts summarize |
+| `03-data/02-processed/46-construct_sample.csv` | Who is in the weighed set, who is dropped, and why there is no holdout |
+| `03-data/02-processed/42-construct_metrics.csv` | n, R-squared, and the formula for each fit |
+| `03-data/02-processed/43-construct_coefficients.csv` | Coefficients, HC1 95% intervals, classical intervals, exp(coefficient) - 1 on log outcomes |
+| `03-data/02-processed/44-construct_reference_levels.csv` | The level each dummy is compared with |
+| `03-data/02-processed/47-construct_grouping.csv` | INCO terms and countries kept or pooled, with the model-row count |
+| `03-data/02-processed/45-construct_sensitivity.csv` | Full model versus the same formula at or below the weighed-set p95 |
+| `03-data/02-processed/48-construct_wald.csv` | HC1 Wald tests: beyond mode, and the country block |
+| `03-data/02-processed/50-construct_mode_weight.csv` | Median weight and median rate by named mode, model rows |
+| `03-data/02-processed/51-construct_inco_by_mode.csv` | Grouped INCO term by mode, model rows |
+| `03-data/02-processed/49-construct_orgenics_by_mode.csv` | Where the 600 Orgenics rows sit |
+| `03-data/02-processed/52-construct_run.csv` | Library version and the headline formula |
+| `02-visualizations/07-construct_mode_coefficients.png` | Mode coefficients versus Air, full model and the p95 cut |
+| `03-data/02-processed/53-shipment_weighed.csv` | Weighed set, one row per ASN/DN, which the dashboard and the summary charts summarize |
 
 No SQL file was added. `05-sql/01-kpi_freight.sql` already defines the Yes-line grouped rates, and Analyze matched them; a SQL regression would be a second, fake estimate. The coefficients come from statsmodels **0.14.4+dfsg**, with pandas **3.0.6**.
 
 The covariance for every interval quoted is **HC1**, and the point estimates are OLS. WLS is not used, because weighting by kilograms would answer for the typical kilogram and let the heaviest shipments dominate, whereas the scorecard's headline is the typical shipment. The log handles the tail, and HC1 then handles unequal variance across modes; the classical intervals, in the coefficient file, do not change which headline intervals contain zero.
 
-There is no train and test split. This is an explanation of the shipments in the extract, not a predictor, and a random holdout would not say whether mode still lines up with the rate after weight; `47-construct_sample.csv` records `holdout_split` as none.
+There is no train and test split. This is an explanation of the shipments in the extract, not a predictor, and a random holdout would not say whether mode still lines up with the rate after weight; `46-construct_sample.csv` records `holdout_split` as none.
 
 ## The sample
 
@@ -47,7 +47,7 @@ The rollup is `yes_line_rollup`: one row per `ASN/DN #`, with the freight and we
 
 The rows add up to 7,030, and the weighed set minus the 211 blank modes leaves 5,963.
 
-Blank is a null that the rollup labels `(blank)`, never mixed with a named mode inside a note; keeping it as a level would publish a coefficient for a label nobody chose. The 211 remain in `03-data/02-processed/42-shipment_weighed.csv`, with `in_regression_sample` 0, so that a dashboard can still see them.
+Blank is a null that the rollup labels `(blank)`, never mixed with a named mode inside a note; keeping it as a level would publish a coefficient for a label nobody chose. The 211 remain in `03-data/02-processed/53-shipment_weighed.csv`, with `in_regression_sample` 0, so that a dashboard can still see them.
 
 The maximum rate, `DN-1683`, is an air charter from vendor `SCMS from RDC` weighing 4 kg with freight of 124,350.82 USD, and it sits inside the model, because its mode is named. The 95th percentile of the weighed set, blank mode included, is about **67.65**, the same cut Analyze reported, recomputed here rather than copied into the script as a constant.
 
@@ -96,7 +96,7 @@ Country poses the same cardinality problem, with 43 countries on the file, and t
 
 ## Mode, before the other controls
 
-The rows are model rows only, and the medians match the weighed-set mode cut for these four names, since no named mode was dropped (`51-construct_mode_weight.csv`).
+The rows are model rows only, and the medians match the weighed-set mode cut for these four names, since no named mode was dropped (`50-construct_mode_weight.csv`).
 
 | Mode | n | Median weight, kg | Mean weight, kg | Median freight per kg | Mean freight per kg |
 |---|---:|---:|---:|---:|---:|
@@ -115,7 +115,7 @@ The mode-only OLS of log(freight per kilogram), with Air as reference and HC1 95
 | Ocean | 282 | -1.55 | -1.700 to -1.403 | -0.79 | No |
 | Truck | 1,162 | -1.32 | -1.401 to -1.238 | -0.73 | No |
 
-Without controls, charter is about 34% lower than air, ocean about 79% lower and truck about 73% lower, and all three intervals exclude zero. This is the scorecard written as a regression, and it serves as the baseline. It is not, however, the model I would leave with a hiring manager, because it ignores how much heavier those modes are.
+Without controls, charter is about 34% lower than air, ocean about 79% lower and truck about 73% lower, and all three intervals exclude zero. This is the scorecard written as a regression, and it serves as the baseline. It is not, however, the model I would defend, because it ignores how much heavier those modes are.
 
 ## What log weight does, and what INCO then does
 
@@ -136,7 +136,7 @@ The log-weight coefficient is an elasticity: a shipment 1% heavier lines up with
 
 Adding grouped INCO raises R-squared to about **0.654**. Ocean's coefficient becomes about **-0.005**, with an interval from about **-0.132 to 0.122**, which contains zero. Charter stays higher (about 0.495, interval 0.391 to 0.600), and truck stays lower (about -0.447, interval -0.516 to -0.378).
 
-INCO is why ocean loses its gap, as the model rows in `52-construct_inco_by_mode.csv` show.
+INCO is why ocean loses its gap, as the model rows in `51-construct_inco_by_mode.csv` show.
 
 | Mode | CIP | DDP | EXW | FCA | N/A - From RDC | Other |
 |---|---:|---:|---:|---:|---:|---:|
@@ -173,20 +173,20 @@ The log-weight coefficient is about -0.505, interval -0.521 to -0.489. The rate 
 
 The chart below shows these three mode coefficients, the full model in blue and the 95th percentile cut in red, with zero standing for Air. Its title names log freight per kilogram and the named-mode weighed sample, and states that it is not a dollar saving.
 
-![Log freight per kilogram versus Air, full model and the 95th percentile cut](../02-visualizations/05-construct_mode_coefficients.png)
+![Log freight per kilogram versus Air, full model and the 95th percentile cut](../02-visualizations/07-construct_mode_coefficients.png)
 
 ### Orgenics
 
 The coefficient is about **0.573**, interval about **0.495 to 0.650**, so exp(coefficient) minus 1 is about **0.773**: about 77% higher than other vendors, holding mode, log weight and INCO constant, with an interval that excludes zero. It is neither a dollar saving nor the scorecard's median gap, since the scorecard compared medians inside air and a weight band, whereas this coefficient is a log-rate gap with a continuous weight control and an INCO control.
 
-Where the 600 rows sit comes from `50-construct_orgenics_by_mode.csv`.
+Where the 600 rows sit comes from `49-construct_orgenics_by_mode.csv`.
 
-| Mode | Orgenics n | Other n | Orgenics median rate | Other median rate |
+| Mode | Orgenics n | Other n | Orgenics median rate (USD per kg) | Other median rate (USD per kg) |
 |---|---:|---:|---:|---:|
-| Air | 599 | 3,497 | 1733.4% | 877.2% |
-| Ocean | 1 | 281 | 402.1% | 168.1% |
-| Air Charter | 0 | 423 |  | 431.8% |
-| Truck | 0 | 1,162 |  | 250.3% |
+| Air | 599 | 3,497 | 17.33 | 8.77 |
+| Ocean | 1 | 281 | 4.02 | 1.68 |
+| Air Charter | 0 | 423 | none | 4.32 |
+| Truck | 0 | 1,162 | none | 2.50 |
 
 About 99.8% of the rows are air, so the indicator is an air comparison plus one ocean shipment. This is not, however, a vendor that is expensive merely because it flies: mode is in the model, and inside air the Orgenics median is still about 17.33 against about 8.77. I would tell a procurement lead that Orgenics stayed high after mode, weight and INCO; I would not quote 77% as money to take out of a contract.
 
@@ -194,13 +194,13 @@ About 99.8% of the rows are air, so the indicator is an air comparison plus one 
 
 It does. The mode-only R-squared is about 0.171 and the full model's about 0.666, a difference of about **0.495**. Almost all of that arrives with log weight, since mode and log weight already reach about 0.625; grouped INCO and the Orgenics indicator account for the rest.
 
-The joint HC1 Wald test that log weight, the five INCO dummies and Orgenics are all zero yields a statistic of about **5,028** on 7 restrictions. statsmodels stored the p-value as **0.0**, which is underflow at this statistic, not a test that failed to run (`49-construct_wald.csv`). The extra terms add fit; the p-value is not a causal claim.
+The joint HC1 Wald test that log weight, the five INCO dummies and Orgenics are all zero yields a statistic of about **5,028** on 7 restrictions. statsmodels stored the p-value as **0.0**, which is underflow at this statistic, not a test that failed to run (`48-construct_wald.csv`). The extra terms add fit; the p-value is not a causal claim.
 
 ## Country, as a check rather than the headline
 
 On the same 5,963 rows, countries with at least 50 model rows stay named and the rest fall into Other (211 rows), with Nigeria (748) as the reference. R-squared reaches about **0.688**, adjusted about **0.687**, a gain of about **0.022** over the headline model.
 
-The HC1 Wald test that the 20 country coefficients are jointly zero yields a statistic of about **413.8** on 20 restrictions, with a p-value of about **2.8 × 10⁻⁷⁵**. Country therefore adds something, but that something is small beside the 0.495 that weight, INCO and Orgenics add beyond mode. I neither one-hot 43 countries nor call Botswana or South Sudan expensive on the strength of this check; each has 59 model rows, which clears the pool rule and is still not a procurement ranking. The coefficients sit in `44-construct_coefficients.csv` under `full_log_rate_plus_country`; they are not the model I interpret.
+The HC1 Wald test that the 20 country coefficients are jointly zero yields a statistic of about **413.8** on 20 restrictions, with a p-value of about **2.8 × 10⁻⁷⁵**. Country therefore adds something, but that something is small beside the 0.495 that weight, INCO and Orgenics add beyond mode. I neither one-hot 43 countries nor call Botswana or South Sudan expensive on the strength of this check; each has 59 model rows, which clears the pool rule and is still not a procurement ranking. The coefficients sit in `43-construct_coefficients.csv` under `full_log_rate_plus_country`; they are not the model I interpret.
 
 ## The short dollar comparison
 
@@ -235,4 +235,4 @@ The fit is observational, so a coefficient is a partial association in this extr
 
 ## Dashboard extract
 
-`03-data/02-processed/42-shipment_weighed.csv` is the weighed set, **6,174** rows, one per ASN/DN, with the columns `asn_dn`, `shipment_mode`, `country`, `vendor`, `vendor_inco_term`, `weight_kg`, `freight_usd`, `freight_per_kg`, `line_item_value_sum` and `in_regression_sample`, which is 1 on the 5,963 model rows and 0 on the 211 blank-mode rows. There is no manufacturing site, no insurance and no savings column, and the included and invoiced shipments are absent from the file rather than zeros. The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), and the summary charts drawn by `04-src/04-make_charts.py` read this file's aggregates rather than its rows.
+`03-data/02-processed/53-shipment_weighed.csv` is the weighed set, **6,174** rows, one per ASN/DN, with the columns `asn_dn`, `shipment_mode`, `country`, `vendor`, `vendor_inco_term`, `weight_kg`, `freight_usd`, `freight_per_kg`, `line_item_value_sum` and `in_regression_sample`, which is 1 on the 5,963 model rows and 0 on the 211 blank-mode rows. There is no manufacturing site, no insurance and no savings column, and the included and invoiced shipments are absent from the file rather than zeros. The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), and the summary charts drawn by `04-src/04-make_charts.py` read this file's aggregates rather than its rows.

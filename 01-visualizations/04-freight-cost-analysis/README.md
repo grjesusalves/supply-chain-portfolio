@@ -6,8 +6,9 @@ Every chart for this project lives in this folder, numbered in the order the rep
 |---|---|---|
 | 01 | [01-freight_dashboard.html](01-freight_dashboard.html) | Written by hand from the tables in `03-data/02-processed` ([live version](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/)) |
 | 02 to 04 | Analyze charts | `04-src/01-analyze_freight.py` |
-| 05 | Construct chart | `04-src/02-construct_freight.py` |
-| 06 to 08 | Summary charts | `04-src/04-make_charts.py`, which reads only `03-data/02-processed` |
+| 05 and 06 | Summary charts | `04-src/04-make_charts.py`, which reads only `03-data/02-processed` |
+| 07 | Construct chart | `04-src/02-construct_freight.py` |
+| 08 | Summary chart | `04-src/04-make_charts.py` |
 
 ## 02. Freight text patterns by shipment
 
@@ -27,23 +28,23 @@ Air's weighed median is $10.02 per kilogram, against $2.50 for truck and $1.68 f
 
 ![Median freight per kilogram by mode](04-freight_per_kg_by_mode.png)
 
-## 05. Mode coefficients versus air
-
-Holding weight, INCO term and Orgenics constant, truck sits about 36% below air; air charter's premium shrinks from about 66% to about 21% once the top 5% of rates are dropped.
-
-![Mode coefficients versus air](05-construct_mode_coefficients.png)
-
-## 06. Median against mean by mode
+## 05. Median against mean by mode
 
 The median is the typical shipment, and the mean is the tail; air charter shows the widest gap, a median of $4.32 against a mean of $162.33.
 
-![Median against mean by mode](06-median_vs_mean_by_mode.png)
+![Median against mean by mode](05-median_vs_mean_by_mode.png)
 
-## 07. Air vendors with at least 50 weighed air shipments
+## 06. Air vendors with at least 50 weighed air shipments
 
 Orgenics leads the twelve air vendors that clear the count, at $17.33 per kilogram on 599 shipments.
 
-![Air vendors with at least 50 weighed air shipments](07-air_vendor_medians.png)
+![Air vendors with at least 50 weighed air shipments](06-air_vendor_medians.png)
+
+## 07. Mode coefficients versus air
+
+Holding weight, INCO term and Orgenics constant, truck sits about 36% below air; air charter's premium shrinks from about 66% to about 21% once the top 5% of rates are dropped.
+
+![Mode coefficients versus air](07-construct_mode_coefficients.png)
 
 ## 08. The what-if upper bound
 

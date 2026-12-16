@@ -1,6 +1,6 @@
 # Plan: freight cost (USAID SCMS)
 
-PACE stage: **Plan**. The USAID supply chain extract holds 10,324 line items, and a single freight charge can repeat on every line of a delivery note; this page decides how that money is counted before anyone ranks a vendor. It settles the question, the unit of analysis, which dollar figures deserve trust and what a later model may explain. It computes no freight rate, fits no regression and recommends no mode shift.
+The USAID supply chain extract holds 10,324 line items, and a single freight charge can repeat on every line of a delivery note, so this page decides how that money is counted before anyone ranks a vendor. It settles the question, the unit of analysis, which dollar figures deserve trust and what the regression may explain. It computes no freight rate, fits no regression and recommends no mode shift.
 
 ## Business question
 
@@ -36,7 +36,7 @@ The field is text in the file, and the published description of the extract says
 
 ## KPIs and their formulas
 
-None of these numbers is calculated at this stage. The formulas are fixed now so that Analyze cannot quietly change the denominator.
+The plan calculates none of these numbers. It fixes the formulas, so the denominator could not quietly change once the data was open.
 
 The population for every freight KPI is the set of shipments whose freight parsed as a number, the **priced set**. A second, stricter set, the **weighed set**, also requires weight to parse as a number. Per-kilogram metrics use the weighed set; dollar totals use the priced set, and they always appear beside the count of shipments excluded and the reason.
 
@@ -52,13 +52,13 @@ Three averages are ruled out: a line-level mean of `Freight Cost (USD)`, a mean 
 
 ## What I expect, stated as hypotheses
 
-These are not findings, and later stages are free to reject every one of them.
+These are not findings, and the evidence was free to reject every one of them.
 
 First, air, and air charter if it appears, will show a higher median freight per kilogram than ocean or truck. Second, weight and cargo value will move the dollar bill, and mode will still matter once weight is held roughly constant; if it does not, the honest story is 'you pay for kilograms', not 'you pay for air'. Third, `Vendor INCO Term` changes what freight is even visible, since EXW and DDP do not put the same cost on the invoice; a term that often reads 'included in commodity cost' is not a cheap term but one where the freight hides in the product price, and it stays out of the priced set. Fourth, a vendor, site or country can look expensive merely because of mix, that is, light shipments, air or a small count, so the recommendation waits until the mix is separated from the rate. Fifth, the savings case, if the data supports one, is a mode shift on lanes heavy enough for a cheaper mode and not obviously urgent; urgency cannot be inferred from a column that does not exist, and product group and first-line designation, the closest proxies in this file, are weak ones.
 
-## What a later regression may explain
+## What the regression may explain
 
-The rule is written now so that the model cannot wander. The outcome is shipment freight per kilogram on the weighed set, not the raw dollar bill, because raw dollars mostly rediscover that heavier shipments cost more, which is known before anything is fitted.
+The rule is written before any fit, so that the model cannot wander. The outcome is shipment freight per kilogram on the weighed set, not the raw dollar bill, because raw dollars mostly rediscover that heavier shipments cost more, which is known before anything is fitted.
 
 The candidate inputs are `Shipment Mode`, `Vendor INCO Term`, `Country`, `Vendor`, a measure of shipment size (weight or line item value, not both if they are the same fact), and `Manufacturing Site` only if its cardinality is something a regression can carry. The freight field itself, insurance, line item identifiers and any column already used to build the outcome are not inputs.
 
@@ -75,14 +75,14 @@ A coefficient is not savings. The savings figure is a scenario: take a stated sh
 | Second outcome | Freight / sum of line-item value | Rate versus the goods, not only versus weight. |
 | Insurance | Out of the headline | Different question. |
 | Lead time | Context dates only, no recommendation | USAID says line-item lead-time conclusions will not be accurate. |
-| Model | Later, in Construct: regression of freight per kg | Explanation after the scorecard, not instead of it. |
+| Model | Regression of freight per kg, fitted after the scorecard | Explanation after the scorecard, not instead of it. |
 | Tools | Python for the rollup and the model; SQL for the grouped rates | Same split as the other projects in this portfolio. |
-| Dashboard | Not in this stage | The dashboard starts in Construct, once a clean shipment table exists, and the published story is Execute. |
+| Dashboard | Built on the clean shipment table | A chart of line-level rows would repeat each delivery-note charge. |
 
 ## Out of scope
 
-Demand and freight forecasting are out. So is a lead time or on-time delivery scorecard, since project 03 already owns late delivery on a different dataset; so is rebuilding a vendor's price list, because pack price and unit price describe the commodity, not the freight. Nor is this extract a guide to current market rates: the file is the 2015 SCMS delivery history, so any dollar figure is historical. The dashboard, the executive summary and the business report are out of scope at this stage.
+Demand and freight forecasting are out. So is a lead time or on-time delivery scorecard, since project 03 already owns late delivery on a different dataset; so is rebuilding a vendor's price list, because pack price and unit price describe the commodity, not the freight. Nor is this extract a guide to current market rates: the file is the 2015 SCMS delivery history, so any dollar figure is historical. The plan itself contains no dashboard, executive summary or business report.
 
 ## Decisions locked here
 
-Money sits at `ASN/DN #` grain, subject to the constancy check; if freight is not constant inside a delivery note, the work stops and the rule is rewritten. Non-numeric freight is excluded, never zeroed, and the exclusion is reported. The headline metric is median freight per kilogram on the weighed set, with freight-to-value beside it and insurance left out. Vendor and country comparisons must survive a control for mode and shipment size before anyone is called expensive. The regression explains freight per kilogram; it does not produce the savings figure, which is a labeled scenario. No dashboard and no executive write-up come before a clean shipment table exists; the dashboard comes in at Construct.
+Money sits at `ASN/DN #` grain, subject to the constancy check; if freight is not constant inside a delivery note, the work stops and the rule is rewritten. Non-numeric freight is excluded, never zeroed, and the exclusion is reported. The headline metric is median freight per kilogram on the weighed set, with freight-to-value beside it and insurance left out. Vendor and country comparisons must survive a control for mode and shipment size before anyone is called expensive. The regression explains freight per kilogram; it does not produce the savings figure, which is a labeled scenario. No dashboard and no executive write-up come before a clean shipment table exists.

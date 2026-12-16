@@ -257,7 +257,7 @@ SELECT
 FROM delivery_lines;
 
 -- ===========================================================================
--- Cardinality a later regression would have to carry. Distinct non-null
+-- Cardinality a regression would have to carry. Distinct non-null
 -- labels. Not a ranking by cost.
 -- ===========================================================================
 SELECT

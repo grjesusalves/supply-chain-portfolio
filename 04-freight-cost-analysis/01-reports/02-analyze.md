@@ -1,12 +1,12 @@
 # Analyze: freight cost (USAID SCMS)
 
-PACE stage: **Analyze**. On the typical weighed shipment in this extract, freight cost about 7.26 USD per kilogram, yet the mean is above 38, because a single 4 kg air charter billed 124,351 USD; this page explains how those numbers were earned and why the median, not the mean, is the figure to quote. It checks the grain, classifies the freight and weight text, records that the raw-string gate failed, and then computes the scorecard under the Yes-line rule accepted on 2026-09-29. It publishes median freight per kilogram on the weighed set, with the mean beside it, and freight divided by the sum of line item value. It fits no regression, prices no savings scenario and builds no dashboard.
+On the typical weighed shipment in this extract, freight cost about 7.26 USD per kilogram, yet the mean is above 38, because a single 4 kg air charter billed 124,351 USD. This page explains how those numbers were earned and why the median, not the mean, is the figure to quote. It checks the grain, classifies the freight and weight text, records that the raw-string gate failed, and then computes the scorecard under the Yes-line rule accepted on 2026-09-29. It publishes median freight per kilogram on the weighed set, with the mean beside it, and freight divided by the sum of line item value. It fits no regression, prices no savings scenario and builds no dashboard.
 
 Every figure comes from one run of `04-src/01-analyze_freight.py` on the local raw file. Aggregate tables are in `03-data/02-processed/`; the line-level classes, the constancy counts and the Yes-line rates that SQLite can express are in `05-sql/01-kpi_freight.sql`; and the charts are in `02-visualizations/`. The raw CSV stays git-ignored.
 
 ## What was checked
 
-The plan's nine checks follow. Check 3 failed on the raw strings; that failure forms the gate section, and it is not deleted. The rate cuts were computed after it, under the Yes-line rule.
+Nine checks follow. Check 3 failed on the raw strings; that failure forms the gate section, and it is not deleted. The rate cuts were computed after it, under the Yes-line rule.
 
 1. Row and column count, and a Latin-1 read.
 2. Distinct `ASN/DN #` against rows.
@@ -28,7 +28,7 @@ The plan's nine checks follow. Check 3 failed on the raw strings; that failure f
 | Rows | **10,324** |
 | Columns | **33** |
 
-The plan expected 10,324 rows by 33 columns, and that is the file; the script refuses any other shape. Every column was read as text, because a numeric dtype would have turned `See ASN-10007 (ID#:23194)` into a null, and the classification would have become a silent drop (`16-shape_check.csv`).
+The plan expected 10,324 rows by 33 columns, and that is the file; the script refuses any other shape. Every column was read as text, because a numeric dtype would have turned `See ASN-10007 (ID#:23194)` into a null, and the classification would have become a silent drop (`01-shape_check.csv`).
 
 ## 2. ASN/DN # is not the row
 
@@ -66,7 +66,7 @@ The 5,580 one-line shipments and the 1,450 multi-line notes make 7,030 shipments
 | 38 | 1 | 38 |
 | 54 | 1 | 54 |
 
-The shipment column sums to 7,030 and the line-row column to 10,324 (`17-grain_check.csv`, `18-lines_per_asn.csv`).
+The shipment column sums to 7,030 and the line-row column to 10,324 (`02-grain_check.csv`, `03-lines_per_asn.csv`).
 
 A one-line shipment is constant by definition. The gate in the next section therefore concerns the 1,450 notes that have something to disagree about, and whether that disagreement is large enough to refuse a rollup for the whole file. It is.
 
@@ -74,7 +74,7 @@ A one-line shipment is constant by definition. The gate in the next section ther
 
 **The gate did not pass.**
 
-A shipment is constant on a column when every line on that `ASN/DN #` carries the same string, a null counting as its own value. Freight and weight form the money gate; the other columns are those a rollup would also have had to copy, and they appear here so that no later stage takes them for granted.
+A shipment is constant on a column when every line on that `ASN/DN #` carries the same string, a null counting as its own value. Freight and weight form the money gate; the other columns are those a rollup would also have had to copy, and they appear here so that no regression or dashboard takes them for granted.
 
 | Column | Shipments | Not constant | Constant | Money gate |
 |---|---:|---:|---:|---|
@@ -90,11 +90,11 @@ A shipment is constant on a column when every line on that `ASN/DN #` carries th
 | Fulfill Via | 7,030 | **0** | 7,030 | No |
 | Product Group | 7,030 | **0** | 7,030 | No |
 
-Each pair of counts adds up to 7,030. The 1,450 shipments on which `First Line Designation` is not constant are precisely the 1,450 multi-line shipments (`19-constancy_by_column.csv`).
+Each pair of counts adds up to 7,030. The 1,450 shipments on which `First Line Designation` is not constant are precisely the 1,450 multi-line shipments (`04-constancy_by_column.csv`).
 
 Mode, vendor, country and INCO term need no tie-break. Each carries one value per note on all 7,030, including notes whose mode is blank, since a blank is never mixed with a named mode inside the same `ASN/DN #`. Manufacturing site, on the other hand, is mixed on 880 shipments, while product group is not mixed at all.
 
-`20-shipment_rollup_status.csv` holds the decision row.
+`05-shipment_rollup_status.csv` holds the decision row.
 
 | Field | Value |
 |---|---|
@@ -129,7 +129,7 @@ The pattern table counts shipments by the set of freight labels and the set of w
 | mixed_numeric_and_see | mixed_captured_and_see | 8 | 30 |
 | mixed_invoiced_and_see | mixed_numeric_and_see | 1 | 2 |
 
-The shipments add up to 7,030 and the line rows to 10,324. The column `shipments_with_two_numeric_freights` is 0 on every row of `21-text_pattern_by_shipment.csv`, and the same holds for weight.
+The shipments add up to 7,030 and the line rows to 10,324. The column `shipments_with_two_numeric_freights` is 0 on every row of `06-text_pattern_by_shipment.csv`, and the same holds for weight.
 
 The freight patterns, rolled up from that table, are still text, not a rate.
 
@@ -161,7 +161,7 @@ The chart draws constant freight strings in blue and the 1,299 shipments whose f
 
 ### Four shipments, so that the strings are visible
 
-The smallest shipment in each mixed pattern is shown below, which is not a sample of dollars (`22-disagreement_examples.csv`).
+The smallest shipment in each mixed pattern is shown below, which is not a sample of dollars (`07-disagreement_examples.csv`).
 
 Numeric freight on the Yes line and a See pointer on the other line: `ASN-10007`, Air, two lines.
 
@@ -195,7 +195,7 @@ Averaging 1,082.89 with the text `See ASN-10007 (ID#:23194)` is not a defined op
 
 ### Where the non-pointer text sits
 
-`First Line Designation` Yes appears on exactly one line of every shipment, 7,030 of 7,030 (`24-first_line_designation.csv`). The See check comes from `23-see_pointer_check.csv`.
+`First Line Designation` Yes appears on exactly one line of every shipment, 7,030 of 7,030 (`09-first_line_designation.csv`). The See check comes from `08-see_pointer_check.csv`.
 
 | Check | Lines |
 |---|---:|
@@ -217,7 +217,7 @@ The next table gives the class of the text on that Yes line, one shipment per ro
 | numeric | captured_separately | 23 |
 | invoiced_separately | numeric | 1 |
 
-The rows add up to 7,030 (`25-yes_line_text_class.csv`). The 6,175 numeric-and-numeric shipments include `ASN-22365`, whose weight is 0, so the weighed set is 6,174; that drop is counted in the scorecard.
+The rows add up to 7,030 (`10-yes_line_text_class.csv`). The 6,175 numeric-and-numeric shipments include `ASN-22365`, whose weight is 0, so the weighed set is 6,174; that drop is counted in the scorecard.
 
 The table reconciles to the line classes. The file holds 6,198 numeric freight lines, and the numeric Yes lines number 6,175 plus 23, also 6,198, so every numeric freight string sits on a Yes line. Included Yes lines total 593, matching the constant-included shipments, which hold all 1,442 included lines; invoiced Yes lines total 239, every invoiced line in the file.
 
@@ -240,7 +240,7 @@ Freight, on every line, over a denominator of 10,324:
 | included_in_price | `Freight Included in Commodity Cost` | 1,442 | 14.0% |
 | invoiced_separately | `Invoiced Separately` | 239 | 2.3% |
 
-The counts add up to 10,324, and the shares are those counts over 10,324 (`26-freight_class_counts.csv`). The chart below counts lines, and its title states that it is not a cost rate.
+The counts add up to 10,324, and the shares are those counts over 10,324 (`11-freight_class_counts.csv`). The chart below counts lines, and its title states that it is not a cost rate.
 
 ![Freight text class on every line, not a cost rate](../02-visualizations/03-freight_class_by_line.png)
 
@@ -252,7 +252,7 @@ Weight, on every line, over the same denominator:
 | see_another_note | the same See pointer as the freight cell on that row | 2,445 | 23.7% |
 | captured_separately | `Weight Captured Separately` | 1,507 | 14.6% |
 
-The counts add up to 10,324 (`27-weight_class_counts.csv`). The 2,445 weight pointers are the same strings as the 2,445 freight pointers, not a second population.
+The counts add up to 10,324 (`12-weight_class_counts.csv`). The 2,445 weight pointers are the same strings as the 2,445 freight pointers, not a second population.
 
 ### Line class inside mode and INCO term
 
@@ -269,7 +269,7 @@ Freight class by `Shipment Mode`, where blank mode is a null rather than a mode 
 | Truck | 958 | 32 | 1,166 | 674 | 2,830 |
 | All lines | 1,442 | 239 | 6,198 | 2,445 | 10,324 |
 
-Each row adds up to its mode's line count (`28-freight_class_by_mode.csv`).
+Each row adds up to its mode's line count (`13-freight_class_by_mode.csv`).
 
 Freight class by `Vendor INCO Term`, at the same grain and with the same warning:
 
@@ -285,20 +285,20 @@ Freight class by `Vendor INCO Term`, at the same grain and with the same warning
 | N/A - From RDC | 186 | 76 | 3,205 | 1,937 | 5,404 |
 | All lines | 1,442 | 239 | 6,198 | 2,445 | 10,324 |
 
-The DDP lines add up to 1,443, the EXW lines to 2,778 and the RDC lines to 5,404 (`29-freight_class_by_inco.csv`).
+The DDP lines add up to 1,443, the EXW lines to 2,778 and the RDC lines to 5,404 (`14-freight_class_by_inco.csv`).
 
 On this line grain, the most common freight string on DDP lines is `Freight Included in Commodity Cost` (1,123 of 1,443), whereas the most common on EXW lines is a plain decimal (2,167 of 2,778). That is the plan's INCO hypothesis expressed as a description of the text: a term can hide the freight inside the product price, and since that phrase was not coded as zero, those lines do not register as a cheap rate. It is not, however, a finding that DDP shipments are expensive or cheap.
 
 ### Edges of the numeric strings
 
-This is neither a mean nor a per-kilogram rate; it is counted so that a zero denominator is not discovered later (`37-numeric_range_notes.csv`).
+This is neither a mean nor a per-kilogram rate; it is counted so that a zero denominator is not discovered later (`22-numeric_range_notes.csv`).
 
 | Column | Numeric lines | Min | Max | Negative | Zero | Positive |
 |---|---:|---:|---:|---:|---:|---:|
 | Freight Cost (USD) | 6,198 | 0.75 | 289,653.2 | 0 | 0 | 6,198 |
 | Weight (Kilograms) | 6,372 | 0 | 857354 | 0 | **1** | 6,371 |
 
-The one zero weight is a genuine numeric zero, not a parse failure (`38-zero_weight_lines.csv`).
+The one zero weight is a genuine numeric zero, not a parse failure (`23-zero_weight_lines.csv`).
 
 | ID | ASN/DN # | First line | Mode | Weight | Freight | Line item value |
 |---|---|---|---|---:|---:|---:|
@@ -316,7 +316,7 @@ Three columns contain any null, and freight and weight are not among them. On th
 | Shipment Mode | **360** | **360** | 3.5% |
 | Line Item Insurance (USD) | 287 | 287 | 2.8% |
 
-The other 30 columns have no null and no blank string (`30-null_counts.csv`). Dosage is not an input to this question, and insurance is not the headline metric; the 287 null insurance values were neither filled with zero nor added to freight.
+The other 30 columns have no null and no blank string (`15-null_counts.csv`). Dosage is not an input to this question, and insurance is not the headline metric; the 287 null insurance values were neither filled with zero nor added to freight.
 
 Blank `Shipment Mode` covers 360 of 10,324 lines: 211 numeric freight, 100 See pointers and 49 included in price. They are not a mode.
 
@@ -332,7 +332,7 @@ These tables count lines, not shipments, over a denominator of 10,324.
 | Ocean | 371 | 3.6% |
 | (blank) | 360 | 3.5% |
 
-Four named modes plus blank make 10,324 (`33-mode_line_counts.csv`).
+Four named modes plus blank make 10,324 (`18-mode_line_counts.csv`).
 
 | Vendor INCO Term | Lines | Share of 10,324 |
 |---|---:|---:|
@@ -345,13 +345,13 @@ Four named modes plus blank make 10,324 (`33-mode_line_counts.csv`).
 | DAP | 9 | 0.1% |
 | CIF | 3 | 0.0% |
 
-Eight terms make 10,324 (`34-inco_line_counts.csv`).
+Eight terms make 10,324 (`19-inco_line_counts.csv`).
 
-These line counts rank nothing by cost. Air having the most lines does not, by itself, make air the expensive mode; the shipment-level comparison comes in the scorecard section, on the weighed set.
+These line counts rank nothing by cost. Air having the most lines does not, by itself, make air the expensive mode; the shipment-level comparison is the scorecard section, on the weighed set.
 
 ## 7. Cardinality
 
-The counts are distinct non-null labels, a null not being a level (`31-cardinality.csv`).
+The counts are distinct non-null labels, a null not being a level (`16-cardinality.csv`).
 
 | Column | Distinct non-null | Nulls |
 |---|---:|---:|
@@ -366,7 +366,7 @@ The counts are distinct non-null labels, a null not being a level (`31-cardinali
 | Fulfill Via | 2 | 0 |
 | First Line Designation | 2 | 0 |
 
-73 vendors, 43 countries and 88 manufacturing sites: that is the cardinality a one-hot encoding would have to carry. Whitespace does not split a vendor into two (`32-whitespace_labels.csv`).
+73 vendors, 43 countries and 88 manufacturing sites: that is the cardinality a one-hot encoding would have to carry. Whitespace does not split a vendor into two (`17-whitespace_labels.csv`).
 
 | Column | Rows with an internal double space | Distinct raw | Distinct if internal whitespace is collapsed |
 |---|---:|---:|---:|
@@ -377,7 +377,7 @@ The counts are distinct non-null labels, a null not being a level (`31-cardinali
 
 Collapsing internal whitespace leaves the counts unchanged, and the cardinality above uses the raw string.
 
-Manufacturing site is the column that is not constant. The number of distinct sites sharing one note comes from `39-manufacturing_site_mix.csv`.
+Manufacturing site is the column that is not constant. The number of distinct sites sharing one note comes from `24-manufacturing_site_mix.csv`.
 
 | Distinct sites on the shipment | Shipments |
 |---:|---:|
@@ -407,7 +407,7 @@ The three delivery columns all use `dd-Mon-yy` (`2-Jun-06`), and the script pars
 | Delivered to Client Date | 10,324 | 10,324 | **0** | 2006-05-02 | 2015-09-14 | 0 |
 | Delivery Recorded Date | 10,324 | 10,324 | **0** | 2006-05-02 | 2015-09-14 | 0 |
 
-Delivered-to-client dates run from 2 May 2006 to 14 September 2015, and scheduled delivery dates run to 31 December 2015 (`35-date_window.csv`). That is the window of the extract, neither a trend nor a lead time result. The extract is historical, and a rate from these years is not a current market rate.
+Delivered-to-client dates run from 2 May 2006 to 14 September 2015, and scheduled delivery dates run to 31 December 2015 (`20-date_window.csv`). That is the window of the extract, neither a trend nor a lead time result. The extract is historical, and a rate from these years is not a current market rate.
 
 `PQ First Sent to Client Date` and `PO Sent to Vendor Date` do not define the window, since they mix slash dates with sentinel labels. The slash dates were counted but not parsed into an earliest and a latest date, and the sentinels were not dropped.
 
@@ -416,7 +416,7 @@ Delivered-to-client dates run from 2 May 2006 to 14 September 2015, and schedule
 | PQ First Sent to Client Date | 7,643 | 2,681 |
 | PO Sent to Vendor Date | 4,592 | 5,732 |
 
-Each column adds up to 10,324. The non-slash labels come from `36-non_delivery_date_labels.csv`.
+Each column adds up to 10,324. The non-slash labels come from `21-non_delivery_date_labels.csv`.
 
 | Column | Label | Lines |
 |---|---|---:|
@@ -427,7 +427,7 @@ Each column adds up to 10,324. The non-slash labels come from `36-non_delivery_d
 
 ## 9. Line item value
 
-At line grain, every `Line Item Value` is a plain decimal (`40-line_item_value_check.csv`).
+At line grain, every `Line Item Value` is a plain decimal (`25-line_item_value_check.csv`).
 
 | Check | Result |
 |---|---:|
@@ -445,15 +445,15 @@ The kept count reflects the Yes-line rule, that is, numeric freight on the Yes l
 
 I accepted the Yes-line rule on 2026-09-29. The gate story above stands, and `gate_passed` is still 0; the rates in this section are the rule applied after the gate, and the script writes both.
 
-One shipment stands for each `ASN/DN #`. The freight string and the weight string come from the single `First Line Designation` Yes line. Mode, vendor, country and INCO term are copied, given that each is already constant on all 7,030 notes. Manufacturing site is not copied, since it varies on 880 notes and the rule picks no site; there is accordingly no site column on `02-shipment_rollup.csv` and no `kpi_by_site` file.
+One shipment stands for each `ASN/DN #`. The freight string and the weight string come from the single `First Line Designation` Yes line. Mode, vendor, country and INCO term are copied, given that each is already constant on all 7,030 notes. Manufacturing site is not copied, since it varies on 880 notes and the rule picks no site; there is accordingly no site column on `26-shipment_rollup.csv` and no `kpi_by_site` file.
 
 Line item value is summed across the lines of the note; freight is not. A See line is neither a second freight bill nor a zero, and neither `Freight Included in Commodity Cost` nor `Invoiced Separately` is a zero either.
 
-`04-src/01-analyze_freight.py` keeps the raw-string gate, writes it to `20-shipment_rollup_status.csv` and then builds the rollup. If a shipment ever carries two different numeric freight strings, two different numeric weights or anything other than exactly one Yes line, the script stops. Those are the facts on which the rule was accepted, and a rate computed after they ceased to hold would amount to a silent change of rule.
+`04-src/01-analyze_freight.py` keeps the raw-string gate, writes it to `05-shipment_rollup_status.csv` and then builds the rollup. If a shipment ever carries two different numeric freight strings, two different numeric weights or anything other than exactly one Yes line, the script stops. Those are the facts on which the rule was accepted, and a rate computed after they ceased to hold would amount to a silent change of rule.
 
 ## Shipment rollup
 
-`02-shipment_rollup.csv` holds one row per `ASN/DN #`, 7,030 rows. The exclusion reason explains why a shipment sits outside the weighed set, and `kept` means it is in the weighed set.
+`26-shipment_rollup.csv` holds one row per `ASN/DN #`, 7,030 rows. The exclusion reason explains why a shipment sits outside the weighed set, and `kept` means it is in the weighed set.
 
 | exclusion_reason | Shipments | What it means |
 |---|---:|---|
@@ -483,7 +483,7 @@ There are two denominators; they are not the same set, and neither is 7,030.
 | Shipments at or below p95 | 5,865 |
 | Mean of those 5,865 | 10.19 |
 
-The 5,865 shipments at or below the 95th percentile and the 309 above it make 6,174, and those 309 are why the mean is about 38.93 while the median is about 7.26. The maximum is `DN-1683`, an air charter from vendor `SCMS from RDC` weighing 4 kg, with freight of 124,350.82 USD and a rate of about 31,088 per kilogram. One light charter is not the typical shipment. The median is the headline, and the mean sits beside it so that the tail remains visible (`03-kpi_overall.csv`).
+The 5,865 shipments at or below the 95th percentile and the 309 above it make 6,174, and those 309 are why the mean is about 38.93 while the median is about 7.26. The maximum is `DN-1683`, an air charter from vendor `SCMS from RDC` weighing 4 kg, with freight of 124,350.82 USD and a rate of about 31,088 per kilogram. One light charter is not the typical shipment. The median is the headline, and the mean sits beside it so that the tail remains visible (`27-kpi_overall.csv`).
 
 **Freight over the sum of line item value** requires numeric Yes-line freight and a positive value sum, but no weight, and covers 6,186 shipments.
 
@@ -502,7 +502,7 @@ Total numeric freight on the priced set, with the Yes line counted once per ship
 
 ## By mode
 
-The population is all 7,030 shipments, with the rate computed on the weighed subset. Blank mode is a null, labeled `(blank)`, not a fifth mode anyone chose; it stays in the table because 211 weighed shipments would otherwise vanish (`04-kpi_by_mode.csv`). Rows are sorted with rank-eligible rows first, by median freight per kilogram, and every mode here has at least 20 weighed shipments, so nothing in this cut is suppressed.
+The population is all 7,030 shipments, with the rate computed on the weighed subset. Blank mode is a null, labeled `(blank)`, not a fifth mode anyone chose; it stays in the table because 211 weighed shipments would otherwise vanish (`28-kpi_by_mode.csv`). Rows are sorted with rank-eligible rows first, by median freight per kilogram, and every mode here has at least 20 weighed shipments, so nothing in this cut is suppressed.
 
 | Shipment mode | Shipments | Weighed n | Median freight per kg | Mean freight per kg | Median freight-to-value | Total numeric freight | Included | Invoiced | Weight not numeric | Weight not positive |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -524,7 +524,7 @@ The freight-to-value count is not the weighed count. Air's freight-to-value coun
 
 ## Quantiles
 
-`15-kpi_freight_per_kg_quantiles.csv` gives freight per kilogram on the weighed set, where the 50th percentile is the median, and the script checks that the two match.
+`40-kpi_freight_per_kg_quantiles.csv` gives freight per kilogram on the weighed set, where the 50th percentile is the median, and the script checks that the two match.
 
 | Slice | n | Mean | p10 | p25 | p50 | p75 | p90 | p95 | Max |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -538,7 +538,7 @@ The freight-to-value count is not the weighed count. Air's freight-to-value coun
 
 Air charter is the lesson of mean against median within a single mode. Half of its 423 shipments sit at or below about 4.32 USD per kilogram, yet its 95th percentile is about 199.22, and its maximum is the 4 kg charter. Inside the 500 to 5,000 kg band, by contrast, the mean (about 7.31) and the median (about 5.71) are close, and the maximum is about 86.1 rather than 31,088. The gap therefore stems from the light tail and a few extreme bills, not from a second typical rate.
 
-![The median is the typical shipment; the mean is the tail](../02-visualizations/06-median_vs_mean_by_mode.png)
+![The median is the typical shipment; the mean is the tail](../02-visualizations/05-median_vs_mean_by_mode.png)
 
 The chart sets each named mode's median beside its mean, and air charter shows the widest gap, a median of about 4.32 against a mean of about 162.33.
 
@@ -546,7 +546,7 @@ Freight-to-value, on 6,186 priced shipments with a positive value sum, has the s
 
 ## By country, vendor and INCO term
 
-The columns match the mode cut, on every shipment. The full files are `05-kpi_by_country.csv` (43 countries), `06-kpi_by_vendor.csv` (73 vendors) and `07-kpi_by_inco.csv` (8 terms). A row is **rank-eligible** when it has at least **20** weighed shipments; rows under that threshold stay in those files, marked `rank_eligible` 0, and are repeated in `01-kpi_small_n.csv` (172 rows), so that a sort by median is not mistaken for a ranking of a handful of shipments. The threshold is a count, not a p-value.
+The columns match the mode cut, on every shipment. The full files are `29-kpi_by_country.csv` (43 countries), `30-kpi_by_vendor.csv` (73 vendors) and `31-kpi_by_inco.csv` (8 terms). A row is **rank-eligible** when it has at least **20** weighed shipments; rows under that threshold stay in those files, marked `rank_eligible` 0, and are repeated in `39-kpi_small_n.csv` (172 rows), so that a sort by median is not mistaken for a ranking of a handful of shipments. The threshold is a count, not a p-value.
 
 Among the uncontrolled cuts, **21** vendors and **24** countries are rank-eligible; the other 52 vendors and 19 countries sit in the small-n file. Three INCO terms fall under the threshold, DDU (2 weighed shipments), DAP (3) and CIF (2), so they are not ranked.
 
@@ -566,9 +566,9 @@ The shipments add up to 7,030, counting the three small terms. DDP's weighed med
 
 ## Mode control and the weight band
 
-The most common mode by shipment count is **Air**, with 4,541 shipments, 4,096 of them weighed (`13-kpi_controls.csv`).
+The most common mode by shipment count is **Air**, with 4,541 shipments, 4,096 of them weighed (`37-kpi_controls.csv`).
 
-The size control is one stated band: **weight from 500 kg to 5,000 kg**, inclusive, on the weighed set. The edges are fixed in the script rather than re-estimated from a quantile on each run, and the reasoning behind them was measured on `02-shipment_rollup.csv`. The weighed-set weight median is about **1,055** kg, the 25th percentile about **210** and the 75th about **3,336**, while the maximum is **857,354** kg. Shipments at or under 100 kg number **1,026**, and their median freight per kilogram is about **30.43**, against 7.26 overall; that left tail rests on a small denominator. 500 kg starts above it while still containing the median weight, and 5,000 kg sits above the 75th percentile and well below the long right tail. Inside the band every named mode still has at least 20 weighed shipments, the condition the script checks before it uses the band as a control.
+The size control is one stated band: **weight from 500 kg to 5,000 kg**, inclusive, on the weighed set. The edges are fixed in the script rather than re-estimated from a quantile on each run, and the reasoning behind them was measured on `26-shipment_rollup.csv`. The weighed-set weight median is about **1,055** kg, the 25th percentile about **210** and the 75th about **3,336**, while the maximum is **857,354** kg. Shipments at or under 100 kg number **1,026**, and their median freight per kilogram is about **30.43**, against 7.26 overall; that left tail rests on a small denominator. 500 kg starts above it while still containing the median weight, and 5,000 kg sits above the 75th percentile and well below the long right tail. Inside the band every named mode still has at least 20 weighed shipments, the condition the script checks before it uses the band as a control.
 
 | Mode inside 500 to 5,000 kg | Weighed n | Median freight per kg | Mean |
 |---|---:|---:|---:|
@@ -578,15 +578,15 @@ The size control is one stated band: **weight from 500 kg to 5,000 kg**, inclusi
 | Truck | 506 | 3.28 | 3.79 |
 | Ocean | 105 | 2.25 | 3.78 |
 
-The band holds **2,856** shipments (`12-kpi_by_mode_weight_band.csv`). Its population is already weighed, so the exclusion columns are 0. Air's median remains above air charter, truck and ocean, so holding weight inside this band does not reduce the mode gap to 'you only pay for kilograms'. The air mean and median are close here (about 8.42 and 7.09); the wild air mean of about 33.5 came from shipments outside this band.
+The band holds **2,856** shipments (`36-kpi_by_mode_weight_band.csv`). Its population is already weighed, so the exclusion columns are 0. Air's median remains above air charter, truck and ocean, so holding weight inside this band does not reduce the mode gap to 'you only pay for kilograms'. The air mean and median are close here (about 8.42 and 7.09); the wild air mean of about 33.5 came from shipments outside this band.
 
 The reference median for a vendor or a country is therefore the air median inside the band: about **7.09**, on **1,971** shipments.
 
-Country and vendor medians inside all Air shipments are in `08-kpi_by_country_within_top_mode.csv` and `09-kpi_by_vendor_within_top_mode.csv`; the same medians inside Air and the weight band are in `10-kpi_by_country_within_top_mode_weight_band.csv` and `11-kpi_by_vendor_within_top_mode_weight_band.csv`; and `14-kpi_control_survival.csv` places the three medians on one row for every vendor and country with at least 20 weighed shipments on the whole file.
+Country and vendor medians inside all Air shipments are in `32-kpi_by_country_within_top_mode.csv` and `33-kpi_by_vendor_within_top_mode.csv`; the same medians inside Air and the weight band are in `34-kpi_by_country_within_top_mode_weight_band.csv` and `35-kpi_by_vendor_within_top_mode_weight_band.csv`; and `38-kpi_control_survival.csv` places the three medians on one row for every vendor and country with at least 20 weighed shipments on the whole file.
 
 Before the weight band is applied, the twelve air vendors with at least 50 weighed air shipments rank as follows, with Orgenics at the top.
 
-![Air vendors with at least 50 weighed air shipments](../02-visualizations/07-air_vendor_medians.png)
+![Air vendors with at least 50 weighed air shipments](../02-visualizations/06-air_vendor_medians.png)
 
 A high uncontrolled median **does not survive** unless at least 20 weighed shipments sit inside Air and the band. Once that count is met, 'above the reference' means the controlled median is higher than that of the typical air shipment of similar weight. It is still not a savings figure.
 
@@ -645,7 +645,7 @@ No country is called expensive. The names that looked expensive on the uncontrol
 
 ## Hypotheses from the plan
 
-These were descriptive claims the plan allowed this stage to support or reject; they are neither causal nor a regression.
+These were descriptive claims the plan allowed the analysis to support or reject; they are neither causal nor a regression.
 
 First, air and air charter would show a higher median freight per kilogram than ocean or truck. **Supported on the weighed set.** Air at about 10.02 (4,096 shipments) and air charter at about 4.32 (423) both sit above truck at about 2.50 (1,162) and ocean at about 1.68 (282), although air charter is not above air; the same order holds inside the 500 to 5,000 kg band, where air stands at about 7.09, air charter 6.43, truck 3.28 and ocean 2.25.
 
@@ -655,7 +655,7 @@ Third, `Vendor INCO Term` changes what freight is visible, and a term that often
 
 Fourth, a vendor, site or country can look expensive only because of mix. **Supported for the names in the mix table**: Botswana, Sudan, South Sudan, Namibia, Orasure, Hoffmann-La Roche, BIO-RAD and Aspen. Site was not tested, since manufacturing site is not on the scorecard, and Orgenics does not fit the hypothesis, its high median persisting inside air and the weight band.
 
-Fifth, a savings case on a mode shift. **Out of scope for this stage**; it requires someone to state which shipments could actually change mode.
+Fifth, a savings case on a mode shift. **Out of scope for the analysis**; it requires someone to state which shipments could actually change mode, and the what-if in Execute states that share as a labeled assumption.
 
 ## SQL
 

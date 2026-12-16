@@ -10,8 +10,8 @@ that can be looked up there.
 Run it from anywhere: python3 04-src/04-make_charts.py
 
 Outputs in 02-visualizations/:
-    06-median_vs_mean_by_mode.png
-    07-air_vendor_medians.png
+    05-median_vs_mean_by_mode.png
+    06-air_vendor_medians.png
     08-what_if_upper_bound.png
 """
 
@@ -44,7 +44,7 @@ def save(fig, name):
 def median_vs_mean_by_mode() -> None:
     # The median is the typical weighed shipment; the mean is the tail. Both
     # sit on one axis so that the gap between them is the message.
-    t = pd.read_csv(PROC / "04-kpi_by_mode.csv").set_index("shipment_mode").loc[NAMED_MODES]
+    t = pd.read_csv(PROC / "28-kpi_by_mode.csv").set_index("shipment_mode").loc[NAMED_MODES]
     fig, ax = plt.subplots(figsize=(8.6, 4.4))
     x = range(len(NAMED_MODES))
     ax.bar([i - 0.2 for i in x], t["median_freight_per_kg"], 0.4, color=BLUE, label="Median")
@@ -58,12 +58,12 @@ def median_vs_mean_by_mode() -> None:
     ax.set_title("The median is the typical shipment; the mean is the tail")
     ax.legend(frameon=False)
     tidy(ax)
-    save(fig, "06-median_vs_mean_by_mode.png")
+    save(fig, "05-median_vs_mean_by_mode.png")
 
 
 def air_vendor_medians() -> None:
     # Air vendors with at least 50 weighed air shipments, Orgenics highlighted.
-    t = pd.read_csv(PROC / "09-kpi_by_vendor_within_top_mode.csv")
+    t = pd.read_csv(PROC / "33-kpi_by_vendor_within_top_mode.csv")
     t = t[t["weighed_n"] >= VENDOR_MIN_WEIGHED].sort_values("median_freight_per_kg")
     colors = [ORANGE if v.startswith("Orgenics") else BLUE for v in t["vendor"]]
     labels = [v if len(v) <= 34 else v[:32] + "..." for v in t["vendor"]]
@@ -75,7 +75,7 @@ def air_vendor_medians() -> None:
     ax.set_xlabel("Median freight per kg on air (USD)")
     ax.set_title(f"Air vendors with at least {VENDOR_MIN_WEIGHED} weighed air shipments")
     tidy(ax)
-    save(fig, "07-air_vendor_medians.png")
+    save(fig, "06-air_vendor_medians.png")
 
 
 def what_if_upper_bound() -> None:

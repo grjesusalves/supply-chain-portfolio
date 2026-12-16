@@ -1,10 +1,10 @@
 # Execute: freight cost (USAID SCMS)
 
-PACE stage: **Execute**. The typical weighed shipment cost 7.26 USD per kilogram, and the largest dollar figure this project will put on a slide, 25.8 million USD, is an upper bound on a what-if, not a saving; this page ties together that scenario, the two write-ups and the dashboard. It fits no new formula and publishes no workbook. The scorecard comes from Analyze and the log model from Construct, and both were checked again in `04-src/03-execute_freight.py`; where this run prints a coefficient one digit longer than [Construct](03-construct.md), the value comes from that fit, and the headline model's R-squared matched `43-construct_metrics.csv` at **0.666**.
+The typical weighed shipment cost 7.26 USD per kilogram, and the largest dollar figure in this project, 25.8 million USD, is an upper bound on a what-if, not a saving; this page ties together that scenario, the two write-ups and the dashboard. It fits no new formula and publishes no workbook. The scorecard comes from Analyze and the log model from Construct, and both were checked again in `04-src/03-execute_freight.py`; where this run prints a coefficient one digit longer than [Construct](03-construct.md), the value comes from that fit, and the headline model's R-squared matched `42-construct_metrics.csv` at **0.666**.
 
 ## What I deliver
 
-A hiring manager receives three things, beside the dashboard described below.
+Three deliverables sit beside the dashboard described below.
 
 1. The one-page decision, in the [executive summary](05-executive-summary.md).
 2. The longer scorecard, model and scenario, in the [business report](06-business-report.md).
@@ -36,7 +36,7 @@ Five things could make the figure wrong. First, truck may not be feasible for th
 
 ## Where the dashboard fits
 
-`03-data/02-processed/42-shipment_weighed.csv` is the weighed set, **6,174** rows, which this stage checked against the Yes-line rollup. It was not rewritten, and it carries no savings column, because a summed counterfactual on that file would look like an invoice; the what-if stays in the scenario CSVs.
+`03-data/02-processed/53-shipment_weighed.csv` is the weighed set, **6,174** rows, which was checked against the Yes-line rollup and not rewritten; the what-if stays in the scenario CSVs.
 
 The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), summarizes that file with a mode picker and sortable tables, and GitHub Pages serves it at <https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/>; the summary charts come from `04-src/04-make_charts.py`.
 

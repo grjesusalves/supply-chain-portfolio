@@ -3,7 +3,7 @@
 
 The outcome is freight per kilogram on the 6,174 weighed shipments of the
 Yes-line rollup, and the model interpreted is OLS of the log of that rate,
-neither OLS of the raw rate nor a model of raw freight dollars. This stage
+neither OLS of the raw rate nor a model of raw freight dollars. The construct script
 prices no savings scenario and writes no executive summary.
 
 Run from the repo root:
@@ -27,8 +27,8 @@ Input (git-ignored, already on disk; this script does not copy it):
 
 Outputs under 04-freight-cost-analysis/:
     03-data/02-processed/43-construct_*.csv to 53-construct_*.csv
-    02-visualizations/05-construct_mode_coefficients.png
-    03-data/02-processed/42-shipment_weighed.csv
+    02-visualizations/07-construct_mode_coefficients.png
+    03-data/02-processed/53-shipment_weighed.csv
 
 The shipment dashboard file is one row per weighed ASN/DN, not a second copy
 of the line extract, and it carries neither insurance nor manufacturing site.
@@ -569,7 +569,7 @@ def mode_chart(coef: pd.DataFrame, meta: dict) -> None:
     ax.legend(frameon=False, loc="lower right")
     fig.tight_layout()
     IMG.mkdir(parents=True, exist_ok=True)
-    fig.savefig(IMG / "05-construct_mode_coefficients.png", dpi=120)
+    fig.savefig(IMG / "07-construct_mode_coefficients.png", dpi=120)
     plt.close(fig)
 
 
@@ -604,7 +604,7 @@ def write_dashboard(shipments: pd.DataFrame, model_keys: pd.Series) -> Path:
     if (out["shipment_mode"] == "(blank)").sum() != EXPECTED_BLANK_WEIGHED:
         raise SystemExit("blank mode missing from the dashboard file")
     DASH.mkdir(parents=True, exist_ok=True)
-    path = PROC / "42-shipment_weighed.csv"
+    path = PROC / "53-shipment_weighed.csv"
     out.sort_values("asn_dn").to_csv(path, index=False)
     return path
 
@@ -897,14 +897,14 @@ def main() -> None:
         ]
     )
 
-    save_csv(pd.DataFrame(metrics), "43-construct_metrics.csv")
-    save_csv(coef_df, "44-construct_coefficients.csv")
-    save_csv(references, "45-construct_reference_levels.csv")
-    save_csv(sensitivity, "46-construct_sensitivity.csv")
-    save_csv(sample, "47-construct_sample.csv")
-    save_csv(grouping, "48-construct_grouping.csv")
-    save_csv(wald, "49-construct_wald.csv")
-    save_csv(orgenics_mix(model, meta["orgenics_name"]), "50-construct_orgenics_by_mode.csv")
+    save_csv(pd.DataFrame(metrics), "42-construct_metrics.csv")
+    save_csv(coef_df, "43-construct_coefficients.csv")
+    save_csv(references, "44-construct_reference_levels.csv")
+    save_csv(sensitivity, "45-construct_sensitivity.csv")
+    save_csv(sample, "46-construct_sample.csv")
+    save_csv(grouping, "47-construct_grouping.csv")
+    save_csv(wald, "48-construct_wald.csv")
+    save_csv(orgenics_mix(model, meta["orgenics_name"]), "49-construct_orgenics_by_mode.csv")
     # Weight by mode is why a low unconditional rate can flip once log(weight)
     # is on the right-hand side. INCO by mode is why ocean can then lose
     # the gap that weight alone did not remove. Neither table is a model.
@@ -920,14 +920,14 @@ def main() -> None:
                 "mean_freight_per_kg": float(sub["freight_per_kg"].mean()),
             }
         )
-    save_csv(pd.DataFrame(descriptives), "51-construct_mode_weight.csv")
+    save_csv(pd.DataFrame(descriptives), "50-construct_mode_weight.csv")
     inco_by_mode = (
         pd.crosstab(model["mode"], model["inco_grouped"])
         .reset_index()
         .rename(columns={"mode": "shipment_mode"})
     )
-    save_csv(inco_by_mode, "52-construct_inco_by_mode.csv")
-    save_csv(run, "53-construct_run.csv")
+    save_csv(inco_by_mode, "51-construct_inco_by_mode.csv")
+    save_csv(run, "52-construct_run.csv")
     mode_chart(coef_df, meta)
     dashboard = write_dashboard(shipments, model["asn_dn"])
 

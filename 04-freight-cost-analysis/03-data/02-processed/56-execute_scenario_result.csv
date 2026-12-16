@@ -175,7 +175,7 @@ p95_truck_coef,-0.5270787245364076
 p95_truck_contains_0,0
 p95_truck_expm1,-0.4096730390852022
 p95_truck_term,"C(mode, Treatment(reference='Air'))[T.Truck]"
-extract_path,dashboards/shipment_weighed.csv
+extract_path,03-data/02-processed/53-shipment_weighed.csv
 extract_rows,6174
 extract_rewritten,0
 extract_check,matches

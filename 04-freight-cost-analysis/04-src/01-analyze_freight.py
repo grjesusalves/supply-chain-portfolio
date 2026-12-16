@@ -97,7 +97,7 @@ ACCEPTED_RULE = "yes_line"
 ACCEPTED_RULE_DATE = "2026-09-29"
 
 # Cuts with fewer weighed shipments than this stay in the tables and in
-# 01-kpi_small_n.csv, and they are kept out of the ranking. A median on
+# 39-kpi_small_n.csv, and they are kept out of the ranking. A median on
 # n = 3 is not a vendor comparison.
 RANK_MIN_WEIGHED = 20
 
@@ -113,7 +113,7 @@ WEIGHT_BAND_LO_KG = 500.0
 WEIGHT_BAND_HI_KG = 5000.0
 
 # Fields a shipment rollup would have to copy. Freight and weight are the
-# gate. The others are recorded so a later stage does not assume they are
+# gate. The others are recorded so that no rollup assumes they are
 # constant just because the note id is shared.
 CONSTANCY_COLUMNS = (
     "Freight Cost (USD)",
@@ -134,7 +134,7 @@ def load_raw(path: Path) -> pd.DataFrame:
     """Read the delivery-line file as Latin-1 text and refuse a different shape.
 
     Every freight and weight value stays a string. A numeric dtype would
-    turn the non-numeric labels into NaN and hide the thing this stage
+    turn the non-numeric labels into NaN and hide the thing this script
     has to count. UTF-8 is tried first only to prove it is the wrong codec.
     """
     if path.name != "SCMS_Delivery_History_Dataset.csv":
@@ -429,7 +429,7 @@ def see_pointer_check(df: pd.DataFrame) -> pd.DataFrame:
     """What a See line points at. This is a description, not a rollup rule.
 
     The locked rule says: if the freight string is not constant, do not
-    invent a shipment figure. The pointer check tells a later stage whether
+    invent a shipment figure. The pointer check records whether
     the disagreement is two charges or a line pointing at another line.
     """
     see = df[df["freight_class"] == "see_another_note"].copy()
@@ -547,7 +547,7 @@ def null_table(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def cardinality_table(df: pd.DataFrame) -> pd.DataFrame:
-    """How many distinct labels a later model would have to carry.
+    """How many distinct labels a regression would have to carry.
 
     Null Shipment Mode is not a level in distinct_non_null. It is counted
     beside that number so the blank is not mistaken for a mode called nan.
@@ -605,7 +605,7 @@ def label_counts(df: pd.DataFrame, column: str) -> pd.DataFrame:
     so a shipment count would require a rule for which line speaks for the note.
     """
     series = df[column].fillna("(blank)")
-    # A real level whose name is (blank) would be ambiguous. There isn't one
+    # A real level whose name is (blank) would be ambiguous. There is not one
     # in the known modes or INCO terms; refuse if that changes.
     if column == "Shipment Mode" and (df[column] == "(blank)").any():
         raise SystemExit("a shipment mode is literally named (blank)")
@@ -891,8 +891,8 @@ def save_csv(df: pd.DataFrame, name: str, max_rows: int = 500) -> Path:
 def save_charts(freight_classes: pd.DataFrame, patterns: pd.DataFrame) -> None:
     """Two charts that explain the gate. Neither is a freight rate.
 
-    A median-by-mode bar is the chart this project will want once a shipment
-    figure exists. Drawing it now, from lines, would repeat a delivery-note
+    A median-by-mode bar needs a shipment figure, and the scorecard charts
+    draw it from the weighed set. Drawing it here, from lines, would repeat a delivery-note
     charge once per line and would count a pointer as if it were a class of cost.
     """
     IMG.mkdir(parents=True, exist_ok=True)
@@ -1370,7 +1370,7 @@ def cut_kpis(shipments: pd.DataFrame, column: str) -> pd.DataFrame:
     """One row per level of a scorecard cut.
 
     rank_eligible is 0 when the weighed count is under RANK_MIN_WEIGHED.
-    Those rows stay in this file. 01-kpi_small_n.csv repeats them so a
+    Those rows stay in this file. 39-kpi_small_n.csv repeats them so a
     sort by median cannot be read as a ranking of tiny groups. Median
     cells are blank, not zero, when the weighed count is zero.
     """
@@ -1771,21 +1771,21 @@ def write_scorecard(shipments: pd.DataFrame) -> list[Path]:
     by_vendor_mode.insert(1, "population", f"all_shipments_mode_{mode}")
 
     return [
-        save_csv(shipments, "02-shipment_rollup.csv", max_rows=len(shipments)),
-        save_csv(overall, "03-kpi_overall.csv"),
-        save_csv(by_mode, "04-kpi_by_mode.csv"),
-        save_csv(by_country, "05-kpi_by_country.csv"),
-        save_csv(by_vendor, "06-kpi_by_vendor.csv"),
-        save_csv(by_inco, "07-kpi_by_inco.csv"),
-        save_csv(by_country_mode, "08-kpi_by_country_within_top_mode.csv"),
-        save_csv(by_vendor_mode, "09-kpi_by_vendor_within_top_mode.csv"),
-        save_csv(by_country_band, "10-kpi_by_country_within_top_mode_weight_band.csv"),
-        save_csv(by_vendor_band, "11-kpi_by_vendor_within_top_mode_weight_band.csv"),
-        save_csv(by_mode_band, "12-kpi_by_mode_weight_band.csv"),
-        save_csv(controls, "13-kpi_controls.csv"),
-        save_csv(survival, "14-kpi_control_survival.csv"),
-        save_csv(small, "01-kpi_small_n.csv", max_rows=800),
-        save_csv(quantiles, "15-kpi_freight_per_kg_quantiles.csv"),
+        save_csv(shipments, "26-shipment_rollup.csv", max_rows=len(shipments)),
+        save_csv(overall, "27-kpi_overall.csv"),
+        save_csv(by_mode, "28-kpi_by_mode.csv"),
+        save_csv(by_country, "29-kpi_by_country.csv"),
+        save_csv(by_vendor, "30-kpi_by_vendor.csv"),
+        save_csv(by_inco, "31-kpi_by_inco.csv"),
+        save_csv(by_country_mode, "32-kpi_by_country_within_top_mode.csv"),
+        save_csv(by_vendor_mode, "33-kpi_by_vendor_within_top_mode.csv"),
+        save_csv(by_country_band, "34-kpi_by_country_within_top_mode_weight_band.csv"),
+        save_csv(by_vendor_band, "35-kpi_by_vendor_within_top_mode_weight_band.csv"),
+        save_csv(by_mode_band, "36-kpi_by_mode_weight_band.csv"),
+        save_csv(controls, "37-kpi_controls.csv"),
+        save_csv(survival, "38-kpi_control_survival.csv"),
+        save_csv(small, "39-kpi_small_n.csv", max_rows=800),
+        save_csv(quantiles, "40-kpi_freight_per_kg_quantiles.csv"),
     ]
 
 
@@ -1852,7 +1852,7 @@ def main() -> None:
                     }
                 ]
             ),
-            "16-shape_check.csv",
+            "01-shape_check.csv",
         ),
         save_csv(
             pd.DataFrame(
@@ -1871,50 +1871,50 @@ def main() -> None:
                     }
                 ]
             ),
-            "17-grain_check.csv",
+            "02-grain_check.csv",
         ),
-        save_csv(lines_per_shipment(df), "18-lines_per_asn.csv"),
-        save_csv(constancy, "19-constancy_by_column.csv"),
-        save_csv(status, "20-shipment_rollup_status.csv"),
-        save_csv(summary, "21-text_pattern_by_shipment.csv"),
-        save_csv(disagreement_examples(df, patterns), "22-disagreement_examples.csv"),
-        save_csv(pointers, "23-see_pointer_check.csv"),
-        save_csv(yes_dist, "24-first_line_designation.csv"),
-        save_csv(yes_line_class_counts(df), "25-yes_line_text_class.csv"),
-        save_csv(freight_classes, "26-freight_class_counts.csv"),
-        save_csv(weight_classes, "27-weight_class_counts.csv"),
-        save_csv(class_by_label(df, "Shipment Mode", "freight_class"), "28-freight_class_by_mode.csv"),
+        save_csv(lines_per_shipment(df), "03-lines_per_asn.csv"),
+        save_csv(constancy, "04-constancy_by_column.csv"),
+        save_csv(status, "05-shipment_rollup_status.csv"),
+        save_csv(summary, "06-text_pattern_by_shipment.csv"),
+        save_csv(disagreement_examples(df, patterns), "07-disagreement_examples.csv"),
+        save_csv(pointers, "08-see_pointer_check.csv"),
+        save_csv(yes_dist, "09-first_line_designation.csv"),
+        save_csv(yes_line_class_counts(df), "10-yes_line_text_class.csv"),
+        save_csv(freight_classes, "11-freight_class_counts.csv"),
+        save_csv(weight_classes, "12-weight_class_counts.csv"),
+        save_csv(class_by_label(df, "Shipment Mode", "freight_class"), "13-freight_class_by_mode.csv"),
         save_csv(
             class_by_label(df, "Vendor INCO Term", "freight_class"),
-            "29-freight_class_by_inco.csv",
+            "14-freight_class_by_inco.csv",
         ),
-        save_csv(null_table(df), "30-null_counts.csv"),
-        save_csv(cardinality_table(df), "31-cardinality.csv"),
-        save_csv(whitespace_labels(df), "32-whitespace_labels.csv"),
-        save_csv(label_counts(df, "Shipment Mode"), "33-mode_line_counts.csv"),
-        save_csv(label_counts(df, "Vendor INCO Term"), "34-inco_line_counts.csv"),
-        save_csv(date_window(df), "35-date_window.csv"),
-        save_csv(other_date_labels(df), "36-non_delivery_date_labels.csv"),
-        save_csv(numeric_range_notes(df), "37-numeric_range_notes.csv"),
-        save_csv(zero_weight_lines(df), "38-zero_weight_lines.csv"),
-        save_csv(manufacturing_site_mix(df), "39-manufacturing_site_mix.csv"),
+        save_csv(null_table(df), "15-null_counts.csv"),
+        save_csv(cardinality_table(df), "16-cardinality.csv"),
+        save_csv(whitespace_labels(df), "17-whitespace_labels.csv"),
+        save_csv(label_counts(df, "Shipment Mode"), "18-mode_line_counts.csv"),
+        save_csv(label_counts(df, "Vendor INCO Term"), "19-inco_line_counts.csv"),
+        save_csv(date_window(df), "20-date_window.csv"),
+        save_csv(other_date_labels(df), "21-non_delivery_date_labels.csv"),
+        save_csv(numeric_range_notes(df), "22-numeric_range_notes.csv"),
+        save_csv(zero_weight_lines(df), "23-zero_weight_lines.csv"),
+        save_csv(manufacturing_site_mix(df), "24-manufacturing_site_mix.csv"),
     ]
 
     # Accepted rule. The gate row is already in `written`. Rates follow.
     shipments = yes_line_rollup(df, patterns)
     if len(shipments) != int(status["shipments"].iloc[0]):
         raise SystemExit("rollup shipment count is not the gate's shipment count")
-    written.append(save_csv(value_check(df, shipments), "40-line_item_value_check.csv"))
+    written.append(save_csv(value_check(df, shipments), "25-line_item_value_check.csv"))
     written.extend(write_scorecard(shipments))
 
     sql_result = verify_sql(df, patterns, shipments)
     written.append(save_csv(sql_result, "41-sql_check_match.csv", max_rows=800))
     save_charts(freight_classes, patterns)
     save_mode_rate_chart(
-        pd.read_csv(PROC / "04-kpi_by_mode.csv")
+        pd.read_csv(PROC / "28-kpi_by_mode.csv")
     )
 
-    overall = pd.read_csv(PROC / "03-kpi_overall.csv")
+    overall = pd.read_csv(PROC / "27-kpi_overall.csv")
     overall_map = dict(zip(overall["metric"], overall["value"]))
     print(
         "confirmation "

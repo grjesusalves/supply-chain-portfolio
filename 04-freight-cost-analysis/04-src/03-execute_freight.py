@@ -49,7 +49,7 @@ PROC = PROJECT / "03-data" / "02-processed"
 DASH = PROJECT / "02-visualizations"
 
 # The plan said "a stated share" and did not name one. 25 percent of the
-# full gap is the sensitivity this stage reports. It is not a selected
+# full gap is the sensitivity Execute reports. It is not a selected
 # list of lanes, and it is not a claim that a quarter of the notes moved.
 SHARE = 0.25
 
@@ -97,7 +97,7 @@ def verify_extract(shipments: pd.DataFrame, model: pd.DataFrame) -> dict:
     CSVs. If the file is missing or the rows do not match, rewrite it with
     the Construct writer, which is the same Yes-line rule.
     """
-    path = PROC / "42-shipment_weighed.csv"
+    path = PROC / "53-shipment_weighed.csv"
     weighed = shipments.loc[shipments["in_weighed"] == 1].copy()
     if len(weighed) != cf.EXPECTED_WEIGHED:
         raise SystemExit("weighed set moved before the extract check")

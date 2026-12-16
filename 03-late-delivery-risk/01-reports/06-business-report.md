@@ -1,14 +1,12 @@
 # Business report: late delivery at DataCo
 
-This report is written for a fulfillment lead; the two-minute version is [Execute](04-execute.md). It refits no model, sets no threshold and claims no dollar saving.
+This report is written for a fulfillment lead; the two-minute version is [Execute](04-execute.md).
 
 ## Question
 
 Which orders miss the date the customer was promised, and do those misses sit in a shipping mode, a region or a product category? The person who can still change the outcome is the one who sets the shipping promise; a model that scores the line after the mode has been chosen therefore arrives too late to matter.
 
-## What 'late' means
-
-Each row in the file is an order line. The KPI population is every line whose `Delivery Status` is not `Shipping canceled`, because a cancel neither kept nor broke a delivery promise and has no place in the denominator. Late means `Late_delivery_risk` equal to 1, and on this population that flag matches real days greater than scheduled days on every line.
+## The pooled rate
 
 | KPI | Definition | Result |
 |---|---|---|
@@ -60,8 +58,4 @@ On orders held out of training, with 19,722 late lines out of 34,272 test lines,
 
 ## Recommendation
 
-Fix the First Class promise or the operation that delivers it, because the promise is 1 day and delivery takes 2 on every non-canceled First Class line (26,513 of 26,513). Second Class is the other mode to manage, with 26,987 of 33,806 lines late and a median slip of 2 days. Deploy no classifier and set no operating threshold on either model, since neither beat the shipping mode baseline. The file holds no dollar penalty for a late day, so no dollar impact is estimated; inventing one would be a mistake.
-
-## How this was delivered
-
-Plan locked the late definition and ruled out a dollar impact before any rate was computed ([Plan](01-plan.md)). Analyze measured the scorecard without fitting a model ([Analyze](02-analyze.md)), and Construct scored the two baselines, the logistic model and the forest, stopping short of a threshold ([Construct](03-construct.md)). This page says what to do with those results, and the [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/03-late-delivery-risk/) shows them in a browser.
+Fix the First Class promise or the operation that delivers it, because the promise is 1 day and delivery takes 2 on every non-canceled First Class line (26,513 of 26,513). Second Class is the other mode to manage, with 26,987 of 33,806 lines late and a median slip of 2 days. Deploy no classifier and set no operating threshold on either model, since neither beat the shipping mode baseline.

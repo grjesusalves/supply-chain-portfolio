@@ -2,14 +2,6 @@
 
 PACE stage: **Plan**. The DataCo file holds 180,519 order lines, each carrying a flag that says whether the shipment arrived late; this page decides what that flag means, which numbers deserve trust and what a model may see. It computes no late rate, fits no classifier and recommends no shipping mode.
 
-## How I would say this in an interview
-
-The business is not really asking for a model. It is asking which orders are likely to miss the date the customer was promised, and whether those misses cluster in a shipping mode, a region or a product category; I therefore split the question into two jobs that share the same data and must not be confused.
-
-The first job is a scorecard. Once deliveries have happened, what share arrived on time, how many days did shipping actually take, and which mode, region or category accounts for the misses? That is descriptive work, and SQL is the right tool, because the question calls for a few grouped rates rather than a prediction.
-
-The second job is a watchlist. At the moment an order is placed, before the carrier has moved it, which orders deserve attention because they resemble past late orders? That is a classification model, and it is useful only if it relies on information the business would actually hold at order time. A model allowed to see the delivery status does not predict lateness; it reads the answer key. Plan is where those rules are written down, before any chart can tempt me to change the question.
-
 ## Business question
 
 Which orders are likely to arrive late, and which shipping modes, regions or product categories drive the delays?

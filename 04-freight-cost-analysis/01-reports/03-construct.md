@@ -4,24 +4,6 @@ PACE stage: **Construct**. Holding weight, INCO term and one vendor constant, tr
 
 Every figure below comes from one run of `04-src/02-construct_freight.py` on the local raw file (Latin-1). The shipment table is the Yes-line rollup from `04-src/01-analyze_freight.py`; this stage neither parses freight a second way nor chooses a new grain. Metric tables are the `construct` files in `03-data/02-processed/`, the chart is `02-visualizations/05-construct_mode_coefficients.png`, and the dashboard extract is `03-data/02-processed/42-shipment_weighed.csv`. The raw CSV stays git-ignored.
 
-## How I would say this in an interview
-
-The question is the rate, not the dollar bill. Freight per kilogram is defined on the weighed set, where Yes-line freight is a plain decimal and Yes-line weight a plain decimal above zero: **6,174** shipments. Included in price, invoiced separately and missing weights are never entered as zero, and `ASN-22365`, whose weight is 0, stays out.
-
-Blank shipment mode is not a mode, so those **211** weighed shipments leave the regression, counted rather than imputed, and the model has **5,963** rows.
-
-Air is the reference, because it is the most common named mode, **4,096** of the 5,963. The distribution is heavy-tailed: the median rate is about **7.26** USD per kilogram and the mean about **38.93**, while one air charter, `DN-1683`, runs about **31,088** per kilogram on 4 kg. The headline model is therefore fitted not to the raw rate but to **log(freight per kilogram)**. A log coefficient approximates a percent change only when it is small; the mode gaps are not small, so I also report exp(coefficient) minus 1, and neither figure is quoted as dollars saved.
-
-Holding log weight, grouped INCO term and an Orgenics indicator constant, truck is lower than air and air charter higher. Ocean is not distinguished from air, its 95% interval crossing zero. The per-kilogram rate falls as shipments grow heavier, and Orgenics, Ltd stays high, with 599 of its 600 model rows on air.
-
-That ocean sentence describes the full model; it does not mean that ocean costs the same. With mode and log weight only, ocean is still lower than air, and the interval excludes zero; the gap disappears only when INCO term is added. **193** of the **282** ocean rows in the model are DDP, and a DDP row is here only because its Yes line showed a number, while hundreds of DDP shipments never entered, their freight sitting inside the commodity price. A low DDP coefficient is therefore not a cheap term.
-
-Mode alone yields an R-squared of about **0.17**; the full model, about **0.67**. Weight, INCO and Orgenics supply the fit. Country, left out of the headline and checked with a minimum of 50 model rows, moves R-squared from about 0.67 to about **0.69**. Place is not nothing; it is simply not the story.
-
-A log-dollar model on the same 5,963 rows reaches an R-squared of about **0.53** from log weight alone, and adding mode raises it to about **0.57**. Raw dollars mostly rediscover weight, and that model is not the one I interpret.
-
-Dropping rates above the weighed-set 95th percentile shrinks the charter premium without flipping any sign I would say out loud: truck stays lower, charter stays higher, ocean still crosses zero, and Orgenics stays high. The dollars are historical, delivered to client from **2006-05-02** to **2015-09-14**. Nothing here is a saving.
-
 ## What was built
 
 | File | What it is |

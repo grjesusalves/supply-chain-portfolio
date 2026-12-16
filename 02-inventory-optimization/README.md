@@ -50,7 +50,7 @@ For one item's numbers, [03-data/02-processed/06-policy.csv](03-data/02-processe
 
 ## Key findings
 
-The fill target was met with room to spare: only about 3.0% of class A units went unfilled against a 5% cap, and no item went over. Safety stock, moreover, follows forecast error rather than sales volume. The best seller, FOODS_3_090, needs 38 units; the second best, FOODS_3_586, needs none; and FOODS_3_681, fifth by volume, needs 193, the most in the class, because its forecast called for about 919 units and it sold 1,253.
+Safety stock follows forecast error rather than sales volume. The best seller, FOODS_3_090, needs 38 units; the second best, FOODS_3_586, needs none; and FOODS_3_681, fifth by volume, needs 193, the most in the class, because its forecast called for about 919 units and it sold 1,253.
 
 ![Safety stock against volume and against the forecast miss](02-visualizations/08-safety_stock_vs_forecast_miss.png)
 
@@ -58,11 +58,11 @@ The textbook formula would have failed. Daily error spread times the square root
 
 ## Recommendation and impact
 
-Set the reorder point and safety stock for each of the 558 class A items from [06-policy.csv](03-data/02-processed/06-policy.csv) and order one week of the item's forecast each time. The forecast should not be corrected on the same period used to test the policy, and the shelf should be judged by the share of units unfilled rather than by cycle service. Every class A item meets the cap while holding about 14,461 units on average; no saving is claimed, because the data has neither supplier costs nor 'before' reorder points to compare against. That said, before any of this reaches a real store, the assumed lead time must give way to real supplier lead times, and the search must be rerun.
+The impact is measured in units, not dollars. No saving is claimed, because the data has neither supplier costs nor 'before' reorder points to compare against, and the forecast should not be corrected on the same period used to test the policy.
 
 ## Limitations
 
-The lead time is an assumed 7 days without variability, and the opening stock on April 25 is assumed as well, so a different starting balance would change both the unfilled units and the units held. The policy is tested on a single 28-day window in which a typical item completes only about four order cycles. Excel Solver was not run; the workbook reproduces the Python result for FOODS_3_090, while the search itself was done in Python.
+The lead time carries no variability, and the opening stock on April 25 is assumed as well, so a different starting balance would change both the unfilled units and the units held. The policy is tested on a single 28-day window in which a typical item completes only about four order cycles. Excel Solver was not run; the workbook reproduces the Python result for FOODS_3_090, while the search itself was done in Python.
 
 ## Tools
 

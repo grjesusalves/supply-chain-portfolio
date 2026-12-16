@@ -33,7 +33,7 @@ The files in [03-data/02-processed/](03-data/02-processed/) are small tables wri
 
 **Recommendation.** Use LightGBM for CA_3 food replenishment planning and keep the lag-28 forecast as its benchmark. I claim no dollar savings, because no dollar figure was ever calculated.
 
-**Scope.** Other stores, HOUSEHOLD, HOBBIES and inventory policy, which is project 02, lie outside this result. Nor does the aggregate win hold on every item: on FOODS_3_090, with 250,502 training units and 3,357 holdout units, the baseline's WAPE of 19.7% beats LightGBM's 21.3%.
+**Scope.** Other stores, HOUSEHOLD, HOBBIES and inventory policy, which is project 02, lie outside this result.
 
 ## Approach (PACE: Plan, Analyze, Construct, Execute)
 
@@ -43,7 +43,7 @@ The files in [03-data/02-processed/](03-data/02-processed/) are small tables wri
 
 ![Average California units by weekday](02-visualizations/02-ca_weekday_seasonality.png)
 
-**Construct** ([03-construct.md](01-reports/03-construct.md)) fits the lag-28 baseline and one pooled LightGBM model on FOODS at CA_3, using lags of 28, 35 and 42 days, rolling means that end at lag 28, weekday, month, `snap_CA`, an event flag and the week's price. No lag shorter than 28 days is used, since those days would not yet exist at forecast time. LightGBM beats the baseline on WAPE and MAPE and wins WAPE on every weekday; it runs higher on bias, and on FOODS_3_090 the baseline wins.
+**Construct** ([03-construct.md](01-reports/03-construct.md)) fits the lag-28 baseline and one pooled LightGBM model on FOODS at CA_3, using lags of 28, 35 and 42 days, rolling means that end at lag 28, weekday, month, `snap_CA`, an event flag and the week's price. No lag shorter than 28 days is used, since those days would not yet exist at forecast time. LightGBM's WAPE is lower than the baseline's on every weekday, not merely on average.
 
 ![WAPE by weekday](02-visualizations/09-wape_by_weekday.png)
 
@@ -51,13 +51,13 @@ The files in [03-data/02-processed/](03-data/02-processed/) are small tables wri
 
 ## Key findings
 
-On FOODS at CA_3, over the 2016-04-25 to 2016-05-22 holdout, LightGBM posts a WAPE of **64.9%** against **77.7%** for lag 28; MAPE on days with sales falls from 87.8% to 56.3%, and absolute error from 85,369 units to about 71,314 on 109,870 actual units. Both forecasts run high, LightGBM by 2.6% and lag 28 by 1.1%, which points toward extra inventory rather than stockout risk. Given that about 66% of California item-days are zeros, MAPE cannot be the headline; WAPE is. And the exception matters: on FOODS_3_090, the baseline's 19.7% WAPE beats LightGBM's 21.3%.
+In units, LightGBM cuts absolute error from 85,369 to about 71,314 on 109,870 actual units, and it does so while running higher than the baseline, which points toward extra inventory rather than stockout risk. The aggregate win, however, is not a win on every item. On FOODS_3_090, the busiest item, with 250,502 training units and 3,357 holdout units, the baseline's WAPE of 19.7% beats LightGBM's 21.3%, because a pooled model is pulled along by the other 1,436 items. The headline is WAPE rather than MAPE because so many item-days sell nothing.
 
 ![Share of zero-sale item-days by category and store](02-visualizations/10-zero_share_by_category_and_store.png)
 
 ## Recommendation and impact
 
-Use LightGBM for CA_3 food replenishment planning and keep the lag-28 forecast as the standing benchmark. It would be wrong to say the model wins on every item, and equally wrong to claim dollar savings that were never measured. The gain I can demonstrate is in units, a smaller absolute error; its price is a larger positive bias. Turning that trade-off into safety stock is precisely what project 02 does.
+The impact I can demonstrate is in units, a smaller absolute error, and its price is a larger positive bias. Turning that trade-off into safety stock is precisely what project 02 does.
 
 ## Tools
 
@@ -85,4 +85,4 @@ Python with pandas, LightGBM and matplotlib, plus one Excel workbook. The dashbo
 
 ## Takeaway
 
-Cutting WAPE from 77.7% to 64.9% means something in a state where about 66% of item-days sell nothing. It is not, however, a licence to stop checking. The model must earn its place against the lag-28 benchmark at every refresh, and its high bias must be priced into inventory policy rather than ignored.
+A cut in WAPE from 77.7% to 64.9% is worth having on data this sparse. It is not, however, a licence to stop checking. The model must earn its place against the lag-28 benchmark at every refresh, and its high bias must be priced into inventory policy rather than ignored.

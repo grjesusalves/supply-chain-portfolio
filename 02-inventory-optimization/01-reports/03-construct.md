@@ -16,7 +16,7 @@ A day counts as stocked out when its units short exceed zero. A **cycle** begins
 
 ## How a day runs
 
-The lead time is the plan's assumed **7 days**. An order placed on day t is available at the start of day t+7, before that morning's review and that day's demand, so it cannot serve the day on which it was ordered. A receipt moves units from on-order to on-hand, so the inventory position does not change when a receipt lands, and lost demand is not held as a backorder.
+An order placed on day t is available at the start of day t+7, before that morning's review and that day's demand, so it cannot serve the day on which it was ordered. A receipt moves units from on-order to on-hand, so the inventory position does not change when a receipt lands, and lost demand is not held as a backorder.
 
 Because the data is daily, I approximate continuous review with two looks each day.
 
@@ -30,7 +30,7 @@ Across class A, **136** item-days placed more than one lot, so the second look d
 
 There is no on-hand history, and I did not invent one from the month before the holdout. On the morning of **2016-04-25**, on-hand equals the reorder point and on-order is zero; since the position already sits at the reorder point, every class A item orders on day 0, and the first receipt arrives on the morning of **2016-05-02**.
 
-That starting point is part of the result, and it is a real limitation. The first week is covered only by the opening balance, so a different opening would change both the shortfall and the average on-hand, and I did not test other openings.
+That starting point is part of the result, and it is a real limitation. The first week is covered only by the opening balance, so a different opening would change both the shortfall and the average on-hand, and I did not test other openings. That is the most serious limitation of the result: the 3.0% unfilled share is the score of this start on this one window, not proof that CA_3 would have missed 3% of units in April 2016.
 
 ## Order quantity and expected lead time demand
 

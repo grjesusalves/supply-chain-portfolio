@@ -17,8 +17,6 @@ On error, yes; on bias, no, and the second half deserves as much weight as the f
 
 ![Headline scores, lag-28 vs LightGBM](../02-visualizations/08-headline_scores.png)
 
-MAPE can only be computed on the 25,302 item-days that sold at least one unit, and given that about 66% of California item-days are zeros, it quietly discards most of the problem. WAPE keeps those days in the score.
-
 Both forecasts, however, run **high**: the lag-28 copy by 1.1% of actual units and LightGBM by 2.6%. A high forecast leads the store to plan **extra inventory**; it does not, by itself, protect the shelf from stockouts. LightGBM therefore wins on WAPE and on MAPE and loses on bias.
 
 ## Recommendation

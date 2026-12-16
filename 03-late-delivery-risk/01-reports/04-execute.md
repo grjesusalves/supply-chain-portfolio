@@ -39,7 +39,7 @@ Manage the shipping mode. The First Class promise is 1 day and delivery takes 2 
 
 ## What I deliberately did not do
 
-I set no operating threshold on either model, because neither beat the shipping mode baseline, so there is no score cutoff worth operating; the 0.5 table in Construct describes one arbitrary cut that is not adopted here. I make no dollar claim either, since the file carries no cost for a late delivery; if money comes up, the honest answer is that the figure is not available. Nor did I refit, add a fifth model or build a watchlist that ranks region or category inside a mode.
+I set no operating threshold on either model, because neither beat the shipping mode baseline, so there is no score cutoff worth operating; the 0.5 table in Construct describes one arbitrary cut that is not adopted here. Nor did I refit, add a fifth model or build a watchlist that ranks region or category inside a mode.
 
 ## Where to look
 

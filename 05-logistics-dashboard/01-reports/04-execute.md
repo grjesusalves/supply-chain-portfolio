@@ -2,23 +2,9 @@
 
 PACE stage: **Execute**. The longest distance band is 89.6% on time with a median wait of 16.4 days, and that pairing is the heart of what a logistics lead needs to hear. This is the page I would walk through with one; it neither recomputes a median, nor moves a distance band, nor attaches a reais figure to a recommendation, because the counts come from Analyze and the page from Construct, and both are used as published.
 
-## How I would say this in an interview
-
-Leadership is not asking for a map. I would tell them three things, and I would not put a saving next to any of them.
-
-Coverage is uneven. Customers sit in **27** states and sellers in **23**, and São Paulo holds **41.9%** of the **96,096** customer people but **59.7%** of the **3,095** sellers; Rio de Janeiro holds **12.9%** of the people and only **5.5%** of the sellers, while Paraná is seller-heavy, and Alagoas, Tocantins, Amapá and Roraima have customers and no seller at all. **63.8%** of delivered items cross a state line. The conversation, then, is coverage, not a new building.
-
-The extra days show up in transit, not in seller handling. On **96,470** delivered orders, median handling stays between **1.7 and 1.9 days** across the frozen bands, whereas median transit rises from **2.0 days** under 50 km to **13.2 days** at 1,000 km or more. The reported median purchase-to-door time is **16.4 days** in the longest band and **4.9 days** in the shortest, a difference of **11.5 days**, and transit accounts for **11.2** of it while handling accounts for **0.2**. Those are differences between medians already on the page. They are not a forecast of days saved if a seller moved.
-
-The promise already stretches, so the on-time rate hides the wait. **93.2%** of delivered orders arrived on or before the promised calendar date, and the longest band is still about **89.6%** on time with that 16.4-day median. I would not let 93% close the meeting; days belong next to the rate.
-
-Freight per item rises with distance, but it is not a rate card. Total freight on delivered items is **R$2,202,835.80**, and the band medians run **R$9.06, R$11.92, R$15.70, R$17.75 and R$25.38**, so the longest band sits **R$16.32** above the shortest. That is a difference of two medians, not a surcharge to remove; freight per kilogram dips in the 50 to 200 km band, where the median item is heavier, before it rises, so weight is in the mix. I would neither reprice from the raw slope nor quote a saving, and I would leave the currency in reais.
-
 ## What we deliver
 
 A weekly reader receives three things, all of them in this repository. First, the weekly page, already published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, whose repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). Second, the recommendation below, in which coverage, transit and the promise are three conversations, and freight a fourth that does not end in a price change. Third, the SQL that defines every number the page uses: `05-sql/01-kpi_definitions.sql`, `05-sql/02-kpi_analyze.sql` and `05-sql/03-kpi_construct.sql`.
-
-The one-page version is [05-executive-summary.md](05-executive-summary.md), and the longer write-up is [06-business-report.md](06-business-report.md). The file is a historical extract, not a live feed, with delivered purchases from **15 Sep 2016** to **29 Aug 2018** and all purchases from **4 Sep 2016** to **17 Oct 2018**.
 
 ## Question
 
@@ -60,11 +46,11 @@ Run four checks off the weekly page, and turn none of them into a savings target
 
 ## What we deliberately did not do
 
-There is no dollar impact and no conversion to dollars, since the file is in Brazilian reais and a dollar figure would rest either on an invented exchange rate or on a saving the bands do not support. There is no causal claim, because the bands are a cross-section of this extract and the file names no carrier. There is no warehouse and no routing solver, since uneven coverage is a fact about these states rather than a site recommendation. The five cuts stayed frozen, and no new distance was built. Nor is there a review score or a live feed; the page holds the seven items Construct already published.
+There is no warehouse and no routing solver, since uneven coverage is a fact about these states rather than a site recommendation. The five cuts stayed frozen, and no new distance was built. Nor is there a review score or a live feed; the page holds the seven items Construct already published.
 
 ## Where the dashboard is
 
-The dashboard is the interactive HTML page, published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>. Tooltips, the weekly date range, band highlighting and the state picker change only the view, because the KPI cards stay full-period.
+Tooltips, the weekly date range, band highlighting and the state picker change only the view, because the KPI cards stay full-period.
 
 The extracts behind the page are `03-data/02-processed/09-weekly_scorecard.csv`, `03-data/02-processed/10-distance_bands.csv` and `03-data/02-processed/11-state_coverage.csv`, and `04-src/05-make_charts.py` draws the weekly and band charts from the same files.
 

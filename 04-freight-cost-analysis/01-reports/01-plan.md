@@ -2,16 +2,6 @@
 
 PACE stage: **Plan**. The USAID supply chain extract holds 10,324 line items, and a single freight charge can repeat on every line of a delivery note; this page decides how that money is counted before anyone ranks a vendor. It settles the question, the unit of analysis, which dollar figures deserve trust and what a later model may explain. It computes no freight rate, fits no regression and recommends no mode shift.
 
-## How I would say this in an interview
-
-The business is not asking for a model. It is asking what drives freight and shipment cost across vendors, countries and shipping modes, and where money could come out. That question splits into two jobs which draw on the same file and must not be confused.
-
-The first job is a scorecard. Across the shipments in this extract, what did freight actually cost, per kilogram and as a share of cargo value, and which mode, country or vendor accounts for the expensive shipments? That is descriptive work, and the comparison is fair only if a large shipment and a small one are not treated as the same kind of bill, and only if one delivery note's freight charge is not counted once for every line on that note.
-
-The second job is an explanation. Once weight, value and mode are held constant, do vendor, country or INCO term still move the bill? That is a regression. A coefficient, however, is not a savings promise; the savings figure, if one is published, is a scenario with its assumption written on it.
-
-Plan is where those rules are written down, before a chart proclaiming that 'air is expensive' can tempt me to skip the grain problem.
-
 ## Business question
 
 What drives freight and shipment cost across vendors, countries and shipping modes, and where could we save money?

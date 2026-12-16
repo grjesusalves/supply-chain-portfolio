@@ -4,16 +4,6 @@ PACE stage: **Analyze**. Of the 172,765 order lines that were genuinely a delive
 
 Every figure comes from `04-src/01-analyze_late_delivery.py`, run on the local raw file. The aggregate tables are in [03-data/02-processed/](../03-data/02-processed/), the same population and grouped rates are defined in [05-sql/01-kpi_late_delivery.sql](../05-sql/01-kpi_late_delivery.sql), and the charts are in [02-visualizations/](../02-visualizations/README.md). The raw CSV stays git-ignored, and no personal data value is written under `03-data/02-processed/`.
 
-## How I would say this in an interview
-
-The question is which orders miss the date the customer was promised, and whether those misses sit in a shipping mode, a region or a category. The scorecard is the first job, and it is the only one done here.
-
-Of the lines that were genuinely a delivery attempt, **98,977 of 172,765 are late**, a late rate of about 57.3%, which leaves an on-time rate of about 42.7% (73,788 lines). Late is the majority class, so a rule that says 'everything is late' is right on most lines while doing nothing operational; that is exactly why accuracy is the wrong headline.
-
-The published flag and the day comparison agree on every one of those 172,765 lines, since `Late_delivery_risk` is 1 exactly when `Days for shipping (real)` exceeds `Days for shipment (scheduled)`. They disagree on **4,423** lines, and every one of them is `Shipping canceled`, which the flag marks 0. A cancel is not a delivery, so the 7,754 canceled lines stay out of the denominator, and the target stays the published flag.
-
-What moves the rate is the promise, not the place. `Days for shipment (scheduled)` is a one to one relabeling of `Shipping Mode`, and on non-canceled lines First Class is late on **26,513 of 26,513**, because every one of those lines takes 2 days against a 1-day promise. Standard Class, on the other hand, has the most late lines (41,023) and the lowest late rate (about 39.8% of 103,153), with a median slip of 0 days. The median slip is 1 day and the median lead time 3 days in all 23 regions, and inside a shipping mode the five markets barely separate. This is a mix check, not a causal claim; it is, nonetheless, why the scorecard leads with the mode.
-
 ## What I checked
 
 Ten data checks came first, and the KPIs were computed only on the population those checks justify. They cover the shape and the Latin-1 read; distinct `Order Id` against rows and whether the shipping outcome is constant inside an order; the flag against `Delivery Status`; the flag against real minus scheduled days, disagreements included; how the flag labels canceled lines; the class balance on non-canceled lines; nulls on the candidate features; whether scheduled days merely relabel `Shipping Mode`; the number of levels in the location, product and category columns; and the personal data columns.

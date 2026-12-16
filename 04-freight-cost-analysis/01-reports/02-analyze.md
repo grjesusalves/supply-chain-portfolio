@@ -4,18 +4,6 @@ PACE stage: **Analyze**. On the typical weighed shipment in this extract, freigh
 
 The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from one run of `04-src/01-analyze_freight.py` on the local raw file. Aggregate tables are in `03-data/02-processed/`; the line-level classes, the constancy counts and the Yes-line rates that SQLite can express are in `05-sql/01-kpi_freight.sql`; and the charts are in `02-visualizations/`. The raw CSV stays git-ignored.
 
-## How I would say this in an interview
-
-The question is what freight cost, per kilogram and against the value of the goods, and whether mode, country or vendor is where the expensive shipments sit. The raw field, however, is neither a number on every line nor the same string on every line of a delivery note; the scorecard applies one accepted rule to that problem, and it states what the rule left out.
-
-There are **10,324 lines** and **7,030 distinct `ASN/DN #`**. Freight is not the same string on **1,299** of those shipments, and weight is not the same string on **1,322**. That raw-string gate failed, and the failure remains on record. The disagreement, however, is not two bills: **0** shipments carry two different numeric freight strings, and **0** carry two different numeric weights. All **2,445** See pointers name their own `ASN/DN #` and cite the one line marked `First Line Designation` Yes, and every shipment has exactly one Yes line. On **2026-09-29** I accepted that Yes line as the shipment's freight string and weight string. A number is never averaged with a pointer, and text is never turned into zero.
-
-The priced set comprises the **6,198** shipments whose Yes-line freight is a plain decimal. **593** say freight is included in the commodity cost and **239** say invoiced separately, while **0** Yes lines are See pointers; those 832 stay out, and they stay counted. The weighed set is the priced set restricted to a Yes-line weight that parses and exceeds zero: **6,174** shipments. The other **24** priced shipments are **23** whose weight reads captured separately, plus **ASN-22365** (`ID` **23750**), whose weight is **0** against a freight of 1,002.35 USD; a zero is not a denominator.
-
-On those 6,174 shipments, median freight per kilogram is about **7.26** USD, and the mean beside it is about **38.93**. The mean is the tail, not the typical shipment: the 95th percentile is about **67.65**, the maximum about **31,088** (`DN-1683`, air charter, 4 kg, freight 124,350.82 USD), and the mean of the **5,865** shipments at or below the 95th percentile is about **10.19**. Freight divided by the sum of line item value, where freight is numeric and the sum positive, covers **6,186** shipments, with a median of about **0.088** and a mean of about **23.8**. Fifteen shipments have a value sum that is not positive, and the **12** of them that are priced form the drop from the ratio. The mean of the ratio, moreover, is driven by a value of **0.01** on `ASN-29746` (freight 1,344.94 USD, ratio 134,494), not by a typical share of cargo value, and **429** of the 6,186 ratios exceed 1.
-
-Air is the most common mode (**4,541** shipments, **4,096** weighed) and carries the high median, about **10.02**, against ocean at about **1.68** and truck at about **2.50**. Air charter's median, about **4.32**, sits above ocean and truck, while its mean, about **162.33**, belongs to that 4 kg charter. Inside a stated band of **500 kg to 5,000 kg** inclusive, air still has the high median (about **7.09**, on **1,971** shipments), against air charter at about **6.43**, truck at about **3.28** and ocean at about **2.25**. Botswana, Sudan, South Sudan, Orasure, Roche, Bio-Rad and Aspen are not called expensive: their uncontrolled medians lead the ranking, yet their weighed count inside air and that weight band is under 20, and Sudan's is 0. Orgenics is the vendor whose high median survives both controls, with **390** weighed air shipments in the band at a median of about **15.12**, against the reference median of about **7.09**. Manufacturing site is still not on the scorecard, since **880** of the 7,030 notes mix sites, and insurance is not in the rate. Delivered-to-client dates run from **2006-05-02** to **2015-09-14**, so the dollars are historical.
-
 ## What was checked
 
 The plan's nine checks follow. Check 3 failed on the raw strings; that failure forms the gate section, and it is not deleted. The rate cuts were computed after it, under the Yes-line rule.
@@ -554,7 +542,7 @@ Air charter is the lesson of mean against median within a single mode. Half of i
 
 The chart sets each named mode's median beside its mean, and air charter shows the widest gap, a median of about 4.32 against a mean of about 162.33.
 
-Freight-to-value, on 6,186 priced shipments with a positive value sum, has the same shape: about 0.016 at the 10th percentile, 0.036 at the 25th, 0.088 at the median, 0.20 at the 75th, 0.66 at the 90th, 1.38 at the 95th, and a maximum of 134,494. The median is the figure; the mean is the right tail.
+Freight-to-value, on 6,186 priced shipments with a positive value sum, has the same shape: about 0.016 at the 10th percentile, 0.036 at the 25th, 0.088 at the median, 0.20 at the 75th, 0.66 at the 90th, 1.38 at the 95th, and a maximum of 134,494, which pulls the mean to about 23.8. The median is the figure; the mean is the right tail.
 
 ## By country, vendor and INCO term
 

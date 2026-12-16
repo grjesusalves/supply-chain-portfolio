@@ -45,17 +45,15 @@ The files are numbered in reading order, from the big picture down to the code.
 
 ## Key findings
 
-63.8% of delivered items cross a state line, 70,328 of 110,189. São Paulo holds 59.7% of sellers, 1,849 of 3,095, yet only 41.9% of customer people, 40,302 of 96,096, while Rio de Janeiro has 12.9% of the people and just 5.5% of the sellers.
+Behind the state shares sit real counts: 70,328 of 110,189 delivered items cross a state line, and São Paulo holds 1,849 of 3,095 sellers but only 40,302 of 96,096 customer people, while Rio de Janeiro has 12.9% of the people and just 5.5% of the sellers.
 
-Median purchase-to-door time on 96,470 delivered orders is 10.2 days. Median transit rises from 2.0 days under 50 km to 13.2 days at 1,000 km or more, whereas median seller handling stays between 1.7 and 1.9 days; the extra wait, in other words, does not stem from handling.
-
-Median freight per item rises from R$9.06 under 50 km to R$25.38 at 1,000 km or more. Median freight per kilogram, however, is R$22.22 overall and is not higher in every longer band. On time by calendar date is 93.2%, 89,936 of 96,470, including 89.6% in the longest band, where the median wait is 16.4 days.
+Median purchase-to-door time on 96,470 delivered orders is 10.2 days, and the gap between the bands sits in transit rather than handling. Median freight per kilogram is R$22.22 overall and is not higher in every longer band. On time by calendar date is 93.2%, 89,936 of 96,470, including 89.6% in the longest band, where the median wait is 16.4 days.
 
 ## Recommendation and impact
 
-Treat coverage, transit and the promise as three separate conversations, and do not reprice from the freight slope. Sellers concentrate in São Paulo; Paraná is seller-heavy, with 5.1% of people and 11.3% of sellers, and Alagoas, Tocantins, Amapá and Roraima have customers and no seller at all. The extra days sit in transit, not in handling, so median days belong next to the on-time rate on every weekly page. Median freight per item rises across the bands; however, freight per kilogram dips and then rises, and turning that slope into a new price, or quoting a saving, would be a mistake.
+Coverage is the first of the three conversations. Paraná is seller-heavy, with 5.1% of people and 11.3% of sellers, and Alagoas, Tocantins, Amapá and Roraima have customers and no seller at all.
 
-The impact is not a dollar figure, and it is not a forecast. In this extract, the median purchase-to-door time is 11.5 days longer in the 1,000 km or more band than under 50 km, 16.4 against 4.9; median transit is 11.2 days longer, while handling differs by only 0.2 days. Those are differences and rates in a historical extract, neither days saved nor reais saved, and no USD figure is estimated.
+The impact is not a money figure, and it is not a forecast. In this extract, the median purchase-to-door time is 11.5 days longer in the 1,000 km or more band than under 50 km, 16.4 against 4.9; median transit is 11.2 days longer, while handling differs by only 0.2 days. Those are differences between medians, neither days saved nor reais saved.
 
 ## Dashboard
 

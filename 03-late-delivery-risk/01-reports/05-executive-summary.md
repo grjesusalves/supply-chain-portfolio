@@ -14,6 +14,6 @@ I also tested whether a model could flag late orders better than the mode alone.
 
 ![Test ROC AUC inside each mode](../02-visualizations/07-auc_inside_each_mode.png)
 
-**Recommendation.** Fix the First Class promise or the operation behind it, and treat Second Class as the next mode to manage. Deploy no classifier and set no threshold on one, because neither beat the mode rule. There is no dollar figure here, given that the file records no cost for a late delivery.
+**Recommendation.** Fix the First Class promise or the operation behind it, and treat Second Class as the next mode to manage. Deploy no classifier and set no threshold on one, because neither beat the mode rule.
 
 The [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/03-late-delivery-risk/) shows the same scorecard, and the [business report](06-business-report.md) has the longer version.

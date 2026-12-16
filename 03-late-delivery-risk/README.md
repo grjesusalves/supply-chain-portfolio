@@ -49,13 +49,13 @@ The files in [03-data/02-processed/](03-data/02-processed/) are small aggregate 
 
 ## Key findings
 
-More than half of all delivery attempts miss their promise. First Class fails structurally, not occasionally, being late on 100% of its lines in every region and market, while Standard Class has both the most late lines (41,023) and the lowest late rate, about 39.8%. Whatever signal region, category or price carry, the mode has already captured it: the forest places about 93% of its importance on the shipping mode and under 1% on category.
+First Class fails structurally, not occasionally, in every region and every market. Standard Class, by contrast, has both the most late lines (41,023) and the lowest late rate, about 39.8%. Whatever signal region, category or price carry, the mode has already captured it: the forest places about 93% of its importance on the shipping mode and under 1% on category.
 
 ![Forest importance by field](02-visualizations/08-forest_importance_by_field.png)
 
 ## Recommendation and impact
 
-Fix the First Class promise or the operation that delivers it, and treat Second Class as the next mode to manage. Deploy neither the logistic model nor the random forest, and set no operating threshold on either. No impact is estimated, because the file records no cost for a late delivery.
+Beyond First Class, Second Class is the next mode to manage, and neither model should receive an operating threshold.
 
 ## Tools
 

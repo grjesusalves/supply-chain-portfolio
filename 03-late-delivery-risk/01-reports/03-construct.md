@@ -4,18 +4,6 @@ PACE stage: **Construct**. On 34,272 held-out order lines, a rule that knows not
 
 Every figure comes from one run of `04-src/02-construct_late_delivery.py` on the local raw file (Latin-1). The metric tables are the `construct` files in [03-data/02-processed/](../03-data/02-processed/), numbered 24 to 39, and the chart is [04-test_auc_ap_by_model.png](../02-visualizations/04-test_auc_ap_by_model.png). The raw CSV stays git-ignored, no row-level prediction file was written, and no personal data value appears in `03-data/02-processed/`.
 
-## How I would say this in an interview
-
-The model does not beat the shipping mode. On orders held out of training, the shipping mode baseline reaches a test ROC AUC of about **0.738**, logistic regression about **0.736** and the random forest about **0.735**, all on the same 19,722 late test lines out of 34,272.
-
-When each rule flags the same share of lines as the training late rate, 19,613 of 34,272, the mode baseline catches **13,828 of 19,722** late lines, a recall of about 70.1%; logistic regression catches **13,790**, about 69.9%, and the forest **13,762**, about 69.8%. Both models are slightly worse, not better.
-
-Average precision is higher for the two models (about 0.832 for logistic, 0.831 for the forest and 0.783 for the mode baseline), but that gap is not a discovered signal. The mode baseline has one score per mode, and scikit-learn's average precision steps once per tied score, using the precision after the whole tie; when lines are shuffled only inside each mode, with a fixed seed and without reordering the modes, the baseline's average precision moves to about **0.833**, just above both models. Inside Second Class, Same Day and Standard Class, where the flag still varies, both models have a ROC AUC at or below one half, with the forest on Same Day (about 0.505) the only exception.
-
-The logistic coefficient on First Class, against Standard Class, is about 8.45, whereas the next largest coefficient that is not a shipping mode is Canada's, at about minus 0.32, and the forest places about 93% of its impurity importance on the four shipping mode levels. The honest recommendation is therefore to manage the mode, not to deploy either classifier.
-
-![Test ROC AUC and average precision](../02-visualizations/04-test_auc_ap_by_model.png)
-
 ## What I built
 
 The population is the one Analyze locked, every line whose `Delivery Status` is not `Shipping canceled`. The script stops unless that gives 172,765 lines and 98,977 late lines and unless the flag equals real days greater than scheduled days on every one of them; real days serve that check and are then dropped, so they are never a feature.
@@ -174,7 +162,7 @@ The mode baseline gives out only four scores, so every First Class test line is 
 | Ties kept (the published baseline) | 0.74 | 0.78 |
 | Within-mode seeded shuffle | 0.74 | 0.83 |
 
-Against that shuffled baseline, logistic average precision is about 0.001 lower and the forest's about 0.002 lower, and ROC AUC moves by the same margins. The published ROC AUC of the tied baseline stays at about 0.738, because a model that does not rank inside a tie is scored as one step per mode, and the fitted models do not clear that bar either. The chart's orange bars show the published average precision, 0.783 for the mode baseline rather than the shuffled figure; they should be read beside this section, not as a win.
+Against that shuffled baseline, at about 0.833, logistic average precision (about 0.832) is about 0.001 lower and the forest's (about 0.831) about 0.002 lower, and ROC AUC moves by the same margins. The published ROC AUC of the tied baseline stays at about 0.738, because a model that does not rank inside a tie is scored as one step per mode, and the fitted models do not clear that bar either. The chart's orange bars show the published average precision, 0.783 for the mode baseline rather than the shuffled figure; they should be read beside this section, not as a win.
 
 ## Inside the modes that still vary
 

@@ -4,20 +4,6 @@ PACE stage: **Analyze**. Of 110,189 delivered items, 70,328 cross a state line, 
 
 The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from `04-src/01-analyze_logistics.py`, run on the local raw files rather than a fresh download; the joins and the KPI filters are the SQL in `05-sql/02-kpi_analyze.sql`, the aggregate tables sit in `03-data/02-processed/`, and the charts in `02-visualizations/`. The raw CSVs stay git-ignored. Purchase timestamps in the file carry no timezone, so they are reported as stored, and the currency is Brazilian reais throughout, with nothing converted.
 
-## How I would say this in an interview
-
-There are **96,096 customer people** and **99,441 orders**, so counting `customer_id` would have counted orders rather than people. The **3,095** sellers sit in **23** states, while customers sit in **27**. São Paulo holds 41.9% of the people (40,302 of 96,096) and 59.7% of the sellers (1,849 of 3,095); Rio de Janeiro runs the other way, with 12.9% of the people and 5.5% of the sellers, and Paraná is seller-heavy, with 5.1% of the people and 11.3% of the sellers. Four states have customers and no seller at all. Of the items actually delivered, **70,328 of 110,189 cross a state line**, that is, 63.8%.
-
-Olist does not publish a distance. The geolocation file has 1,000,163 points across 19,015 zip prefixes, so I first took the mean latitude and longitude of each prefix and then computed the haversine kilometers between the customer prefix and the seller prefix, with an earth radius of 6,371 km. The median item distance is **432 km** and the mean **596 km**; the shape is skewed, with a tall pile under 100 km and a long tail, so the bands below are round cuts near the percentiles, proposed here and frozen in Construct.
-
-On **96,470 delivered orders**, the median purchase-to-door time is **10.2 days** and the mean **12.6**. Median transit, carrier to door, is **7.1 days**, and median handling, approval to carrier, is **1.8 days**. Across the bands, handling stays between 1.7 and 1.9 days, whereas transit rises from 2.0 days under 50 km to 13.2 days at 1,000 km or more. The extra wait shows up in transit, not in seller handling. That describes these orders; it does not claim that kilometers caused the wait.
-
-Median freight per item is **R$16.26**, and it rises in every longer band, from R$9.06 to R$25.38. Median freight per kilogram is **R$22.22**, yet it does not rise in the second band, which means weight is doing some of the work; that is precisely why freight per kilogram is on the page at all.
-
-**89,936 of 96,470** orders, or **93.2%**, arrived on or before the promised calendar date, and even the longest band is 89.6% on time although its median wait is 16.4 days. The promise moves with the haul, so both days and the rate are required. A timestamp comparison, moreover, would have called 1,292 same-day deliveries late, because every estimate in this file is stored at midnight.
-
-Only 1,275 of the 96,470 delivered orders have more than one seller. The farthest-seller rule changes the distance band for 558 of them, and it cannot move the overall median days, which does not use distance at all.
-
 ## What was checked
 
 The plan's ten checks come first, and the relationships those checks justify follow; no dashboard is built here.
@@ -127,7 +113,7 @@ The file marks no timezone, so these are the strings in `order_purchase_timestam
 
 ## 5. Zip prefixes and the centroid
 
-Geolocation collapses to one row per prefix before any join, giving **19,015** centroids from 1,000,163 points. The busiest prefix has **1,146** points, and the file contains **0** null coordinates.
+Geolocation collapses to one row per prefix before any join, giving **19,015** centroids from 1,000,163 points. The busiest prefix has **1,146** points, and the file contains **0** null coordinates. Distance between two centroids is the haversine formula with an earth radius of 6,371 km.
 
 Customer and seller prefixes in this extract are not zero-padded, whereas geolocation prefixes have five characters. The join therefore pads with `printf('%05d', ...)`, which restores the leading zero without inventing a coordinate for a prefix that is still absent.
 

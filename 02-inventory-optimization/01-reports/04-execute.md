@@ -8,9 +8,7 @@ PACE stage: **Execute**. This page recomputes no policy, changes no safety stock
 
 Class A is **558** items and **88,230** holdout units, about **80.3%** of CA_3 food units from **2016-04-25 to 2016-05-22**, and it is not a short list. Even the ten busiest items together reach only about 12.7% of units; rolling the policy out on the five names at the top of the ranking and stopping there would miss the point entirely. The file has one row per class A item, sorted by `item_id`; classes B and C are not in it.
 
-For each of those 558 rows, three values are set. **Safety stock** comes from `safety_stock`, which adds up to **4,079** units, with **193** items at 0 and the other **365** at a positive integer; the median is 2, the 75th percentile 7, and the maximum, **193**, belongs to `FOODS_3_681`. The **reorder point** comes from `reorder_point`, which already equals expected lead time demand plus the integer safety stock and is deliberately left unrounded. The **order quantity** comes from `order_qty`, seven days of the item's own mean forecast rounded up to a whole unit; it is one lead time of supply, not an economic order quantity.
-
-Review stays continuous, so an order goes out whenever the inventory position is at or under the reorder point. The lead time stays at the assumed **7 days**, and unmet demand remains a lost sale.
+For each of those 558 rows, three values are set. **Safety stock** comes from `safety_stock`, which adds up to **4,079** units, with **193** items at 0 and the other **365** at a positive integer; the median is 2, the 75th percentile 7, and the maximum, **193**, belongs to `FOODS_3_681`. The **reorder point** comes from `reorder_point`, which already equals expected lead time demand plus the integer safety stock and is deliberately left unrounded. The **order quantity** comes from `order_qty`, seven days of the item's own mean forecast rounded up to a whole unit.
 
 These integers keep the unit shortfall strictly under 5%. On the class A total, that is **2,681.6 units out of 88,230, about 3.0%**, so about **97.0%** of units were sold, and **no** item missed the cap. The objective, average end-of-day on-hand, adds up to about **14,461** units, while half the order quantity plus safety stock adds up to **14,620.5**, that is, a cycle stock of **10,541.5** plus a safety stock of **4,079**.
 
@@ -38,12 +36,6 @@ Use `lgbm` exactly as it stands. Across the whole holdout file the forecast runs
 
 There is still no unit cost, holding cost rate or order cost, and `sell_price` was not used. An average on-hand of about 14,461 units on a 28-day window is a count of units and nothing more. No dollar saving is claimed.
 
-## The opening inventory limits the claim
-
-There is no on-hand history, and I did not invent one. On the morning of **2016-04-25**, on-hand is set to the reorder point and on-order to zero, so every class A item orders that morning, and the first receipt arrives on **2016-05-02**; the first week is covered by the opening balance alone.
-
-The shelf therefore starts neither empty nor from a counted position, and that is the most serious limitation of the result. A different opening balance would change both the shortfall and the average on-hand, and I did not test other openings. The 3.0% unfilled share is the score of this start on this one window; it is not proof that CA_3 would have missed 3% of units in April 2016, still less in a holiday quarter.
-
 ## What to watch
 
 The search kept the smallest feasible integer on every item. Most items sit close to the cap, with a median item shortfall of about **3.81%**, or about **4.31%** among items with a positive safety stock, so trimming a unit from those rows in the name of leaner inventory would be a mistake. On `FOODS_3_090`, a safety stock of 38 gives a shortfall of about **4.98%**, while 37 gives about **5.01%** and fails the strict cap. 38 stands.
@@ -62,13 +54,7 @@ Volume does not decide the buffer, and the same five names from Analyze make tha
 
 ![Safety stock against volume and against the forecast miss](../02-visualizations/08-safety_stock_vs_forecast_miss.png)
 
-`FOODS_3_090` is the worked example in `01-reports/07-construct-solver.xlsx`. Its first seven days of actual sales add up to 904, so it stocks out before the first receipt even with 38 units of safety stock; that is the opening-balance limit showing on the busiest item, not a reason to invent a bigger buffer.
-
-## What this stage does not do
-
-This stage runs no new simulation and changes no safety stock, reorder point or order quantity. It does not debias the forecast, set a class B or C policy, compute a dollar cost, test another lead time or draw on any supplier file, and it does not claim a 95% cycle service, because the figure is about 79%.
-
-I did not run Excel Solver, nor did I invent a Solver answer. The integers are the Python enumeration from Construct, written into `01-reports/07-construct-solver.xlsx` so that the sheet matches `06-policy.csv`.
+`FOODS_3_090` is the worked example in `01-reports/07-construct-solver.xlsx`.
 
 ## Dashboard
 

@@ -2,7 +2,7 @@
 
 Over 28 days in the spring of 2016, Walmart store CA_3 sold 109,870 food units across 1,437 items. The question was how many units each item would sell over that horizon, and whether a LightGBM model beats the simple habit of copying the same weekday from four weeks earlier.
 
-On that holdout, from 2016-04-25 to 2016-05-22, LightGBM records a WAPE of **64.9%** against **77.7%** for the lag-28 copy, so its total miss is about 71,314 units instead of 85,369. MAPE on days with sales tells the same story, 56.3% against 87.8%; I do not lead with it, however, because about 66% of California item-days sell nothing and MAPE cannot handle those days.
+On that holdout, from 2016-04-25 to 2016-05-22, LightGBM records a WAPE of **64.9%** against **77.7%** for the lag-28 copy, so its total miss is about 71,314 units instead of 85,369. MAPE on days with sales tells the same story, 56.3% against 87.8%.
 
 ![Headline scores, lag-28 vs LightGBM](../02-visualizations/08-headline_scores.png)
 
@@ -12,6 +12,6 @@ The victory has two limits. Both forecasts run high, LightGBM by 2.6% and the co
 
 **Recommendation.** Use LightGBM for CA_3 food replenishment planning and keep the lag-28 copy as the benchmark at every refresh, so that any loss of its edge surfaces quickly. No dollar savings are claimed, because no dollar figure was ever calculated, and turning this unit error into safety stock is the work of project 02.
 
-**Scope.** The other California stores, household and hobbies, and inventory policy all lie outside this result, which rests on a single 28-day window in the spring of 2016.
+**Scope.** The result rests on a single 28-day window in the spring of 2016.
 
 The [interactive dashboard](https://grjesusalves.github.io/supply-chain-portfolio/01-demand-forecasting/) shows the daily totals with a hover readout, and the full reasoning sits in the [business report](06-business-report.md).

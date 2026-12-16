@@ -4,16 +4,6 @@ PACE stage: **Construct**. The weekly page reads 101 purchase weeks, five frozen
 
 The path through the page runs from what was built, to why each extract has its grain, to the bands now that they are frozen, and finally to what the page shows.
 
-## How I would say this in an interview
-
-Analyze already answered the three questions: customers and sellers do not sit in the same states, and a longer haul shows up in transit days and in freight per item. The weekly page therefore presents those answers on one page, with the same denominators, for someone who will never read the SQL.
-
-I froze the five bands Analyze proposed, and I did not move a cut after the chart was drawn. Fifty kilometers stays in the 50 to 200 band, and the tail stays in 1,000 kilometers or more.
-
-The order count on the page covers every purchase that week, while the days and the on-time rate cover delivered orders alone, so a week that was purchased and never delivered receives no door time of zero. Freight stays on the item; the band for a delivery time is the farthest seller's, and the band for a freight bill is that item's own distance.
-
-The page is one self-contained HTML file, served by GitHub Pages.
-
 ## What was built
 
 `04-src/02-construct_logistics.py` loads the raw CSVs with the Analyze loader, runs `05-sql/02-kpi_analyze.sql`, and then runs `05-sql/03-kpi_construct.sql` in the same SQLite connection. The centroid and the haversine are the expressions in the Analyze file, so this stage defines no second version, and `band_of` is imported from `01-analyze_logistics.py`, with a check that its labels still match `order_band`. They do, on all 95,992 orders that have a distance.

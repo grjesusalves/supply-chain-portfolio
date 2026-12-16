@@ -10,17 +10,7 @@ The person who can act on the answer differs for each part. Coverage is a logist
 
 ## What we looked at
 
-Purchases in the file run from **4 Sep 2016** to **17 Oct 2018**, and the completed deliveries used below were purchased from **15 Sep 2016** to **29 Aug 2018**. The file is the public Olist extract, historical rather than live, and its money is in Brazilian reais, left unconverted.
-
-A customer person is a `customer_unique_id`, and an order is not a person: there are **96,096** people and **99,441** orders. A seller is a row in the seller table, **3,095** of them, and not a warehouse.
-
-Delivery time and freight rely on completed deliveries alone, **96,470** orders and **110,189** items. The customer's wait is purchase-to-door, and that wait is split so that the map is not blamed for the seller: handling runs from approval to carrier handoff, and transit from carrier handoff to the door. The headline is the median, because a few very late orders pull a mean upward.
-
-On time means the door date falls on or before the promised calendar date. The promise in this file is stored at midnight, so a delivery later on the promised day still counts as on time, and the rate is never the only time number.
-
-Olist does not publish a distance. Distance here is the straight-line kilometers between the average coordinate of the customer's zip prefix and that of the seller's, neither the road nor what a carrier charges. Five bands were frozen before this recommendation, namely under 50 km, 50 to 200, 200 to 500, 500 to 1,000, and 1,000 km or more, and they were never moved to make a chart smoother.
-
-Given that the customer waits for the whole order, delivery time uses the farthest seller on an order, whereas the freight bill sits on the item, so each item keeps its own distance and its own freight; only **1,275** of the **96,470** delivered orders have more than one seller. **538** delivered items and **478** delivered orders have no distance, because a zip prefix had no coordinate, and they stay in the weekly totals without being assigned to a band or filled in with a state average.
+Purchases in the file run from **4 Sep 2016** to **17 Oct 2018**, and the completed deliveries used below were purchased from **15 Sep 2016** to **29 Aug 2018**. The file counts **96,096** customer people, **99,441** orders and **3,095** sellers; delivery time and freight rely on **96,470** delivered orders and **110,189** items. The definitions of distance, the five bands, on time and the farthest-seller rule are set in the [plan](01-plan.md) and measured in [Analyze](02-analyze.md).
 
 ## What we found
 
@@ -104,16 +94,6 @@ Week to week, the on-time rate swings far more than the full-period 93.2% sugges
 
 **Freight.** Show median freight per item by band, but do not reprice from that slope, because weight moves too, and freight per kilogram dips before it rises. Book no saving; none was estimated.
 
-## What we will not claim
-
-We will not claim that kilometers caused the extra transit or the higher freight, since product mix, the day of the week and the way the promise was set can all move with distance, and the file names no carrier. We will not claim that sellers are fast because handling is flat; flat means only that the extra days in the longer bands do not sit in the handling leg. We will not claim that on time means a short wait, nor will we claim a road distance, a driving time or a carrier's price, because the kilometers are straight-line.
-
-Nor will we recommend a warehouse, a route or a new promise formula, given that the file does not say how Olist built the estimate. We will not convert reais to dollars, we will not invent a freight saving, and we will not treat the **538** items or **478** orders with no distance as if they had one.
-
 ## Where the dashboard is
 
-The dashboard is one interactive HTML page, published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, and its repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). It opens with full-period KPI cards for delivered orders, median purchase-to-door with transit and handling, the on-time rate, the cross-state share and freight. Below them sit a weekly trend of orders, median purchase-to-door and on-time rate with a date-range control; the frozen distance bands, with median handling next to transit, on time beside the median wait, freight per item and the band table; and customers by state next to sellers by state, with a state picker and sort.
-
-Tooltips, the date range and the highlights change only the view. The KPI cards stay full-period, and a selected range shows sums of weekly counts rather than a new median. The page shows no review score, no weekly handling series and no freight per kilogram, because those checks live in this report rather than in a second weekly chart.
-
-Every figure on the page is defined by the SQL in `05-sql/`, and the weekly and band charts beside this report come from `04-src/05-make_charts.py`.
+The dashboard is one interactive HTML page, published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, and its repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html).

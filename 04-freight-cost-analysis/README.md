@@ -44,15 +44,13 @@ The files are numbered in reading order, from the big picture down to the code.
 
 ## Key findings
 
-On the weighed set, median freight per kilogram is 7.26 USD on 6,174 shipments, against a mean of 38.93 USD, and air's weighed median is 10.02 USD on 4,096 shipments. Holding log weight, grouped INCO and an Orgenics indicator constant, truck is about 36% below air, with an interval that excludes zero, whereas the charter premium shrinks from about 66% to about 21% once rates above the weighed-set 95th percentile, 67.65 USD per kilogram, are dropped. Orgenics stays about 77% higher, and Botswana, which leads the uncontrolled country ranking, has only 7 weighed air shipments inside the 500 to 5,000 kg band.
+On the weighed set, median freight per kilogram is 7.26 USD on 6,174 shipments, against a mean of 38.93 USD, so the mean describes the tail rather than a typical shipment; the 95th percentile alone is 67.65 USD. Botswana, which leads the uncontrolled country ranking, has only 7 weighed air shipments inside the 500 to 5,000 kg band, which is why no country is called expensive.
 
 The what-if is not a coefficient. 1,477 weighed air notes at or above 1,054.5 kg, and above the heavy-truck median of 1.53 USD per kilogram, account for a gap of 25.8 million USD, and a 25% share of that gap is 6.45 million USD. Both are upper bounds.
 
 ## Recommendation and impact
 
-Use the median rate, not the mean, to describe a typical shipment, and challenge Orgenics on air. Do not plan on the 66% charter gap; the cautious association is about 21%, and even that is not a saving. Nor should ocean's low median be treated as a mode to switch onto while DDP hides freight. If a mode conversation does take place, start from the heavy-air what-if and label even the 25% share as an upper bound that must still clear lane, lead time, cold chain and INCO.
-
-No saving is booked. The impact is an upper-bound what-if only: 25.8 million USD if every one of the 1,477 heavy air notes had moved at the observed heavy-truck median, or 6.45 million USD at a quarter of that gap.
+No saving is booked. If a mode conversation does take place, it should start from the heavy-air what-if, and even the 25% share must still clear lane, lead time, cold chain and INCO before any of it becomes real.
 
 ## Tools
 

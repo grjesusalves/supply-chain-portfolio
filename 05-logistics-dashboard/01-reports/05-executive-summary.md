@@ -1,8 +1,8 @@
 # Executive summary: logistics network (Olist)
 
-**Decision.** **93.2%** of delivered orders arrive on time, and that rate is the wrong number to manage this network by. Coverage is uneven, the extra days accumulate in transit, and the promise already stretches with distance; therefore, neither the on-time rate nor the rise in freight per item should drive a decision on its own. No saving is claimed, and the currency stays in reais.
+**Decision.** **93.2%** of delivered orders arrive on time, and that rate is the wrong number to manage this network by. Coverage is uneven, the extra days accumulate in transit, and the promise already stretches with distance; therefore, neither the on-time rate nor the rise in freight per item should drive a decision on its own.
 
-The interactive weekly page is the decision tool: <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>. It reads a historical extract, not a live feed, with delivered purchases from **15 Sep 2016** to **29 Aug 2018**.
+The interactive weekly page is the decision tool: <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>.
 
 ## What to do
 
@@ -19,9 +19,5 @@ The interactive weekly page is the decision tool: <https://grjesusalves.github.i
 ![The wait more than triples across the bands; the on-time rate slips only a few points](../02-visualizations/08-band_on_time_vs_median_days.png)
 
 **Do not reprice from the freight slope.** Total freight is **R$2,202,835.80**, and median freight per item, **R$16.26** overall, rises through **R$9.06, R$11.92, R$15.70, R$17.75 and R$25.38** across the five bands. Freight per kilogram, however, dips in the 50 to 200 km band before rising, so weight is in that mix, and the **R$16.32** gap between the longest and shortest bands is a difference of two medians, not a saving.
-
-## What not to conclude
-
-Distance is not shown to cause the extra days or the higher freight, the file names no carrier, and there is no dollar impact. **538** delivered items and **478** delivered orders have no distance and stay out of the band table, and the **1,275** multi-seller delivered orders keep the farthest-seller rule for the clock. The HTML page is the dashboard.
 
 The stage note is [04-execute.md](04-execute.md), and the longer story is [06-business-report.md](06-business-report.md).

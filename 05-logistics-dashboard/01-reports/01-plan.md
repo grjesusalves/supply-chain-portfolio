@@ -2,14 +2,6 @@
 
 PACE stage: **Plan**. Olist does not publish a distance column, and its delivery clock sits on the order while freight and the seller sit on the item; this page therefore settles the question, the grain of each metric, and what 'distance', 'delivery time' and 'freight' mean before any of them is measured. It computes no rate, draws no map and builds no dashboard.
 
-## How I would say this in an interview
-
-Leadership is not asking for a map. It is asking whether customers and sellers sit in the same places, whether a longer haul genuinely means a slower delivery and a higher freight bill, and which few numbers deserve a look every week. I treat that as three questions that share one dataset and must not share one row grain.
-
-The first is a network question: where are customers, where are sellers, and what share of volume crosses a state line? That is a join and a count, with no model. The second is a relationship question, and it is harder, because the distance has to be built from zip-prefix coordinates before it can be set beside delivery days and freight. A raw chart, however, is not a cause; a heavy product shipped far will look expensive even if the extra kilometers did nothing, and Plan writes that caveat down before anyone sees a slope and calls it a finding. The third is a communication question. The weekly page is not the analysis; it is the five-minute version of the analysis for someone who will never read the SQL, and a number is missing from it because a VP cannot act on it weekly, not because nobody charted it.
-
-Plan is where those rules are written. It comes before a chart can tempt anyone to change the question.
-
 ## Business question
 
 Where are our customers relative to our sellers, how does distance affect delivery time and freight cost, and what does leadership need to see weekly?

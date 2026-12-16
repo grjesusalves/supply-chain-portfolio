@@ -16,7 +16,7 @@ Every project has an interactive dashboard on GitHub Pages, built from that proj
 
 ## Repository structure
 
-Every project shares the same layout, and that consistency is not cosmetic: a reader who has navigated one project can navigate all five without a map. Files and folders are numbered in reading order.
+Every project shares the same layout, and that consistency is not cosmetic: a reader who has navigated one project can navigate all five without a map. Files and folders are numbered, and each number follows one plain rule: reports run in the order the work was done, which is also the order each project's 'Start here' list follows; charts run in the order the reports first use them; and data files run in the order the scripts write them.
 
 ```
 NN-project/

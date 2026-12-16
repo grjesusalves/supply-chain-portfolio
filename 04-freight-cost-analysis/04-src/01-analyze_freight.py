@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Analyze stage: freight-cost scorecard for the USAID SCMS delivery lines.
+"""Analyze stage: freight cost scorecard for the USAID SCMS delivery lines.
 
-This script checks the grain and classifies the freight and weight text.
-The raw-string constancy gate is recorded even when it fails. On this
-extract it fails, because a See pointer is not the same string as the
-number it cites. The accepted rule, after that gate, is the Yes line:
-one shipment per ASN/DN, freight string and weight string taken from the
-single First Line Designation = Yes line. Text is not zeroed and lines
-are not averaged. The script then writes the scorecard the plan reserved
-for after the gate.
-
-It does not fit a regression, and it does not price a savings scenario.
-Those belong to Construct and Execute.
+The extract holds 10,324 lines on 7,030 delivery notes, and this script
+checks that grain and classifies the freight and weight text. The raw-string
+constancy gate is recorded even when it fails, and on this extract it fails,
+because a See pointer is not the same string as the number it cites. The
+accepted rule after that gate is the Yes line: one shipment per ASN/DN, with
+the freight and weight strings taken from the single First Line Designation
+Yes line. Text is never zeroed and lines are never averaged. The script then
+writes the scorecard the plan reserved for after the gate; it fits no
+regression and prices no savings scenario.
 
 Run from the repo root:
     python 04-freight-cost-analysis/04-src/01-analyze_freight.py
@@ -19,8 +17,9 @@ Run from the repo root:
 Run from the project folder (04-freight-cost-analysis):
     python 04-src/01-analyze_freight.py
 
-Paths are anchored to this file, not to the shell's current directory, so
-either command reads the same raw CSV and writes the same outputs.
+Paths are anchored to this file rather than to the shell's current
+directory, so either command reads the same raw CSV and writes the same
+outputs.
 
 Input (git-ignored, already on disk; this script does not copy it):
     04-freight-cost-analysis/03-data/01-raw/SCMS_Delivery_History_Dataset.csv
@@ -32,11 +31,10 @@ Outputs under 04-freight-cost-analysis/:
     02-visualizations/02-freight_text_patterns_by_shipment.png
     02-visualizations/04-freight_per_kg_by_mode.png
 
-No output is the full line extract. The shipment table is one row per
-ASN/DN under the Yes-line rule, not a second copy of the line file.
-This run does not average conflicting freight strings, and it does not
-treat a "See ASN/DN" pointer, an included-in-price phrase, or
-"Invoiced Separately" as zero.
+No output is the full line extract; the shipment table is one row per
+ASN/DN under the Yes-line rule. Conflicting freight strings are never
+averaged, and a "See ASN/DN" pointer, an included-in-price phrase or
+"Invoiced Separately" is never treated as zero.
 """
 
 from __future__ import annotations

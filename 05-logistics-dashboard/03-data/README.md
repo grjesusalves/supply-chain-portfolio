@@ -1,15 +1,16 @@
-# Data — Logistics Performance Dashboard — Olist Brazilian E-Commerce
+# Data: logistics performance dashboard (Olist Brazilian e-commerce)
 
-- **Source URL:** Olist's official GitHub repo https://github.com/olist/work-at-olist-data (datasets/, commit d9e49802, 2022-03-04). Same 9 files as Kaggle olistbr/brazilian-ecommerce.
-- **License:** Kaggle page: CC BY-NC-SA 4.0; olist/work-at-olist-data repo: MIT. Treat as non-commercial with attribution to be safe.
-- **Download date:** 2026-09-28
-- **Download command:** `git clone --depth 1 https://github.com/olist/work-at-olist-data.git && cp work-at-olist-data/datasets/*.csv 03-data/01-raw/`
+The data is the Brazilian E-Commerce Public Dataset by Olist, nine CSVs and about 125 MB, the same files and row counts as the Kaggle release olistbr/brazilian-ecommerce, with 99,441 orders in each. With no Kaggle login available, I pulled them from the publisher's own GitHub repository, https://github.com/olist/work-at-olist-data, folder datasets/, at commit d9e49802 of 2022-03-04. The Kaggle page licenses the data as CC BY-NC-SA 4.0, whereas the Olist repository is MIT; the safe reading is therefore non-commercial use, with attribution.
 
-## Notes
-With no Kaggle login available, the files were pulled from the publisher's (Olist) own GitHub repository. Row counts match the Kaggle release (e.g., 99,441 orders).
+I downloaded the files on 2026-09-28 with:
 
-## Files (`03-data/01-raw/`, git-ignored)
-| File | Size | Rows (excl. header) | Columns | Encoding |
+```bash
+git clone --depth 1 https://github.com/olist/work-at-olist-data.git && cp work-at-olist-data/datasets/*.csv 03-data/01-raw/
+```
+
+The files go in `03-data/01-raw/`, which is git-ignored.
+
+| File | Size | Rows (without header) | Columns | Encoding |
 |---|---|---|---|---|
 | `olist_customers_dataset.csv` | 8.6 MB | 99,441 | 5 | utf-8 |
 | `olist_geolocation_dataset.csv` | 61.3 MB | 1,000,163 | 5 | utf-8 |
@@ -21,4 +22,4 @@ With no Kaggle login available, the files were pulled from the publisher's (Olis
 | `olist_sellers_dataset.csv` | 0.2 MB | 3,095 | 4 | utf-8 |
 | `product_category_name_translation.csv` | 2.6 KB | 71 | 2 | utf-8 |
 
-Total CSV size: 125.1 MB
+The total CSV size is 125.1 MB. Everything the scripts write goes to [02-processed/](02-processed/), numbered in the order the scripts write it.

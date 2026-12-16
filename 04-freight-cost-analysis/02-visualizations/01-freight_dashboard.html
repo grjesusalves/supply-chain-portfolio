@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freight cost per kg — USAID SCMS</title>
+<title>Freight cost per kg: USAID SCMS</title>
 <style>
   :root { color-scheme: light; }
   body { margin: 0; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; background: #f7f4ee; color: #1c1915; }
@@ -40,35 +40,35 @@
 </head>
 <body>
 <main>
-  <p class="meta">PACE Execute · USAID SCMS shipments · weighed Yes-line notes · delivered 2006-05-02 through 2015-09-14 · no model was refit for this page</p>
+  <p class="meta">PACE Execute · USAID SCMS shipments · weighed Yes-line notes · delivered 2006-05-02 to 2015-09-14 · no model was refit for this page</p>
   <h1>Freight cost per kilogram</h1>
-  <p class="lede">Question: what does a typical weighed shipment cost per kilogram, and where does the rate stay high? Answer: the median, $7.26 per kg on 6,174 notes, not the mean of $38.93. Air's median is $10.02. Orgenics stays high on air. The only dollar figure is a what-if upper bound, not a booked saving.</p>
+  <p class="lede">A typical weighed shipment cost $7.26 per kilogram, the median of 6,174 notes, while the mean of $38.93 belongs to a tail. The question was what a shipment costs per kilogram and where that rate stays high. Air's median is $10.02, Orgenics stays high on air, and the only dollar figure on this page is an upper bound on a what-if, not a booked saving.</p>
 
   <div class="cards">
     <div class="card">
       <div class="k">Weighed shipments</div>
       <div class="v" data-exact="6174" data-kind="int">6,174</div>
-      <div class="s">Yes-line freight and weight, both real numbers. One row per ASN/DN.</div>
+      <div class="s">One row per ASN/DN, with Yes-line freight and weight both real numbers.</div>
     </div>
     <div class="card">
       <div class="k">Median $/kg</div>
       <div class="v quote" data-exact="7.263901636359817" data-kind="usd2">$7.26</div>
-      <div class="s">Exact 7.263901636359817. Quote this, not the mean. The mean is $38.93.</div>
+      <div class="s">The figure to quote; the mean, $38.93, is the tail.</div>
     </div>
     <div class="card">
       <div class="k">Air median</div>
       <div class="v" data-exact="10.024019808611591" data-kind="usd2">$10.02</div>
-      <div class="s">n=4,096. Exact 10.024019808611591.</div>
+      <div class="s">On 4,096 weighed air notes.</div>
     </div>
     <div class="card">
       <div class="k">Truck median</div>
       <div class="v" data-exact="2.5032950842130273" data-kind="usd2">$2.50</div>
-      <div class="s">All weighed truck notes, n=1,162. Exact 2.5032950842130273. The what-if uses the heavy-truck median, $1.53, not this figure.</div>
+      <div class="s">On all 1,162 weighed truck notes; the what-if uses the heavy-truck median of $1.53 instead.</div>
     </div>
     <div class="card">
       <div class="k">What-if upper bound</div>
       <div class="v high" data-exact="25803810.088146247" data-kind="mil1">$25.8 million</div>
-      <div class="s">Not a booked saving. 1,477 heavy air notes. A 25% share is $6.45 million.</div>
+      <div class="s">On 1,477 heavy air notes, and not a booked saving; a quarter of it is $6.45 million.</div>
     </div>
   </div>
 
@@ -95,12 +95,12 @@
 <rect x="188" y="228" width="70.43" height="26" fill="#1f4e79"/>
 <text x="624" y="246" font-size="12" fill="#1c1915" font-family="Segoe UI, sans-serif">$1.68 · n=282</text>
 </svg>
-    <figcaption>Medians from <code>02-visualizations/42-shipment_weighed.csv</code>. Air $10.02 (n=4,096), Air Charter $4.32 (n=423), Truck $2.50 (n=1,162), Ocean $1.68 (n=282). Blank mode is not a mode: 211 rows, median $4.65, are left off this chart. Do not sort a mode view by total freight dollars.</figcaption>
+    <figcaption>Medians from <code>03-data/02-processed/42-shipment_weighed.csv</code>. Air $10.02 (n=4,096), Air Charter $4.32 (n=423), Truck $2.50 (n=1,162), Ocean $1.68 (n=282). Blank mode is not a mode, so its 211 rows, at a median of $4.65, are left off this chart. A mode view should never be sorted by total freight dollars.</figcaption>
   </figure>
-  <p class="note">Charter looks cheap on the median because of size. Median weight is 3,289 kg on air charter and 656 kg on air. The regression is not shown as a live model on this page. Holding weight, that log model puts charter about 66% above air. After rates above $67.65 per kg are dropped (the weighed-set 95th percentile), the cautious figure is about 21%, not 66%. It is still not a saving.</p>
+  <p class="note">Charter looks cheap on the median because of size: the median air charter weighs 3,289 kg, the median air shipment 656 kg. Holding weight, the log model from Construct puts charter about 66% above air; once rates above $67.65 per kg, the weighed-set 95th percentile, are dropped, the cautious figure is about 21%. Even that is not a saving.</p>
 
   <h2>Median versus mean: the mean is the tail</h2>
-  <p class="meta">The mean sits next to the median so $38.93 is not read as a typical shipment. Mean ÷ median is how far the tail pulls that row. The maximum is $31,088 per kg on DN-1683, air charter, 4 kg, freight $124,351 (exact rate 31087.705, exact freight 124350.82).</p>
+  <p class="meta">The mean sits beside the median so that $38.93 is not read as a typical shipment, and the mean over the median shows how far the tail pulls each row. The maximum, $31,088 per kg, belongs to DN-1683, a 4 kg air charter with freight of $124,351.</p>
   <table>
     <thead>
       <tr>
@@ -120,20 +120,20 @@
 <tr><td><strong>All weighed</strong></td><td class='num'><strong data-exact='6174' data-kind='int'>6,174</strong></td><td class='num'><strong data-exact='7.263901636359817' data-kind='usd2'>$7.26</strong></td><td class='num'><strong data-exact='38.930123119648606' data-kind='usd2'>$38.93</strong></td><td class='num'><strong>1,054.5</strong></td><td class='num'><strong>5.4×</strong></td></tr>
     </tbody>
   </table>
-  <p class="meta">Named-mode counts: 4,096 + 423 + 1,162 + 282 = 5,963. Plus 211 blank-mode rows = 6,174. Blank median $4.65, mean $55.84, median weight 742 kg. Those rows are missing a mode. They are not ranked here. The all-weighed median weight, 1,054.5 kg, is the what-if cutoff.</p>
+  <p class="meta">The named modes hold 5,963 notes, and the 211 blank-mode rows bring the total to 6,174. Those blank rows, at a median of $4.65, a mean of $55.84 and a median weight of 742 kg, are missing a mode, so they are not ranked here. The all-weighed median weight, 1,054.5 kg, is the what-if cutoff.</p>
 
   <h2>Orgenics versus every other air vendor</h2>
-  <p class="meta">Air only. Orgenics, Ltd against the other air vendors pooled, not a ranking of tiny vendors. 599 of 600 Orgenics weighed notes are air. This is a rate to challenge. It is not a dollar to remove from a contract.</p>
+  <p class="meta">Air only: Orgenics, Ltd against the other air vendors pooled, rather than a ranking of tiny vendors. 599 of its 600 weighed notes are air. This is a rate to challenge, not a dollar to remove from a contract.</p>
   
 <div class="bars" role="img" aria-label="Median freight per kg on air. Orgenics, Ltd $17.33 on 599 notes. Every other air vendor pooled $8.77 on 3,497 notes.">
   <div class="row"><span>Orgenics, Ltd</span><div class="track"><div class="bar hot" style="width:100%"></div></div><span>$17.33 · n=599</span></div>
   <div class="row"><span>Other air vendors</span><div class="track"><div class="bar" style="width:50.61%"></div></div><span>$8.77 · n=3,497</span></div>
 </div>
 
-  <p class="meta">Inside 500–5,000 kg, air's median is $7.09 on 1,971 weighed air notes. Orgenics in that band is $15.12 on 390 notes. SCMS from RDC is the largest vendor there (612 of 1,971) and sits below the band, median $5.66.</p>
+  <p class="meta">Inside the 500 to 5,000 kg band, air's median is $7.09 on 1,971 weighed air notes, and Orgenics stands at $15.12 on 390 of them. SCMS from RDC, the largest vendor there with 612 notes, sits below the band median, at $5.66.</p>
 
   <h2>Air vendors with at least 50 weighed air shipments</h2>
-  <p class="meta">Filter: shipment mode Air, and at least 50 weighed air notes. 51 air vendors; 12 meet the cutoff. Vendors under 50 are not ranked. Bar length is that vendor's median divided by the Orgenics median ($17.33).</p>
+  <p class="meta">Of 51 air vendors, the 12 with at least 50 weighed air notes are ranked; the rest are not. Bar length is each vendor's median over the Orgenics median of $17.33.</p>
   <table>
     <thead>
       <tr>
@@ -160,7 +160,7 @@
   </table>
 
   <h2>What-if upper bound, not a booked saving</h2>
-  <p class="meta">Weighed air at or above the weighed-set median weight (1,054.5 kg), repriced at the heavy-truck median of $1.53 per kg, and only where the air rate is higher. Heavy-truck median is the median on 793 truck notes at or above that same weight. Exact truck-slice median 1.5292046183450931. It is not the all-truck median and not the ocean median.</p>
+  <p class="meta">Weighed air at or above the weighed-set median weight of 1,054.5 kg is repriced at the heavy-truck median of $1.53 per kg, and only where the air rate is higher. That median comes from the 793 truck notes at or above the same weight; it is neither the all-truck median nor the ocean median.</p>
   <table>
     <thead>
       <tr><th>What-if piece</th><th class="num">Figure</th></tr>
@@ -174,20 +174,19 @@
       <tr><td>25 percent of that difference</td><td class="num" data-exact="6450952.522036562" data-kind="mil2">$6.45 million</td></tr>
     </tbody>
   </table>
-  <p class="note">Truck may be infeasible for the lane, the lead time, the cold chain, or the commodity. Included-in-price (593) and invoiced-separately (239) freight are excluded, not zeroed. Ocean is not the counterfactual, because DDP hides freight (193 of 282 ocean model rows are DDP). 187 of the 1,664 heavy air notes are already at or below the heavy-truck median and add nothing to the gap. Dollars are historical, 2006–2015. This is an upper bound, not a booked saving.</p>
+  <p class="note">Truck may be infeasible for the lane, the lead time, the cold chain or the commodity. The 593 included-in-price and 239 invoiced-separately shipments are excluded, not zeroed, and ocean is not the counterfactual, because DDP hides freight on 193 of 282 ocean model rows. 187 of the 1,664 heavy air notes already sit at or below the heavy-truck median and add nothing. The dollars date from 2006 to 2015. This is an upper bound, not a booked saving.</p>
 
   <h2>What not to conclude</h2>
   <ul>
-    <li>Do not call a country expensive off an uncontrolled median. Among countries with at least 20 weighed shipments, Botswana leads that list (median $38.94 on 62). Inside air and the 500–5,000 kg band that count is 7. Seven is under the rank threshold of 20.</li>
-    <li>Do not plan on the 66 percent charter gap. The cautious association, after dropping rates above $67.65 per kg, is about 21 percent, and it is still not a saving.</li>
-    <li>Do not switch a lane to ocean because the ocean median is $1.68. Ocean's cheap median is tangled with DDP.</li>
-    <li>Do not headline the mean of $38.93. The median, $7.26, is the typical weighed shipment.</li>
+    <li>No country is expensive on an uncontrolled median. Botswana leads that list among countries with at least 20 weighed shipments, at $38.94 on 62, yet inside air and the 500 to 5,000 kg band it has only 7, under the rank threshold of 20.</li>
+    <li>The 66% charter gap is not a planning factor; the cautious association, after dropping rates above $67.65 per kg, is about 21%, and it is still not a saving.</li>
+    <li>An ocean median of $1.68 is no reason to switch a lane, because that cheap median is tangled with DDP.</li>
+    <li>The mean of $38.93 is not the headline; the median, $7.26, is the typical weighed shipment.</li>
   </ul>
 
   <footer>
-    <p>This HTML file is the openable stand-in. Tableau Public is still not published. There is no public URL. The extract, if that manual upload is done later, is <code>02-visualizations/42-shipment_weighed.csv</code> (6,174 weighed shipments). This page does not log in anywhere. Aggregates were computed from that file. The raw rows are not embedded.</p>
-    <p>Mode scorecard embedded in this file (mode, shipments, median freight per kg, mean freight per kg, median weight kg). The blank row is labeled as not a mode:</p>
-    <pre id="scorecard">Air,4096,10.024019808611591,33.520457686941157,656.0
+    <p>This HTML file is the openable stand-in, since Tableau Public is still not published and there is no public URL. The extract for that manual upload is <code>03-data/02-processed/42-shipment_weighed.csv</code>, the 6,174 weighed shipments, from which these aggregates were computed; the raw rows are not embedded, and the page logs in nowhere.</p>
+    <pre id="scorecard" hidden>Air,4096,10.024019808611591,33.520457686941157,656.0
 Air Charter,423,4.317785194174758,162.328928758913946,3289.0
 Truck,1162,2.503295084213027,14.440804922441961,2673.0
 Ocean,282,1.681019795313762,20.662665611969857,5687.0

@@ -1,6 +1,6 @@
--- Plan definitions only. This file does not run against the data in the Plan stage.
--- Analyze will execute these rules and record the row counts.
--- SQL comments use -- rather than #. The reasoning is the comment.
+-- Plan definitions for the Olist logistics dashboard. In the Plan stage this file
+-- runs against no data; Analyze executes these rules and records the row counts.
+-- The comments use -- rather than #, and the reasoning lives in them.
 
 -- Geolocation has many points per zip prefix (about 1,000,163 rows in the file).
 -- Join it only after this collapse, or every item will fan out.

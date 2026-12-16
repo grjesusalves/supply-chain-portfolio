@@ -40,7 +40,7 @@
 <main>
   <p class="meta">PACE Execute · Walmart M5 · FOODS at store CA_3 · class A only · nothing was rerun for this page</p>
   <h1>CA_3 class A inventory policy</h1>
-  <p class="lede">I wanted the reorder point and safety stock that keep the unfilled share of units under 5% while holding as few units as possible. The answer is the set of whole numbers in <code>06-policy.csv</code>, which leaves about 3.0% of class A units unfilled with no item over the cap, and since the data has no costs, I don't claim any dollar savings.</p>
+  <p class="lede">Of the 1,437 food items at CA_3, 558 sold about 80% of the units, and for those 558 the question was which reorder point and safety stock keep the unfilled share of units under 5% while holding as few units as possible. The answer is the set of whole numbers in <code>06-policy.csv</code>: about 3.0% of class A units go unfilled, and no item exceeds the cap. The data records no costs, so no dollar saving is claimed.</p>
 
   <div class="cards">
     <div class="card"><div class="k">Class A items</div><div class="v">558</div><div class="s">About 80% of the food units sold in the holdout.</div></div>
@@ -53,7 +53,7 @@
   </div>
 
   <h2>Look up any class A item</h2>
-  <p class="meta">Type part of an item id to filter, tick the box to hide items with no safety stock, and click a column header to sort. The bars show the biggest safety stocks among the items you are looking at.</p>
+  <p class="meta">Type part of an item id to filter, tick the box to hide items without safety stock, and click a column header to sort. The bars show the largest safety stocks among the items in view.</p>
   <div class="controls">
     <input type="search" id="search" placeholder="Search, e.g. FOODS_3_090">
     <label><input type="checkbox" id="buffered"> Only items with safety stock</label>
@@ -66,8 +66,8 @@
   </div>
 
   <h2>What not to conclude</h2>
-  <p>Don't manage by cycle service, because about 21% of cycles had a stockout even though the unit cap was met, and most items only have about four cycles in this window. The lead time is an assumed 7 days since the data has none, and the shelf opened on 2016-04-25 at the reorder point with the first receipt on 2016-05-02. The safety stocks were searched against the LightGBM forecast as it is, so it shouldn't be debiased before ordering, and there is no unit cost, holding cost rate or order cost in these files, so there are no dollar savings to claim.</p>
-  <p class="note">The <code>fill_rate</code> column in the CSVs is the unfilled share (units short over units demanded), which is why this page labels it "Unfilled share". The share of units filled is one minus that.</p>
+  <p>Although the unit cap was met, about 21% of cycles had a stockout, and most items complete only about four cycles in this window; the shelf should therefore not be managed by cycle service. The lead time is an assumed 7 days, since the data records none, and the shelf opened on 2016-04-25 at the reorder point, with the first receipt on 2016-05-02. The safety stocks were searched against the LightGBM forecast as it stands, so it should not be debiased before ordering. Finally, these files hold no unit cost, holding cost rate or order cost; there is no dollar saving to claim.</p>
+  <p class="note">The <code>fill_rate</code> column in the CSVs is the unfilled share, units short over units demanded, which is why this page labels it 'Unfilled share'; the share of units filled is one minus it.</p>
 
   <footer>Built by <code>04-src/04-build_dashboard.py</code> from <code>03-data/02-processed/07-policy_summary.csv</code> and <code>08-class_a_policy.csv</code>, class A only, with no new simulation. Source: <a href="https://github.com/grjesusalves/supply-chain-portfolio/tree/main/02-inventory-optimization">02-inventory-optimization on GitHub</a>.</footer>
 </main>

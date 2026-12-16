@@ -1,38 +1,36 @@
 -- Analyze-stage SQL for the Olist logistics dashboard.
--- 04-src/01-analyze_logistics.py loads the CSV tables, then executes this file.
--- Tables it expects: orders, customers, sellers, items, products, geo.
--- All six are loaded as TEXT so zip prefixes and money keep their file spelling.
--- Medians use the two-central-row average (the same rule as an even-count median).
+-- 04-src/01-analyze_logistics.py loads the CSV tables and then executes this file.
+-- It expects six tables, orders, customers, sellers, items, products and geo, all
+-- loaded as TEXT so that zip prefixes and money keep their file spelling. Medians
+-- use the two-central-row average, the usual rule for an even count.
 --
--- Why a centroid, before any join:
--- geolocation has many points per zip prefix. Joining those points to an item
--- would multiply the item. Freight and distance would be counted once per point.
--- The mean latitude and mean longitude are taken per prefix first. One prefix,
--- one row, no fanout. The mean is what Plan locked. A median coordinate would
--- resist a bad point, and this file does not switch to it.
+-- Why a centroid comes before any join: geolocation has 1,000,163 points across
+-- 19,015 zip prefixes, and joining those points to an item would multiply the
+-- item, so that freight and distance would be counted once per point. The mean
+-- latitude and mean longitude are therefore taken per prefix first, giving one
+-- row per prefix and no fanout. The mean is what Plan locked; a median
+-- coordinate would resist a stray point, but this file does not switch to it.
 --
--- Why the prefix is zero-padded:
--- Customer and seller prefixes in this extract were stored without leading
--- zeros (length 4 or 5). Geolocation prefixes are 5 characters. Padding with
--- printf('%05d', ...) restores the prefix. It does not invent a location for
--- a prefix that is still absent after the pad. Those stay missing.
+-- Why the prefix is zero-padded: customer and seller prefixes in this extract
+-- were stored without leading zeros, at 4 or 5 characters, whereas geolocation
+-- prefixes have 5. Padding with printf('%05d', ...) restores the prefix without
+-- inventing a location for a prefix that is still absent, and those stay missing.
 --
--- Why this grain:
--- freight_value and seller_id sit on the order item, so freight and item
--- distance stay on (order_id, order_item_id).
--- The customer waits once, so purchase-to-door stays on the order.
--- A multi-seller order uses the MAX item distance (farthest seller).
--- Freight does not use that max.
+-- Why this grain: freight_value and seller_id sit on the order item, so freight
+-- and item distance stay on (order_id, order_item_id), while the customer waits
+-- once, so purchase-to-door stays on the order. A multi-seller order uses the
+-- MAX item distance, that is, the farthest seller; freight never uses that max.
 --
--- Why delivered-only for time and freight:
--- Any other status is not a completed delivery. A delivered timestamp that is
--- missing, or not after the purchase timestamp, is not a door time.
--- Those orders stay in the status counts and out of the medians.
+-- Why delivered-only for time and freight: any other status is not a completed
+-- delivery, and a delivered timestamp that is missing, or not after the purchase
+-- timestamp, is not a door time. Those orders stay in the status counts and out
+-- of the medians.
 --
--- Distance is haversine kilometers, earth radius 6371. Great-circle, not road.
--- Bands below are frozen in Construct. Same cuts. Right-open: 50 km belongs
--- to 50-200, not to 0-50. 1000+ includes the extreme tail. Nothing in that
--- tail is dropped here. See 05-sql/01-kpi_definitions.sql and 05-sql/03-kpi_construct.sql.
+-- Distance is haversine kilometers with an earth radius of 6371, great-circle
+-- rather than road. The bands below are the cuts Construct freezes, right-open,
+-- so that 50 km belongs to 50 to 200 and not to 0 to 50, and 1000+ includes the
+-- extreme tail, none of which is dropped here. See 05-sql/01-kpi_definitions.sql
+-- and 05-sql/03-kpi_construct.sql.
 
 -- One degree of latitude is about 111 km. If this is not, the haversine is wrong
 -- and the script stops.

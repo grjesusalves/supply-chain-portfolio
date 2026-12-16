@@ -1,9 +1,9 @@
 """Draws the summary charts for project 01 from the processed CSVs.
 
-This script doesn't touch the raw M5 files and doesn't refit anything. It
-only reads the scores that 02-construct_forecast.py already wrote to
-03-data/02-processed, so every bar on these charts is a number you can find
-in 19-ca3_foods_metrics.csv or 12-ca_zero_share.csv.
+The script neither touches the raw M5 files nor refits anything. It reads
+only the scores that 02-construct_forecast.py already wrote to
+03-data/02-processed, so every bar on these charts is a number that can be
+found in 19-ca3_foods_metrics.csv or 12-ca_zero_share.csv.
 
 Run it from anywhere: python 04-src/03-make_charts.py
 """

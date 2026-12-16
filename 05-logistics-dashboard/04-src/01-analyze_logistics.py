@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Analyze stage: Olist logistics network, distance, delivery time, freight.
+"""Analyze stage: Olist logistics network, distance, delivery time and freight.
 
-This script checks the grain and writes the KPI tables. It does not build
-the dashboard and it does not freeze distance bands. Those belong to Construct.
+Olist publishes no distance column, so this script builds one, checks the grain
+and writes the KPI tables; it neither builds the dashboard nor freezes the
+distance bands.
 
 Run from the repo root:
     python 05-logistics-dashboard/04-src/01-analyze_logistics.py
@@ -10,33 +11,33 @@ Run from the repo root:
 Run from the project folder (05-logistics-dashboard):
     python 04-src/01-analyze_logistics.py
 
-Paths are anchored to this file, not to the shell's current directory.
-03-data/01-raw/ is read relative to the project directory (the parent of 04-src/).
+Paths are anchored to this file rather than to the shell's current directory,
+and 03-data/01-raw/ is read relative to the project folder, the parent of 04-src/.
 
 Why a centroid:
-    Geolocation has many points per zip prefix. The mean latitude and mean
-    longitude are taken per prefix before any join. Joining the raw points
+    Geolocation has many points per zip prefix, so the mean latitude and mean
+    longitude are taken per prefix before any join; joining the raw points
     would multiply items. The mean is the rule Plan locked. Missing prefixes
-    are left missing. They are not filled with a state average, because a
-    filled distance would invent the pattern this stage is measuring.
+    stay missing rather than receiving a state average, because a filled
+    distance would invent the very pattern this stage measures.
 
 Why the grain:
-    Freight and seller live on the order item, so freight versus distance
-    stays on (order_id, order_item_id). The customer waits once, so
+    Freight and the seller live on the order item, so freight versus distance
+    stays on (order_id, order_item_id), whereas the customer waits once, so
     purchase-to-door stays on the order. A multi-seller order uses the
-    farthest item distance. Freight does not use that max.
+    farthest item distance, and freight never uses that maximum.
 
 Why delivered-only:
     Time and freight describe a completed delivery. The population is
-    order_status = 'delivered', a delivered-to-customer timestamp present,
-    and that timestamp after the purchase timestamp. Other statuses are
-    counted and then left out of the medians.
+    order_status = 'delivered', with a delivered-to-customer timestamp present
+    and later than the purchase timestamp; other statuses are counted and then
+    left out of the medians.
 
-Distance is haversine kilometers, earth radius 6371, between the customer
-zip-prefix centroid and the seller zip-prefix centroid. Not road distance.
+Distance is haversine kilometers, with an earth radius of 6371, between the
+customer and seller zip-prefix centroids, and it is not road distance.
 
 The executed SQL lives in 05-sql/02-kpi_analyze.sql. This script loads the CSVs,
-runs that file, and writes aggregate tables and charts. It does not commit.
+runs that file, and writes aggregate tables and charts; it does not commit.
 """
 
 from __future__ import annotations
@@ -124,7 +125,7 @@ LOAD = {
 # 50 km is in 50-200. Do not edit these cuts to make a chart smoother.
 # 05-sql/01-kpi_definitions.sql and 05-sql/03-kpi_construct.sql record the same cuts.
 BANDS = ["0-50", "50-200", "200-500", "500-1000", "1000+"]
-BAND_LABELS = ["0–50", "50–200", "200–500", "500–1,000", "1,000+"]
+BAND_LABELS = ["0 to 50", "50 to 200", "200 to 500", "500 to 1,000", "1,000+"]
 
 # Brazil box from Plan. Boundary is inside. Used only as a count, not a filter.
 BRAZIL_LAT = (-34.0, 6.0)
@@ -724,7 +725,7 @@ def main():
     # The second band is 50-200. A dip there is part of the sentence, not a smooth slope.
     freight_title = (
         "Median freight per item rises in every longer band. "
-        "Freight per kilogram dips in the 50–200 km band, then rises."
+        "Freight per kilogram dips in the 50 to 200 km band, then rises."
     )
     freight_rises = all(b > a for a, b in zip(freight_vals, freight_vals[1:]))
     fpk_dip = fpk_vals[1] < fpk_vals[0] and all(b > a for a, b in zip(fpk_vals[1:], fpk_vals[2:]))

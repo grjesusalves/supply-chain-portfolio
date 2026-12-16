@@ -1,12 +1,12 @@
 -- Construct-stage SQL for the Olist logistics weekly page.
--- 04-src/02-construct_logistics.py loads the CSVs, runs 05-sql/02-kpi_analyze.sql, then
--- runs this file in the same SQLite connection.
+-- 04-src/02-construct_logistics.py loads the CSVs, runs 05-sql/02-kpi_analyze.sql,
+-- and then runs this file in the same SQLite connection.
 --
--- This file does not recompute the centroid or the haversine. Those
--- expressions are executed in 05-sql/02-kpi_analyze.sql. They are copied into the
--- comments below so a reviewer can read the definition here. An executable
--- second copy would be a second definition, and this page is not allowed to
--- drift from Analyze.
+-- This file recomputes neither the centroid nor the haversine. Those expressions
+-- execute in 05-sql/02-kpi_analyze.sql, and they are copied into the comments
+-- below only so that a reviewer can read the definition here; an executable
+-- second copy would be a second definition, and this page may not drift from
+-- Analyze.
 --
 -- Tables this file reads, all built by 05-sql/02-kpi_analyze.sql:
 --   orders, customers, sellers
@@ -271,11 +271,11 @@ ORDER BY o.week_start;
 -- band_order keeps 1000+ last. Alphabetical order would not.
 CREATE TABLE res_distance_band AS
 WITH band_dim AS (
-  SELECT '0-50' AS band, 1 AS band_order, '0–50 km' AS band_label,
+  SELECT '0-50' AS band, 1 AS band_order, '0 to 50 km' AS band_label,
          0 AS lo_km_inclusive, 50 AS hi_km_exclusive
-  UNION ALL SELECT '50-200', 2, '50–200 km', 50, 200
-  UNION ALL SELECT '200-500', 3, '200–500 km', 200, 500
-  UNION ALL SELECT '500-1000', 4, '500–1,000 km', 500, 1000
+  UNION ALL SELECT '50-200', 2, '50 to 200 km', 50, 200
+  UNION ALL SELECT '200-500', 3, '200 to 500 km', 200, 500
+  UNION ALL SELECT '500-1000', 4, '500 to 1,000 km', 500, 1000
   UNION ALL SELECT '1000+', 5, '1,000 km or more', 1000, NULL
 ),
 order_n AS (

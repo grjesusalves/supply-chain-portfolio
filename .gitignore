@@ -1,6 +1,7 @@
-# Large raw data — re-download using each project's data/README.md
+# Large raw data, re-downloaded with each project's 03-data/README.md
 **/03-data/01-raw/*
 !**/03-data/01-raw/.gitkeep
+!**/03-data/01-raw/README.md
 *.zip
 
 # Python / Jupyter

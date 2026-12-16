@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Analyze stage: describe California unit sales before any forecast is fit.
 
-This script doesn't train a model, tune a parameter or score a forecast. I use
-it to check the California slice of the M5 files and write the small tables and
-charts that tell the Construct stage what it is walking into.
+The California slice of M5 holds 12,196 item-store series, and this script
+describes them without training a model, tuning a parameter or scoring a
+forecast. It checks the slice and writes the small tables and charts that
+tell Construct what it is walking into.
 
 Run from anywhere:
     python 01-demand-forecasting/04-src/01-analyze_ca.py

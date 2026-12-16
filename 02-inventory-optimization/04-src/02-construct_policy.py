@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Construct stage: reorder point and safety stock for CA_3 FOODS class A.
 
-The class cut, the error definition and the lead time constant come from
-01-analyze_inventory.py. This script doesn't refit the forecast or open
-sell_price, and since there is no unit cost, holding cost rate or order cost,
-nothing here is in dollars.
+The class cut, the error definition and the lead time constant all come from
+01-analyze_inventory.py. The script neither refits the forecast nor opens
+sell_price, and given that there is no unit cost, holding cost rate or order
+cost, nothing here is in dollars.
 
 Run from anywhere:
     python 02-inventory-optimization/04-src/02-construct_policy.py
@@ -13,7 +13,7 @@ Input (already in the repo, not a raw CSV):
     01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv
     02-inventory-optimization/03-data/02-processed/01-abc_classes.csv is not read.
     The class is recomputed with assign_abc from 01-analyze_inventory.py, so
-    the cut can't drift from a hand-edited file.
+    the cut cannot drift from a hand-edited file.
 
 Outputs under 02-inventory-optimization/:
     03-data/02-processed/06-policy.csv

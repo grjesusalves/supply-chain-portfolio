@@ -4,15 +4,15 @@
 Run from the project folder (05-logistics-dashboard):
     python3 04-src/02-construct_logistics.py
 
-Paths are anchored to this file, not to the shell's current directory.
-The script imports analyze_logistics and runs 05-sql/02-kpi_analyze.sql first.
-The centroid and the haversine stay in that file. This script does not
-define a second one.
+Paths are anchored to this file rather than to the shell's current directory.
+The script imports the Analyze module and runs 05-sql/02-kpi_analyze.sql first,
+so the centroid and the haversine stay in that file and no second version is
+defined here.
 
 What this stage freezes:
-    The five distance bands Analyze proposed. Right-open, last band holds
-    the tail: 0-50, 50-200, 200-500, 500-1000, 1000+ km. They are not
-    retuned after the chart is drawn.
+    The five distance bands Analyze proposed, right-open, with the last band
+    holding the tail: 0 to 50, 50 to 200, 200 to 500, 500 to 1000 and 1000+ km.
+    They are never retuned after the chart is drawn.
 
 What this stage writes:
     03-data/02-processed/09-weekly_scorecard.csv
@@ -20,13 +20,11 @@ What this stage writes:
     03-data/02-processed/11-state_coverage.csv
     02-visualizations/01-logistics_weekly.html   (via 03-build_dashboard.py)
 
-The HTML page is one executive page for a historical extract. It is not a
-live feed. It is drawn by 04-src/03-build_dashboard.py from the processed CSVs
-(called at the end of this script), which also copies it to
-docs/05-logistics-dashboard/index.html for GitHub Pages. It does not
-recommend a carrier, a warehouse, or a dollar impact.
-
-The script does not commit.
+The HTML page is one executive page for a historical extract, not a live feed.
+04-src/03-build_dashboard.py draws it from the processed CSVs at the end of
+this script and copies it to docs/05-logistics-dashboard/index.html for GitHub
+Pages. It recommends no carrier, no warehouse and no dollar impact, and the
+script does not commit.
 """
 
 from __future__ import annotations

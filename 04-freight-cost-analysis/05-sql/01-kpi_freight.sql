@@ -1,55 +1,55 @@
--- Freight text checks. SQLite-compatible. Read-only SELECTs after one view.
+-- Freight text checks. SQLite-compatible; read-only SELECTs after one view.
 --
 -- Table: delivery_lines, one row per line from SCMS_Delivery_History_Dataset.csv
--- (Latin-1, 10,324 lines, 33 columns). This file does not load the CSV and
--- does not create a database. 04-src/01-analyze_freight.py reads the CSV, builds
--- the same classes, and executes this file against an in-memory table of
--- those lines. The raw CSV stays git-ignored.
+-- (Latin-1, 10,324 lines, 33 columns). This file neither loads the CSV nor
+-- creates a database; 04-src/01-analyze_freight.py reads the CSV, builds the
+-- same classes and executes this file against an in-memory table of those
+-- lines, while the raw CSV stays git-ignored.
 --
--- Grain: the row is a line item. The shipment id is "ASN/DN #".
--- The raw-string gate is the first half of this file. Freight Cost (USD)
--- is not the same string on every line of 1,299 shipments, and Weight
--- (Kilograms) is not the same string on every line of 1,322 shipments.
--- Those counts stay here. They are not averaged away.
+-- The row is a line item, and the shipment id is "ASN/DN #". The first half
+-- of this file is the raw-string gate: Freight Cost (USD) differs across the
+-- lines of 1,299 shipments, and Weight (Kilograms) across the lines of 1,322.
+-- Those counts stay here; they are not averaged away.
 --
--- The accepted rule, 2026-09-29, is the second half. One shipment per
--- ASN/DN. The freight string and the weight string are the single line
--- where First Line Designation = 'Yes'. That is not an average, and it
--- is not a zero on the lines that say See. The See lines cite that Yes
--- line. The queries below the gate compute the weighed-set median and
--- mean of freight per kilogram, the freight-to-value median and mean,
--- the exclusion counts, and the same rates by shipment mode. Country
--- and vendor rankings stay in the Python scorecard; SQLite has no
--- MEDIAN() aggregate, and the median below is the middle row or the
--- average of the two middle rows, which is the same rule pandas uses.
+-- The second half is the rule accepted on 2026-09-29, that is, one shipment
+-- per ASN/DN, with the freight and weight strings taken from the single line
+-- where First Line Designation = 'Yes'. It is not an average, and it does not
+-- zero the lines that say See, since those lines cite the Yes line. The
+-- queries below the gate compute the weighed-set median and mean of freight
+-- per kilogram, the freight-to-value median and mean, the exclusion counts
+-- and the same rates by shipment mode. Country and vendor rankings stay in
+-- the Python scorecard, because SQLite has no MEDIAN() aggregate; the median
+-- below is the middle row, or the average of the two middle rows, which is
+-- the rule pandas uses.
 --
--- Exclusion that a later rate query must keep, once a shipment figure exists:
--- a freight or weight cell that is not a plain decimal is out of the priced
--- set and out of the weighed set. It is not zero.
+-- Any later rate query must keep one exclusion: a freight or weight cell that
+-- is not a plain decimal is out of the priced set and out of the weighed set.
+-- It is not zero.
 --   'Freight Included in Commodity Cost' is freight bundled into the product
 --   price, which is not a freight bill this scorecard can see.
 --   'Invoiced Separately' is a freight bill this extract does not contain.
 --   'Weight Captured Separately' is a weight this extract does not contain.
---   'See ASN-… (ID#:…)' / 'See DN-… (ID#:…)' points at another line. It is
---   not a second charge. It is also not a number.
--- Do not CAST those strings. In SQLite, CAST('See ASN-1 (ID#:2)' AS REAL)
--- is 0, and a zero would make the shipment look free.
+--   'See ASN-… (ID#:…)' and 'See DN-… (ID#:…)' point at another line; such a
+--   pointer is neither a second charge nor a number.
+-- Never CAST those strings. In SQLite, CAST('See ASN-1 (ID#:2)' AS REAL) is 0,
+-- and a zero would make the shipment look free.
 --
--- A plain decimal is digits with at most one dot, nothing else. The GLOB
--- tests below are that definition. SQLite GLOB negates a class with ^,
--- not with !. Writing [!0-9] would treat ! as a literal and accept every digit. They match the Python check
--- ^[0-9]+(\.[0-9]+)?$ on this file (04-src/01-analyze_freight.py compares them).
+-- A plain decimal is digits with at most one dot and nothing else, and the
+-- GLOB tests below encode that definition. SQLite GLOB negates a class with ^,
+-- not with !, so writing [!0-9] would treat ! as a literal and accept every
+-- digit. The tests match the Python check ^[0-9]+(\.[0-9]+)?$ on this file,
+-- and 04-src/01-analyze_freight.py compares the two.
 --
--- Insurance is not selected. It is not the headline metric.
+-- Insurance is not selected, since it is not the headline metric.
 --
--- The delivery-date window is not computed here. SQLite's date() does not
--- parse the file's 2-Jun-06 values. 04-src/01-analyze_freight.py parses those
--- three delivery columns with an explicit format and counts failures.
+-- The delivery-date window is not computed here, because SQLite's date() does
+-- not parse the file's 2-Jun-06 values; 04-src/01-analyze_freight.py parses
+-- those three delivery columns with an explicit format and counts failures.
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Line-level flags. One row per input line. This view does not collapse an
 -- ASN/DN to one freight figure.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 DROP VIEW IF EXISTS line_flags;
 CREATE VIEW line_flags AS
 SELECT
@@ -99,20 +99,20 @@ SELECT
     END AS weight_class
 FROM delivery_lines;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- File grain. line_rows is the extract. shipments is distinct ASN/DN #.
 -- A shipment with five lines counts five times in line_rows and once here.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'row_and_asn' AS check_name,
     COUNT(*) AS line_rows,
     COUNT(DISTINCT "ASN/DN #") AS shipments
 FROM delivery_lines;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Freight text, line grain. Do not read lines as shipments. See pointers and
 -- the included-in-price phrase repeat across the lines of one note.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'freight_class' AS check_name,
     freight_class AS class_name,
@@ -121,9 +121,9 @@ FROM line_flags
 GROUP BY freight_class
 ORDER BY freight_class;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Weight text, line grain. Same warning as freight.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'weight_class' AS check_name,
     weight_class AS class_name,
@@ -132,11 +132,11 @@ FROM line_flags
 GROUP BY weight_class
 ORDER BY weight_class;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Shipment mode, line grain. (blank) is a null mode, not a mode name.
 -- No shipment count: the grain gate did not pass, so this query does not
 -- pick a line to represent the note.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'shipment_mode' AS check_name,
     COALESCE("Shipment Mode", '(blank)') AS label,
@@ -145,9 +145,9 @@ FROM delivery_lines
 GROUP BY COALESCE("Shipment Mode", '(blank)')
 ORDER BY label;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Vendor INCO term, line grain. Not a rate, and not a shipment count.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'vendor_inco_term' AS check_name,
     "Vendor INCO Term" AS label,
@@ -156,12 +156,12 @@ FROM delivery_lines
 GROUP BY "Vendor INCO Term"
 ORDER BY label;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Constancy gate. A shipment is not constant when two lines carry different
 -- freight strings. Pointers count as a different string. That is why this
 -- file does not rate the raw string. The Yes-line rates are a later
 -- section, and they do not flip this gate to passed.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'freight_not_constant' AS check_name,
     COUNT(*) AS shipments
@@ -182,12 +182,12 @@ FROM (
     HAVING COUNT(DISTINCT "Weight (Kilograms)") > 1
 );
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Conflicting numbers, as opposed to a number sitting next to a pointer.
 -- The WHERE keeps only plain decimals, so a See line cannot become 0 and
 -- then look like a second numeric value. Zero rows is "no two different
 -- numeric strings", not "the field is constant".
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'two_numeric_freight' AS check_name,
     COUNT(*) AS shipments
@@ -218,21 +218,21 @@ FROM (
     HAVING COUNT(DISTINCT "Weight (Kilograms)") > 1
 );
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- A zero line-item value cannot support freight / value. This is a line
 -- count. Shipment sums are not taken in this file.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'line_value_zero' AS check_name,
     COUNT(*) AS lines
 FROM delivery_lines
 WHERE "Line Item Value" = '0';
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- See lines whose pointer is not their own ASN/DN #. The Python check also
 -- requires the cited ID to be the first line of that same note. SQLite
 -- confirms the note id embedded in the text.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'see_not_own_asn' AS check_name,
     COUNT(*) AS lines
@@ -243,9 +243,9 @@ WHERE (
     )
   AND "Freight Cost (USD)" NOT LIKE 'See ' || "ASN/DN #" || ' (ID#:%';
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Blank shipment mode. Null and empty text are the same bucket.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'blank_shipment_mode' AS check_name,
     SUM(
@@ -256,10 +256,10 @@ SELECT
     ) AS lines
 FROM delivery_lines;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Cardinality a later regression would have to carry. Distinct non-null
 -- labels. Not a ranking by cost.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 SELECT
     'cardinality' AS check_name,
     COUNT(DISTINCT "Vendor") AS vendor,
@@ -267,7 +267,7 @@ SELECT
     COUNT(DISTINCT "Manufacturing Site") AS manufacturing_site
 FROM delivery_lines;
 
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 -- Accepted Yes-line rule (2026-09-29).
 --
 -- One row per ASN/DN, taken from the line where First Line Designation
@@ -286,7 +286,7 @@ FROM delivery_lines;
 --
 -- Manufacturing site is not in this rollup. It is not constant inside
 -- the note, and this rule does not pick a site.
--- ---------------------------------------------------------------------------
+-- ===========================================================================
 DROP VIEW IF EXISTS shipment_value;
 CREATE VIEW shipment_value AS
 SELECT

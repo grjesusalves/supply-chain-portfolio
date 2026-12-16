@@ -1312,7 +1312,7 @@
     }
   ],
   "state_chart_note": "People shares use 96,096 customer people as the denominator. State counts sum to 96,136 because 39 people appear in more than one state. Seller shares use all 3,095 sellers. 4 states have customers and no sellers: AL, TO, AP, RR.",
-  "freight_chart_title": "Median freight per item rises in every longer band. Freight per kilogram dips in the 50\u2013200 km band, then rises.",
+  "freight_chart_title": "Median freight per item rises in every longer band. Freight per kilogram dips in the 50 to 200 km band, then rises.",
   "state_mix_gap": {
     "max_abs_share_gap": 0.001223392094450243,
     "state_at_max_gap": "RJ"

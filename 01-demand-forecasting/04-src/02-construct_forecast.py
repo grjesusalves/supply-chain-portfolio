@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
 """Construct stage: 28-day forecast for FOODS at store CA_3.
 
-Scope (fixed before this script is run):
-    Category FOODS, store CA_3 only. One series per item.
-    Horizon: 28 days.
-    Holdout: d_1914 through d_1941 (2016-04-25 through 2016-05-22).
-    Train labels: d_1 through d_1913 only.
-    Target: daily unit sales.
+The scope was fixed before this script ran: category FOODS at store CA_3,
+one series per item, a 28-day horizon, a holdout from d_1914 to d_1941
+(2016-04-25 to 2016-05-22), training labels from d_1 to d_1913 only, and
+daily unit sales as the target.
 
-I build two forecasts on the same holdout, and neither one uses a holdout actual:
-    1. Seasonal naive (lag-28). The forecast for a holdout day is the
-       actual from 28 days earlier, which is the same weekday four weeks
-       back. For this horizon that window is d_1886 through d_1913, the
-       28 days immediately before the holdout.
-    2. LightGBM, direct multi-step. Every sales feature is a lag of 28
-       days or more, so the same columns can be filled for all 28 holdout
-       days from history that ends on d_1913. Lags 1-27 are not used.
+Two forecasts are built on the same holdout, and neither uses a holdout
+actual. The first is the lag-28 seasonal naive, which gives each holdout day
+the actual from the same weekday four weeks earlier, drawn from d_1886 to
+d_1913, the 28 days immediately before the holdout. The second is LightGBM,
+forecasting all 28 days directly; every sales feature is a lag of 28 days or
+more, so the same columns can be filled for the whole holdout from a history
+that ends on d_1913, and lags 1 to 27 are never used.
 
 Run from anywhere:
     python 01-demand-forecasting/04-src/02-construct_forecast.py
 
-Requires: pandas, numpy, matplotlib, lightgbm, openpyxl.
-The model is fit with lightgbm.train (the native API), not the sklearn wrapper.
+Requires pandas, numpy, matplotlib, lightgbm and openpyxl. The model is fit
+with lightgbm.train, the native API, rather than the sklearn wrapper.
 """
 
 from pathlib import Path
@@ -203,7 +200,7 @@ def build_feature_matrix(
     # horizon, so it can be filled for every holdout day without recursion.
     lag_42 = sales[:, day_index - 42]
     # 7-day mean ending on the lag-28 day (that day and the six before it).
-    # "Ending at lag 28" keeps lags 1-27 out of the window. Those lags would
+    # "Ending at lag 28" keeps lags 1 to 27 out of the window. Those lags would
     # fall inside the horizon for a 28-day-ahead origin.
     end_at_lag_28 = day_index - 28
     roll_7 = rolling_mean_ending_at(csum, end_at_lag_28, 7)

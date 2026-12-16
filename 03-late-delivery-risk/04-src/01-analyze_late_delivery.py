@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Analyze stage: late-delivery scorecard for the DataCo order lines.
+"""Analyze stage: late delivery scorecard for the DataCo order lines.
 
-This script checks the label and writes the KPI tables. It does not fit a
-classifier, a baseline, or a threshold. Those belong to Construct.
+Of 180,519 order lines, 172,765 were a genuine delivery attempt; this script
+checks the label on them and writes the KPI tables. It fits no classifier,
+baseline or threshold.
 
 Run from the repo root:
     python 03-late-delivery-risk/04-src/01-analyze_late_delivery.py
@@ -10,19 +11,20 @@ Run from the repo root:
 Run from the project folder (03-late-delivery-risk):
     python 04-src/01-analyze_late_delivery.py
 
-Paths are anchored to this file, not to the shell's current directory, so
-either command reads the same raw CSV and writes the same outputs.
+Paths are anchored to this file rather than to the shell's current
+directory, so either command reads the same raw CSV and writes the same
+outputs.
 
 Input (git-ignored, already on disk; this script does not copy it):
     03-late-delivery-risk/03-data/01-raw/DataCoSupplyChainDataset.csv
-    Latin-1. tokenized_access_logs.csv is a different question and is not read.
+    Latin-1. tokenized_access_logs.csv answers a different question and is not read.
 
 Outputs under 03-late-delivery-risk/:
     03-data/02-processed/*.csv   small aggregate tables only
     02-visualizations/02-late_rate_by_shipping_mode.png
     02-visualizations/03-real_days_by_shipping_mode.png
 
-No output is row-level. Names, email, password, and street are not written.
+No output is row-level, and names, email, password and street are never written.
 """
 
 from pathlib import Path

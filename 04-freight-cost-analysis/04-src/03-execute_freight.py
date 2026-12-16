@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Execute stage: a labeled freight what-if, not a coefficient and not a saving.
+"""Execute stage: a labeled freight what-if, neither a coefficient nor a saving.
 
-The dollar figure is a scenario. It is not the regression, and it is not
-money that was saved. Population: weighed Air shipments whose Yes-line
-weight is at least the median weight of the weighed set. Counterfactual
-rate: the observed median freight per kilogram of weighed Truck shipments
-on that same weight slice. A note contributes weight * (air rate - truck
-median) only when the air rate is above that median.
+The dollar figure is a scenario. The population is every weighed Air
+shipment whose Yes-line weight is at least the median weight of the weighed
+set, and the counterfactual rate is the observed median freight per kilogram
+of weighed Truck shipments on that same weight slice. A note contributes its
+weight times the gap between its air rate and that truck median, and only
+when the air rate is above the median.
 
-The plan asked for heavy air above a stated weight and did not name the
-kilograms or the share. The weighed-set median is the stated weight,
-because it is the typical weighed shipment in this file. Air's own median
-weight is lighter, so using it would call a typical air note heavy. The
-share the plan did not name is reported two ways, both labeled as upper
-bounds: the full gap, and 25 percent of that gap.
+The plan asked for heavy air above a stated weight without naming the
+kilograms or the share. The weighed-set median is the stated weight, because
+it is the typical weighed shipment in this file; air's own median weight is
+lighter, and using it would call a typical air note heavy. The share is
+reported two ways, both labeled as upper bounds: the full gap, and 25
+percent of that gap.
 
 Run from the repo root:
     python 04-freight-cost-analysis/04-src/03-execute_freight.py
@@ -21,8 +21,8 @@ Run from the repo root:
 Run from the project folder:
     python 04-src/03-execute_freight.py
 
-The rollup and the OLS fits are the Construct functions. This file does
-not parse freight a second way and does not re-download the CSV.
+The rollup and the OLS fits are the Construct functions, so this file
+neither parses freight a second way nor downloads the CSV again.
 
 Outputs:
     03-data/02-processed/54-execute_scenario_air_notes.csv
@@ -317,7 +317,7 @@ def main() -> None:
     # Uncontrolled country lead: highest median on the weighed set among
     # countries with at least 20 weighed shipments. "Keeps the lead" would
     # mean that same country still has at least 20 weighed air shipments
-    # inside the 500–5,000 kg band. This run checks the top of that list.
+    # inside the 500 to 5,000 kg band. This run checks the top of that list.
     country_rows = []
     for country, sub in weighed.groupby("country", dropna=False):
         if len(sub) < RANK_MIN:

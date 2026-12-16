@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Construct stage: late-delivery baselines and two classifiers.
+"""Construct stage: late delivery baselines and two classifiers.
 
-Fits the two baselines the plan required, then a logistic regression and
-one random forest. Scores them on held-out orders. Does not pick a
-threshold, a dollar cost, or a dashboard. Those belong to Execute.
+The script fits the two baselines the plan required, then a logistic
+regression and one random forest, and scores all four on held-out orders. It
+picks no threshold and assigns no dollar cost.
 
 Run from the repo root:
     python 03-late-delivery-risk/04-src/02-construct_late_delivery.py
@@ -11,24 +11,24 @@ Run from the repo root:
 Run from the project folder (03-late-delivery-risk):
     python 04-src/02-construct_late_delivery.py
 
-Needs pandas, numpy, matplotlib, and scikit-learn. This run used
-scikit-learn 1.9.1. If `import sklearn` fails:
+It needs pandas, numpy, matplotlib and scikit-learn; this run used
+scikit-learn 1.9.1. If "import sklearn" fails:
 
     python3 -m venv --system-site-packages .venv
     .venv/bin/pip install scikit-learn
     .venv/bin/python 04-src/02-construct_late_delivery.py
 
-Paths are anchored to this file, not to the shell's current directory.
+Paths are anchored to this file rather than to the shell's current directory.
 
 Input (git-ignored, already on disk; this script does not copy it):
     03-late-delivery-risk/03-data/01-raw/DataCoSupplyChainDataset.csv
-    Latin-1. tokenized_access_logs.csv is a different question and is not read.
+    Latin-1. tokenized_access_logs.csv answers a different question and is not read.
 
 Outputs under 03-late-delivery-risk/:
-    03-data/02-processed/construct_*.csv   small aggregate tables only
+    03-data/02-processed/24-construct_*.csv to 39-construct_*.csv   small aggregate tables only
     02-visualizations/04-test_auc_ap_by_model.png
 
-No output is row-level. Names, email, password, and street are not written.
+No output is row-level, and names, email, password and street are never written.
 """
 
 from pathlib import Path

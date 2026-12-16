@@ -1,48 +1,47 @@
 #!/usr/bin/env python3
 """Build the executive weekly logistics page from the processed extracts.
 
-Run from anywhere (paths are anchored to this file):
+Run from anywhere, since paths are anchored to this file:
     python3 04-src/03-build_dashboard.py
 
 02-construct_logistics.py calls build() at the end of its run, so a full
-rebuild from raw data still produces this page. This file can also run on
-its own, because everything it draws is already in 03-data/02-processed.
+rebuild from raw data still produces this page; this file can also run on its
+own, because everything it draws already sits in 03-data/02-processed.
 
-What it reads (it does not recompute any metric):
-    03-data/02-processed/09-weekly_scorecard.csv     one row per purchase week
-    03-data/02-processed/10-distance_bands.csv       the five frozen bands
-    03-data/02-processed/03-distance_band_summary.csv  Analyze band table, same grain
-                                              as 10-distance_bands.csv; used
-                                              only for handling and on-time
-    03-data/02-processed/11-state_coverage.csv       one row per state
-    03-data/02-processed/08-analyze_summary.json     extract-level medians and dates
+What it reads (it recomputes no metric):
+    03-data/02-processed/09-weekly_scorecard.csv       one row per purchase week
+    03-data/02-processed/10-distance_bands.csv         the five frozen bands
+    03-data/02-processed/03-distance_band_summary.csv  the Analyze band table, at
+                                                       the same grain, used only
+                                                       for handling and on time
+    03-data/02-processed/11-state_coverage.csv         one row per state
+    03-data/02-processed/08-analyze_summary.json       extract-level medians and dates
 
-Also reads:
+It also reads:
     04-src/04-dashboard-assets/01-page.js, 04-src/04-dashboard-assets/02-interactive.css
 
 What it writes:
     02-visualizations/01-logistics_weekly.html
-    ../docs/05-logistics-dashboard/index.html  (byte-identical copy, the
-                                                GitHub Pages copy)
+    ../docs/05-logistics-dashboard/index.html  (a byte-identical copy for GitHub Pages)
 
-Design rules this script follows:
-    - One self-contained page. Charts are inline SVG written by hand here,
-      so there is no CDN, no JavaScript library and no image to break.
-    - Interactive layer (tooltips, weekly date range, band highlight, state
-      picker and sort) is plain JS and CSS from 04-src/04-dashboard-assets/,
-      inlined into the page. The data it reads is a JSON block built here
-      from the same extracts (page_data). The script only positions marks
-      and sums additive weekly counts; it never computes a median. Without
-      JS the page still shows the static charts.
-    - The three extracts are never joined. Week, band and state are
-      different grains; each exhibit reads exactly one of them.
-    - A Monday with no purchase is a gap in the line, not a zero. A week
-      with purchases and no delivered order leaves days and on-time blank.
-    - Every number on the page is formatted from the extracts and then
-      compared with the locked figures in EXPECTED. Any disagreement stops
-      the run before a file is written.
-    - Currency is BRL. No conversion, no savings, no forecast, no review
-      score, no causal claim.
+Design rules:
+    First, the page is self-contained. Its charts are inline SVG written here
+    by hand, so there is no CDN, no JavaScript library and no image to break.
+    Second, the interactive layer (tooltips, weekly date range, band highlight,
+    state picker and sort) is plain JS and CSS from 04-src/04-dashboard-assets/,
+    inlined into the page, and it reads a JSON block built here from the same
+    extracts (page_data). That layer only positions marks and sums additive
+    weekly counts; it never computes a median, and without JS the page still
+    shows the static charts.
+    Third, the three extracts are never joined, because week, band and state
+    are different grains, and each exhibit reads exactly one of them.
+    Fourth, a Monday with no purchase is a gap in the line, not a zero, and a
+    week with purchases but no delivered order leaves days and on time blank.
+    Fifth, every number on the page is formatted from the extracts and then
+    compared with the locked figures in EXPECTED, and any disagreement stops
+    the run before a file is written.
+    Finally, the currency is BRL, with no conversion, no savings, no forecast,
+    no review score and no causal claim.
 """
 
 from __future__ import annotations
@@ -100,7 +99,7 @@ EXPECTED = {
 BAND_CODES = ["0-50", "50-200", "200-500", "500-1000", "1000+"]
 # Short labels for chart rows. The CSV label "1,000 km or more" is kept in
 # the table; the chart uses "1,000+ km" so the row label fits.
-BAND_SHORT = ["0–50 km", "50–200 km", "200–500 km", "500–1,000 km", "1,000+ km"]
+BAND_SHORT = ["0 to 50 km", "50 to 200 km", "200 to 500 km", "500 to 1,000 km", "1,000+ km"]
 
 STATE_NAMES = {
     "AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapá", "BA": "Bahia",
@@ -601,7 +600,7 @@ def weekly_svg(weekly, m, width, compact):
             # Top-right of the panel: late-2018 weekly medians stay well
             # below 15 days, so this corner is empty.
             xr = left + plot_w
-            out.append(svg_text(xr, p2["top"] + 12, "Sep–Oct 2018: purchases but no", fs - 1, TEXT2, "end"))
+            out.append(svg_text(xr, p2["top"] + 12, "Sep to Oct 2018: purchases but no", fs - 1, TEXT2, "end"))
             out.append(svg_text(xr, p2["top"] + 25, "delivered order, left blank ↓", fs - 1, TEXT2, "end"))
 
     # X axis: quarters on desktop, half-years on mobile.
@@ -1164,7 +1163,7 @@ def page_html(weekly, bands, band_summary, states, summary, m):
 <div class="mast"><span><b>Logistics network review</b> &nbsp;·&nbsp; Weekly operating review</span><span class="live">Historical extract, not a live feed</span></div>
 
 <header>
-  <p class="eyebrow">Olist Brazilian e-commerce · delivered purchases {first} – {last}</p>
+  <p class="eyebrow">Olist Brazilian e-commerce · delivered purchases {first} to {last}</p>
   <h1>The farther the haul, the longer the wait: median delivery rises from {m['band_p2d'][0]} to {m['band_p2d'][4]} days, and the extra days sit in transit, not in seller handling</h1>
   <p class="dek">Sellers cluster in São Paulo ({m['sp_sellers']} of sellers against {m['sp_people']} of customers) and {m['cross_pct']} of delivered items cross a state line. A {m['on_time_pct']} on-time rate looks healthy, but it is measured against a delivery promise that stretches with distance, so leadership should read days and on-time side by side.</p>
   <p class="meta">
@@ -1176,9 +1175,9 @@ def page_html(weekly, bands, band_summary, states, summary, m):
   </p>
 </header>
 
-<p class="kpi-tag">Full period · {first} – {last} · not changed by any filter</p>
+<p class="kpi-tag">Full period · {first} to {last} · not changed by any filter</p>
 <div class="kpis">
-  <div class="kpi"><p class="k">Delivered orders</p><p class="v">{m['delivered_orders']}</p><p class="c">{m['delivered_items']} delivered items, purchased {first} – {last}</p></div>
+  <div class="kpi"><p class="k">Delivered orders</p><p class="v">{m['delivered_orders']}</p><p class="c">{m['delivered_items']} delivered items, purchased {first} to {last}</p></div>
   <div class="kpi"><p class="k">Median purchase-to-door</p><p class="v">{m['median_p2d']}<small>days</small></p><p class="c">Transit {m['median_transit']} days · seller handling {m['median_handling']} days</p></div>
   <div class="kpi"><p class="k">On-time rate</p><p class="v">{m['on_time_pct']}</p><p class="c">{m['on_time_n']} / {m['delivered_orders']} delivered by the estimated calendar date</p></div>
   <div class="kpi"><p class="k">Items crossing a state</p><p class="v">{m['cross_pct']}</p><p class="c">{m['cross_n']} / {m['delivered_items']} delivered items; seller state ≠ customer state</p></div>
@@ -1203,13 +1202,13 @@ def page_html(weekly, bands, band_summary, states, summary, m):
       <div class="wk-mobile">{wk_mobile}</div>
     </div>
     <span class="vh" id="wk-live" aria-live="polite"></span>
-    <p class="source">Note: Each point is that week’s median or rate on delivered orders purchased that week. Hatched columns are the {info['n_missing']} Mondays with no purchase (gaps, not zeros). {info['n_no_delivery']} weeks have purchases but no delivered order; their days and on-time are left blank. Values outside a panel’s range are pinned to its edge and labelled. Hover or tap a week (or focus the chart and use ← →) to read it; the range controls rescale the time axis of all three panels together, and the y-axes stay fixed. The last weeks before {last} hold only orders already delivered when the extract ends, so read them with care. {source}</p>
+    <p class="source">Each point is that week’s median or rate on delivered orders purchased that week. Hatched columns are the {info['n_missing']} Mondays with no purchase (gaps, not zeros). {info['n_no_delivery']} weeks have purchases but no delivered order; their days and on-time are left blank. Values outside a panel’s range are pinned to its edge and labelled. Hover or tap a week (or focus the chart and use ← →) to read it; the range controls rescale the time axis of all three panels together, and the y-axes stay fixed. The last weeks before {last} hold only orders already delivered when the extract ends, so read them with care. {source}</p>
   </figure>
 </section>
 
 <section>
   <p class="sec-label">2 · Distance</p>
-  <h2>Longer hauls come with longer waits and higher freight, and the extra days are in transit: seller handling stays at {hand_lo}–{hand_hi} days in every band</h2>
+  <h2>Longer hauls come with longer waits and higher freight, and the extra days are in transit: seller handling stays at {hand_lo} to {hand_hi} days in every band</h2>
   <p class="lede">Each delivered order is placed in a band by its farthest seller (zip-centroid straight-line km, not road distance). Freight uses each item’s own distance. These are differences inside this extract, not days or reais the business would get back.</p>
   <div class="ctrl" id="band-ctrl" data-js hidden>
     <span><span class="lbl">Highlight band</span><span class="seg" role="group" aria-label="Highlight a distance band"><button type="button" data-chip="all" aria-pressed="true">All</button>{chips}</span></span>
@@ -1220,19 +1219,19 @@ def page_html(weekly, bands, band_summary, states, summary, m):
       <p class="ex-tag">Exhibit 2a</p>
       <p class="ex-title">Transit rises from {m['band_transit'][0]} to {m['band_transit'][4]} days; handling barely moves</p>
       {split}
-      <p class="source">Median days per leg. Handling = approval to carrier handoff; transit = carrier to door. Medians of each leg do not add up to the purchase-to-door median, so the bars are not stacked. Negative durations are excluded from each leg.</p>
+      <p class="source">Median days per leg. Handling runs from approval to carrier handoff, and transit from carrier to door; since the medians of the legs do not add up to the purchase-to-door median, the bars are not stacked. Negative durations are excluded from each leg.</p>
     </figure>
     <figure class="exhibit">
       <p class="ex-tag">Exhibit 2b</p>
       <p class="ex-title">On-time slips only from {m['band_ontime'][0]} to {m['band_ontime'][4]} while the median wait goes from {m['band_p2d'][0]} to {m['band_p2d'][4]} days</p>
       {ontime}
-      <p class="source">On time = delivered on or before the estimated delivery date (calendar date). Scale starts at 85%; dots, not bars, for that reason. Right column: median purchase-to-door days.</p>
+      <p class="source">On time means delivered on or before the estimated delivery date, compared by calendar date. The scale starts at 85%, which is why dots replace bars, and the right column gives median purchase-to-door days.</p>
     </figure>
     <figure class="exhibit">
       <p class="ex-tag">Exhibit 2c</p>
       <p class="ex-title">Median freight per item rises from {m['band_freight'][0]} to {m['band_freight'][4]} with distance</p>
       {freight}
-      <p class="source">Median freight per delivered item, BRL, banded by the item’s own distance. Item weight also differs by band; this describes the extract and is not a price curve.</p>
+      <p class="source">Median freight per delivered item, BRL, banded by the item’s own distance. Item weight also differs by band, so this describes the extract rather than a price curve.</p>
     </figure>
   </div>
   <div class="tablewrap">
@@ -1243,7 +1242,7 @@ def page_html(weekly, bands, band_summary, states, summary, m):
     </tbody>
   </table>
   </div>
-  <p class="source">Days are medians. Bands are frozen and right-open (50 km falls in 50–200). 95,992 delivered orders and 109,651 items have a distance; the other 478 orders and 538 items stay in the totals above and out of this table. {source}</p>
+  <p class="source">Days are medians. Bands are frozen and right-open (50 km falls in 50 to 200). 95,992 delivered orders and 109,651 items have a distance; the other 478 orders and 538 items stay in the totals above and out of this table. {source}</p>
 </section>
 
 <section>
@@ -1260,7 +1259,7 @@ def page_html(weekly, bands, band_summary, states, summary, m):
       </div>
       <p class="st-readout" id="st-readout" data-js hidden aria-live="polite"></p>
       {cover}
-      <p class="source">Customer share = distinct customer people in the state ÷ 96,096; seller share = sellers in the state ÷ 3,095. Gap sort = customer share minus seller share, most customer-heavy first. {source}</p>
+      <p class="source">Customer share is the distinct customer people in the state over 96,096, and seller share is the sellers in the state over 3,095. The gap sort ranks customer share minus seller share, most customer-heavy first. {source}</p>
     </figure>
     <div class="callouts">
       <div class="co"><p class="big acc">{share('SP', 'seller_share')} <span style="color:var(--text2);font-weight:500;font-size:17px">of sellers</span></p><p><b>São Paulo</b> holds {share('SP', 'seller_share')} of sellers but {share('SP', 'people_share')} of customer people.</p></div>
@@ -1275,10 +1274,10 @@ def page_html(weekly, bands, band_summary, states, summary, m):
 <div class="watch">
   <p class="sec-label">For the weekly review</p>
   <h2>What leadership should watch</h2>
-  <p class="lede">Three separate conversations. None of them is a savings estimate.</p>
+  <p class="lede">These are three separate conversations, and none of them is a savings estimate.</p>
   <ol>
     <li><h3>Coverage is uneven, and {m['cross_pct']} of items cross a state</h3><p>São Paulo has {m['sp_sellers']} of sellers and {m['sp_people']} of customers; four states have customers and no sellers. Track where coverage is thin. This is a coverage view, not a case for a new building.</p></li>
-    <li><h3>The extra days are in transit, not handling</h3><p>Median transit runs from {m['band_transit'][0]} days under 50 km to {m['band_transit'][4]} days at 1,000+ km, while seller handling stays at {hand_lo}–{hand_hi} days. When a destination is slow, take it to the transit conversation, not a seller-handling program.</p></li>
+    <li><h3>The extra days are in transit, not handling</h3><p>Median transit runs from {m['band_transit'][0]} days under 50 km to {m['band_transit'][4]} days at 1,000+ km, while seller handling stays at {hand_lo} to {hand_hi} days. When a destination is slow, take it to the transit conversation, not a seller-handling program.</p></li>
     <li><h3>The promise stretches, so on-time can look fine while the wait is long</h3><p>On-time is {m['on_time_pct']} overall and {m['band_ontime'][4]} in the 1,000+ km band, where the median wait is {m['band_p2d'][4]} days. Report median days next to the on-time rate, never the rate alone.</p></li>
   </ol>
   <p class="fine">All figures describe this historical extract. No forecast, savings figure or causal effect is implied, and nothing is converted from BRL.</p>
@@ -1296,7 +1295,7 @@ def page_html(weekly, bands, band_summary, states, summary, m):
         <dt>On time</dt><dd>Delivered on or before the estimated delivery date, compared by calendar date ({m['on_time_n']} / {m['delivered_orders']}).</dd>
         <dt>Cross-state item</dt><dd>Delivered item whose seller state differs from the customer state.</dd>
         <dt>Distance</dt><dd>Straight-line km between zip-prefix centroids of seller and customer. Not road distance.</dd>
-        <dt>Distance band</dt><dd>0–50, 50–200, 200–500, 500–1,000, 1,000+ km, right-open, frozen. Orders use the farthest seller; freight uses the item’s own distance.</dd>
+        <dt>Distance band</dt><dd>0 to 50, 50 to 200, 200 to 500, 500 to 1,000, and 1,000+ km, right-open and frozen. Orders use the farthest seller; freight uses the item’s own distance.</dd>
         <dt>Freight</dt><dd>Freight value on delivered items, BRL. Total {m['freight_total']}; median per item {m['median_freight']}.</dd>
         <dt>Week</dt><dd>Purchase week starting Monday. Weeks with no purchase are gaps, not zeros.</dd>
       </dl>

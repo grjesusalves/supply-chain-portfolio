@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Analyze stage: ABC volume and forecast-error size for CA_3 FOODS.
+"""Analyze stage: ABC volume and the size of forecast error for CA_3 FOODS.
 
-I use this script to describe the holdout and nothing more, so it doesn't
-compute a reorder point, a safety stock, an order quantity, a Solver model or
-a simulation.
+Of 1,437 food items, 558 carry 80% of holdout units; this script finds them
+and measures how far the forecast misses, and it does nothing more. It
+computes no reorder point, safety stock, order quantity, Solver model or
+simulation.
 
 Run from anywhere:
     python 02-inventory-optimization/04-src/01-analyze_inventory.py

@@ -1,8 +1,9 @@
 """Draws the summary charts for project 02 from the processed CSVs.
 
-Nothing here reruns the policy search. The script only reads the tables that
+The script reruns no policy search. It reads only the tables that
 01-analyze_inventory.py and 02-construct_policy.py already wrote to
-03-data/02-processed, so every bar and dot is a number you can look up there.
+03-data/02-processed, so every bar and dot is a number that can be looked up
+there.
 
 Run it from anywhere: python 04-src/03-make_charts.py
 """

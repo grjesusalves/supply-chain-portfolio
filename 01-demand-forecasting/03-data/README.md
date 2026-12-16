@@ -1,22 +1,16 @@
 # Data: demand forecasting (Walmart M5)
 
-**Source.** Zenodo record 10.5281/zenodo.12636070 (https://zenodo.org/records/12636070), which is a straight re-upload of the Kaggle competition archive `m5-forecasting-accuracy.zip`. The original is https://www.kaggle.com/competitions/m5-forecasting-accuracy/data (Walmart and the University of Nicosia MOFC).
+The data comes from Zenodo record 10.5281/zenodo.12636070 (https://zenodo.org/records/12636070), a byte-for-byte re-upload of the Kaggle competition archive `m5-forecasting-accuracy.zip`, whose original home is https://www.kaggle.com/competitions/m5-forecasting-accuracy/data (Walmart and the University of Nicosia MOFC). The Zenodo record lists a CC BY 4.0 license, and the original data falls under the Kaggle M5 competition rules; please cite Makridakis, Spiliotis and Assimakopoulos (2022), *The M5 competition*, IJF 38(4).
 
-**License.** The Zenodo record lists CC BY 4.0, and the original data falls under the Kaggle M5 competition rules, so please cite Makridakis, Spiliotis and Assimakopoulos (2022), *The M5 competition*, IJF 38(4).
-
-**Download date.** 2026-09-28.
-
-**Download command.**
+I downloaded it on 2026-09-28 with this command:
 
 ```
 curl -L -o m5-forecasting-accuracy.zip https://zenodo.org/api/records/12636070/files/m5-forecasting-accuracy.zip/content && unzip m5-forecasting-accuracy.zip
 ```
 
-## Notes
+The competition archive normally sits behind a Kaggle login, and without an API token I took the identical zip from Zenodo instead. I did not take its identity on faith: the MD5, `86f57416a314197f40a17cc6fc60cbb4`, matches the Zenodo metadata exactly. The zip sits beside the extracted CSVs, but nothing in the analysis reads it, so it can be deleted to save 48 MB.
 
-The competition archive normally sits behind a Kaggle login, and I had no API token, so I pulled the identical zip from Zenodo instead. I didn't take that on faith, though: the MD5 checks out as `86f57416a314197f40a17cc6fc60cbb4`, which matches the Zenodo metadata exactly. The zip itself sits next to the extracted CSVs, but nothing in the analysis reads it, so you can delete it and save 48 MB.
-
-## Files in `01-raw/` (git-ignored)
+## Files in 01-raw/ (git-ignored)
 
 | File | Size | Rows (excluding header) | Columns | Encoding |
 |---|---|---|---|---|
@@ -26,8 +20,8 @@ The competition archive normally sits behind a Kaggle login, and I had no API to
 | `sample_submission.csv` | 5.2 MB | 60,980 | 29 | utf-8 |
 | `sell_prices.csv` | 203.4 MB | 6,841,121 | 4 | utf-8 |
 
-That is 450.5 MB of CSV in total, which is why none of it is committed.
+Together they amount to 450.5 MB of CSV, which is why none of it is committed.
 
-## Files in `02-processed/`
+## Files in 02-processed/
 
-These are the small tables the scripts write. Files 01 to 18 come from `04-src/01-analyze_ca.py` and describe the California slice, and files 19 and 20 come from `04-src/02-construct_forecast.py` and hold the holdout scores and the row-level forecasts that every chart and the dashboard are drawn from.
+These are the small tables the scripts write. Files 01 to 18 come from `04-src/01-analyze_ca.py` and describe the California slice; files 19 and 20 come from `04-src/02-construct_forecast.py` and hold the holdout scores and the row-level forecasts from which every chart and the dashboard are drawn.

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Construct stage: what lines up with freight per kilogram.
 
-The outcome is freight per kilogram on the weighed set from the Yes-line
-rollup. The model that is interpreted is OLS of the log of that rate, not
-OLS of the raw rate and not a model of raw freight dollars. This stage
-does not price a savings scenario, write an executive summary, or publish
-a Tableau workbook. Those belong to Execute.
+The outcome is freight per kilogram on the 6,174 weighed shipments of the
+Yes-line rollup, and the model interpreted is OLS of the log of that rate,
+neither OLS of the raw rate nor a model of raw freight dollars. This stage
+prices no savings scenario, writes no executive summary and publishes no
+Tableau workbook.
 
 Run from the repo root:
     python 04-freight-cost-analysis/04-src/02-construct_freight.py
@@ -13,27 +13,26 @@ Run from the repo root:
 Run from the project folder (04-freight-cost-analysis):
     python 04-src/02-construct_freight.py
 
-Needs pandas, numpy, matplotlib, and statsmodels. This run used
-statsmodels 0.14.4 (Debian python3-statsmodels). If `import statsmodels`
+It needs pandas, numpy, matplotlib and statsmodels; this run used
+statsmodels 0.14.4 (Debian python3-statsmodels). If "import statsmodels"
 fails:
 
     sudo apt-get install python3-statsmodels
 
-Paths are anchored to this file, not to the shell's current directory.
+Paths are anchored to this file rather than to the shell's current directory.
 
 Input (git-ignored, already on disk; this script does not copy it):
     04-freight-cost-analysis/03-data/01-raw/SCMS_Delivery_History_Dataset.csv
-    Latin-1. Read only through analyze_freight.load_raw and the Yes-line
-    rollup. This file does not re-decide the grain.
+    Latin-1, read only through analyze_freight.load_raw and the Yes-line
+    rollup, so this file never re-decides the grain.
 
 Outputs under 04-freight-cost-analysis/:
-    03-data/02-processed/construct_*.csv
+    03-data/02-processed/43-construct_*.csv to 53-construct_*.csv
     02-visualizations/05-construct_mode_coefficients.png
     03-data/02-processed/42-shipment_weighed.csv
 
-The shipment dashboard file is one row per weighed ASN/DN. It is not a
-second copy of the line extract. Insurance and manufacturing site are
-not written.
+The shipment dashboard file is one row per weighed ASN/DN, not a second copy
+of the line extract, and it carries neither insurance nor manufacturing site.
 """
 
 from __future__ import annotations

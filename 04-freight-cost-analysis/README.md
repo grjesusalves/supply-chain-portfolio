@@ -1,53 +1,78 @@
-# Freight Cost Analysis — USAID SCMS Shipments
+# 04. Freight cost analysis: USAID SCMS shipments
 
-> On 6,174 weighed shipments, the median freight is $7.26 per kg. The mean, $38.93, describes a tail rather than a typical shipment; the maximum, about $31,088 per kg, belongs to DN-1683, a 4 kg air charter. Air's median is $10.02, well above truck at $2.50 and ocean at $1.68.
->
-> A log model that holds weight constant puts truck about 36 percent below air and air charter about 66 percent above it. That 66 percent, however, is not a planning factor: once rates above the weighed-set 95th percentile are dropped, the charter gap shrinks to about 21 percent. Orgenics stays high, at about 77 percent, with 599 of 600 model rows on air. No country keeps an uncontrolled lead, and ocean's cheap median is tangled with DDP (193 of 282 ocean model rows).
->
-> The only dollar figure is a what-if, not a saving. Take weighed air at or above the weighed-set median weight (1,054.5 kg), price it at the truck median on that slice ($1.53), and count it only where air is higher: that yields 1,477 notes, 4.76 million kg, actual freight of $33.1 million, and a difference of $25.8 million. A 25 percent share of that gap is $6.45 million. Both are upper bounds. Included-in-price (593) and invoiced-separately (239) shipments are not in the figure, and the dollars are historical, delivered 2006-05-02 through 2015-09-14.
+On 6,174 weighed shipments of HIV medicines and lab supplies, the median freight was 7.26 USD per kilogram, while the mean, 38.93 USD, belonged to a tail that includes a single 4 kg air charter billed at about 31,088 USD per kilogram. The question was what drives freight cost across modes, vendors and countries, and where money could come out. The answer is weight and mode first, one vendor second, and no country at all; the only dollar figure is an upper bound on a what-if, not a saving.
 
-## Where to Start
-Read in this order, from the big picture down to the code:
+## Start here
 
-1. **This README**: the question and the main findings.
-2. [`01-reports/05-executive-summary.md`](01-reports/05-executive-summary.md): the story and the recommendation on one page.
-3. [`02-visualizations/01-freight_dashboard.html`](02-visualizations/01-freight_dashboard.html): the key numbers as charts (download and open in a browser).
-4. [`01-reports/01-plan.md`](01-reports/01-plan.md): the question, the rules, and the reasoning behind each choice.
-5. [`01-reports/02-analyze.md`](01-reports/02-analyze.md): data cleaning, median rates, and the mode, vendor, and country comparisons.
-6. [`01-reports/03-construct.md`](01-reports/03-construct.md): the regression.
-7. [`01-reports/04-execute.md`](01-reports/04-execute.md): the savings what-if.
-8. [`01-reports/06-business-report.md`](01-reports/06-business-report.md): the full write-up.
-9. **Finish with the code** in [`04-src/`](04-src/), in order: `01-analyze_freight.py`, `02-construct_freight.py`, `03-execute_freight.py`.
+The files are numbered in reading order, from the big picture down to the code.
 
-## Business Question
-What drives freight cost per kg / per shipment (mode, country, vendor, INCO term, weight), and where can freight spend be reduced?
+1. This README, which gives the question and the main findings.
+2. The [executive summary](01-reports/05-executive-summary.md), the story and the recommendation on one page.
+3. [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html), the key numbers as charts in a browser.
+4. [01-reports/01-plan.md](01-reports/01-plan.md), the question, the rules and the reasoning behind each choice.
+5. [01-reports/02-analyze.md](01-reports/02-analyze.md), the data cleaning, the median rates and the mode, vendor and country comparisons.
+6. [01-reports/03-construct.md](01-reports/03-construct.md), the regression.
+7. [01-reports/04-execute.md](01-reports/04-execute.md), the savings what-if.
+8. [01-reports/06-business-report.md](01-reports/06-business-report.md), the full write-up.
+9. The code in [04-src/](04-src/), numbered in the order it runs, and the rate checks in [05-sql/01-kpi_freight.sql](05-sql/01-kpi_freight.sql).
+
+## Executive summary
+
+**Business question.** What drives freight cost per kilogram and per shipment, across mode, country, vendor, INCO term and weight, and where can freight spend be reduced?
+
+**Result.** Air's weighed median is 10.02 USD per kilogram, against truck at 2.50 USD and ocean at 1.68 USD. A log model that holds weight constant puts truck about 36% below air and air charter about 66% above it; that 66%, however, shrinks to about 21% once rates above the weighed-set 95th percentile are dropped. Orgenics stays about 77% higher, with 599 of its 600 model rows on air. No country keeps an uncontrolled lead, and ocean's cheap median is tangled with DDP terms, on 193 of 282 ocean model rows.
+
+**Recommendation.** Describe a typical shipment by the median, not the mean, and challenge Orgenics on air. Plan on neither the 66% charter gap nor ocean's low median, and treat every dollar figure as an upper bound.
+
+**What it does not cover.** The 593 included-in-price and 239 invoiced-separately shipments are absent from every rate, rather than zeroed, and the prices are historical, delivered from 2006-05-02 to 2015-09-14.
 
 ## Data
-See [`03-data/README.md`](03-data/README.md) for the source, license, and file inventory.
+
+[03-data/README.md](03-data/README.md) gives the source, the license and the file inventory.
 
 ## Approach (PACE: Plan, Analyze, Construct, Execute)
-- **Plan:** the question, the shipment grain, and the freight metrics we will trust. See [`01-reports/01-plan.md`](01-reports/01-plan.md).
-- **Analyze:** the raw-string gate failed, and the accepted rule (2026-09-29) is the Yes line of each ASN/DN. Median freight per kg on the weighed set, with the mean beside it, is in [`01-reports/02-analyze.md`](01-reports/02-analyze.md). No regression is fit at this stage.
-- **Construct:** OLS of log freight per kilogram on the weighed shipments that have a named mode. See [`01-reports/03-construct.md`](01-reports/03-construct.md). No savings scenario at this stage.
-- **Execute:** the heavy-air what-if, the recommendation, and the Tableau status are in [`01-reports/04-execute.md`](01-reports/04-execute.md). The one-page write-up is [`01-reports/05-executive-summary.md`](01-reports/05-executive-summary.md), and the longer one is [`01-reports/06-business-report.md`](01-reports/06-business-report.md). Tableau Public was not published.
 
-## Key Findings
-- On the weighed set, median freight per kg is $7.26 (n = 6,174), against a mean of $38.93. Air's weighed median is $10.02 (n = 4,096), compared with truck at $2.50 and ocean at $1.68.
-- Holding log weight, grouped INCO, and an Orgenics indicator constant, truck is about 36 percent below air, and the interval excludes zero. The charter premium, by contrast, shrinks from about 66 percent to about 21 percent once rates above the weighed-set p95 ($67.65 per kg) are dropped. Orgenics stays about 77 percent higher, with 599 of 600 model rows on air. Botswana leads the uncontrolled country ranking, yet it has only 7 weighed air shipments inside the 500–5,000 kg band.
-- A what-if, not a coefficient: 1,477 weighed air notes at or above 1,054.5 kg and above the heavy-truck median rate ($1.53) account for a gap of $25.8 million. A 25 percent share of that gap is $6.45 million, and both are upper bounds. The 593 included-in-price and 239 invoiced-separately shipments are excluded, not zeroed.
+**Plan** ([01-plan.md](01-reports/01-plan.md)) fixes the question, the shipment grain and the freight metrics that deserve trust, before any rate exists.
 
-## Recommendation
-Use the median rate, not the mean, to describe a typical shipment, and challenge Orgenics on air. Do not plan on the 66 percent charter gap; the cautious association is about 21 percent, and even that is not a saving. Nor should ocean's low median be treated as a mode to switch to while DDP hides freight (193 of 282 ocean model rows are DDP). If a mode conversation does take place, start from the heavy-air what-if and label even the 25 percent share as an upper bound that must still clear lane, lead time, cold chain, and INCO.
+**Analyze** ([02-analyze.md](01-reports/02-analyze.md)) records that the raw-string gate failed, adopts the Yes line of each delivery note as the accepted rule on 2026-09-29, and publishes median freight per kilogram on the weighed set, with the mean beside it.
 
-## Impact
-Not a booked saving. This is an upper-bound what-if only: $25.8 million if every one of 1,477 heavy air notes had moved at the observed heavy-truck median of $1.53 per kg, or $6.45 million at a 25 percent share of that gap. Prices are historical, delivered to client 2006-05-02 through 2015-09-14, and included-in-price and invoiced-separately freight are not in the figure.
+**Construct** ([03-construct.md](01-reports/03-construct.md)) fits OLS of log freight per kilogram on the weighed shipments that carry a named mode, and prices no scenario.
+
+**Execute** ([04-execute.md](01-reports/04-execute.md), the [executive summary](01-reports/05-executive-summary.md) and the [business report](01-reports/06-business-report.md)) supplies the heavy-air what-if, the recommendation and the Tableau status; Tableau Public was not published.
+
+## Key findings
+
+On the weighed set, median freight per kilogram is 7.26 USD on 6,174 shipments, against a mean of 38.93 USD, and air's weighed median is 10.02 USD on 4,096 shipments. Holding log weight, grouped INCO and an Orgenics indicator constant, truck is about 36% below air, with an interval that excludes zero, whereas the charter premium shrinks from about 66% to about 21% once rates above the weighed-set 95th percentile, 67.65 USD per kilogram, are dropped. Orgenics stays about 77% higher, and Botswana, which leads the uncontrolled country ranking, has only 7 weighed air shipments inside the 500 to 5,000 kg band.
+
+The what-if is not a coefficient. 1,477 weighed air notes at or above 1,054.5 kg, and above the heavy-truck median of 1.53 USD per kilogram, account for a gap of 25.8 million USD, and a 25% share of that gap is 6.45 million USD. Both are upper bounds.
+
+## Recommendation and impact
+
+Use the median rate, not the mean, to describe a typical shipment, and challenge Orgenics on air. Do not plan on the 66% charter gap; the cautious association is about 21%, and even that is not a saving. Nor should ocean's low median be treated as a mode to switch onto while DDP hides freight. If a mode conversation does take place, start from the heavy-air what-if and label even the 25% share as an upper bound that must still clear lane, lead time, cold chain and INCO.
+
+No saving is booked. The impact is an upper-bound what-if only: 25.8 million USD if every one of the 1,477 heavy air notes had moved at the observed heavy-truck median, or 6.45 million USD at a quarter of that gap.
 
 ## Tools
-Python (pandas, statsmodels) and SQL for the Analyze rate checks. The openable stand-in is [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html). Tableau Public is still not published; the extract is 02-visualizations/42-shipment_weighed.csv (6,174 weighed shipments).
 
-## How to Reproduce
-1. Download the raw data into `03-data/01-raw/` (see `03-data/README.md`). The project copy is already on disk and stays git-ignored.
-2. Run the scripts in `04-src/` in order (`01-analyze_freight.py`, `02-construct_freight.py`, `03-execute_freight.py`); the SQL checks are in `05-sql/`.
-3. The Execute scenario is `python 04-src/03-execute_freight.py` from this folder, or `python 04-freight-cost-analysis/04-src/03-execute_freight.py` from the repo root.
-4. Processed outputs go to `03-data/02-processed/`; charts to `02-visualizations/`; dashboards to `02-visualizations/`; write-ups to `01-reports/`.
-5. Open [`02-visualizations/01-freight_dashboard.html`](02-visualizations/01-freight_dashboard.html) in a browser. That HTML is the openable stand-in; Tableau Public is still not published.
+Python with pandas and statsmodels, plus SQL for the Analyze rate checks. The openable stand-in for a dashboard is [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html). Tableau Public is still not published, and its extract is `03-data/02-processed/42-shipment_weighed.csv`, the 6,174 weighed shipments.
+
+## Folder layout
+
+```
+04-freight-cost-analysis/
+├── README.md
+├── 01-reports/          plan, analyze, construct, execute, executive summary, business report
+├── 02-visualizations/   dashboard HTML and every PNG chart
+├── 03-data/
+│   ├── README.md        source, license, download date and file list
+│   ├── 01-raw/          SCMS download (git-ignored)
+│   └── 02-processed/    output tables, numbered in the order the scripts write them
+├── 04-src/              01-analyze_freight.py, 02-construct_freight.py, 03-execute_freight.py
+└── 05-sql/              01-kpi_freight.sql
+```
+
+## How to reproduce
+
+1. Download the raw data into `03-data/01-raw/`, following `03-data/README.md`; the file stays git-ignored.
+2. Run the scripts in `04-src/` in order, `01-analyze_freight.py`, `02-construct_freight.py` and `03-execute_freight.py`, either from this folder or from the repo root as `python 04-freight-cost-analysis/04-src/03-execute_freight.py`. The SQL checks are in `05-sql/`.
+3. Processed outputs land in `03-data/02-processed/`, charts and the dashboard in `02-visualizations/`, and the write-ups in `01-reports/`.

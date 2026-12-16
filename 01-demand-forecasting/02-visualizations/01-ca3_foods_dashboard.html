@@ -37,7 +37,7 @@
 <main>
   <p class="meta">PACE Execute · Walmart M5 · FOODS at store CA_3 · nothing was refit for this page</p>
   <h1>CA_3 food demand, 28-day holdout</h1>
-  <p class="lede">I wanted to know how many food units CA_3 will sell over the next 28 days, and whether LightGBM beats simply copying the same weekday from four weeks earlier. It does on volume-weighted error, but both forecasts run high, which means the miss points toward extra inventory rather than empty shelves.</p>
+  <p class="lede">Over 28 days, store CA_3 sold 109,870 food units. LightGBM forecasts them with less volume-weighted error than a copy of the same weekday four weeks earlier; both forecasts, however, run high, so the miss points toward extra inventory rather than empty shelves.</p>
 
   <div class="cards">
     <div class="card">
@@ -48,12 +48,12 @@
     <div class="card">
       <div class="k">MAPE · actual &gt; 0 only</div>
       <div class="v">56.3%</div>
-      <div class="s">LightGBM, against 87.8% for lag-28, on the 25,302 of 40,236 item-days that sold something.</div>
+      <div class="s">LightGBM, against 87.8% for lag-28, on the 25,302 of 40,236 item-days with sales.</div>
     </div>
     <div class="card">
       <div class="k">Bias · both high</div>
       <div class="v high">+2.6%</div>
-      <div class="s">LightGBM, against +1.1% for lag-28, so both plan extra inventory.</div>
+      <div class="s">LightGBM, against +1.1% for lag-28; both plan extra inventory.</div>
     </div>
     <div class="card">
       <div class="k">Holdout units</div>
@@ -63,7 +63,7 @@
   </div>
 
   <h2>Daily total: actual vs both forecasts</h2>
-  <p class="meta">Hover over the chart to read any day, and click a name in the legend to hide or show that line.</p>
+  <p class="meta">Hover over the chart to read any day; click a name in the legend to hide or show its line.</p>
   <div class="legend">
     <span class="toggle" data-series="actual"><i class="swatch" style="background:#1f4e79"></i>Actual</span>
     <span class="toggle" data-series="baseline"><i class="swatch" style="background:#c47b2b"></i>Lag-28 baseline</span>
@@ -82,7 +82,7 @@
       <text x="58.00" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-25</text><text x="124.96" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-27</text><text x="191.93" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-29</text><text x="258.89" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-01</text><text x="325.85" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-03</text><text x="392.81" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-05</text><text x="459.78" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-07</text><text x="526.74" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-09</text><text x="593.70" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-11</text><text x="660.67" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-13</text><text x="727.63" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-15</text><text x="794.59" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-17</text><text x="861.56" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-19</text><text x="928.52" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-21</text>
       <text x="58" y="16" font-size="12" fill="#5c584f">Units (sum of 1,437 items)</text>
     </svg>
-    <figcaption>Each line is the daily sum over all 1,437 items from <code>20-ca3_foods_holdout_predictions.csv</code>, so this is the Construct result redrawn, not a new model. The shaded band is the California SNAP window (2016-05-01 to 2016-05-10), and you can see both forecasts keep the weekend peaks.</figcaption>
+    <figcaption>Each line is the daily sum over all 1,437 items from <code>20-ca3_foods_holdout_predictions.csv</code>, that is, the Construct result redrawn rather than a new model. The shaded band marks the California SNAP window (2016-05-01 to 2016-05-10), and both forecasts keep the weekend peaks.</figcaption>
   </figure>
 
   <h2>Scorecard</h2>
@@ -116,14 +116,14 @@
       </tr>
     </tbody>
   </table>
-  <p class="meta">The scores are the Construct ratios written as percents with one decimal, and the unit sums come from the same file.</p>
+  <p class="meta">The scores are the Construct ratios written as percents to one decimal; the unit sums come from the same file.</p>
 
   <h2>What to do with this</h2>
-  <p>My recommendation is to use LightGBM for CA_3 food replenishment planning and keep the lag-28 forecast as the benchmark at every refresh, without claiming any dollar savings, because none were calculated. The one clear exception is FOODS_3_090, the busiest item (250,502 training units and 3,357 in the holdout), where the baseline WAPE of 19.7% beats LightGBM at 21.3%. Other stores, other categories and inventory policy are out of scope here, since inventory is project 02.</p>
-  <p class="note">A high forecast means extra inventory, not protection against stockouts. LightGBM runs higher than the baseline (+2.6% against +1.1%) even though its absolute error is smaller, and since about 66% of California item-days are zeros, WAPE is the headline and MAPE is not.</p>
+  <p>Use LightGBM for CA_3 food replenishment planning and keep the lag-28 forecast as the benchmark at every refresh; no dollar savings are claimed, because none were calculated. The one clear exception is FOODS_3_090, the busiest item (250,502 training units and 3,357 in the holdout), on which the baseline's WAPE of 19.7% beats LightGBM's 21.3%. Other stores, other categories and inventory policy lie outside this page; inventory is project 02.</p>
+  <p class="note">A high forecast means extra inventory, not protection against stockouts. Although its absolute error is smaller, LightGBM runs higher than the baseline (+2.6% against +1.1%); and given that about 66% of California item-days are zeros, WAPE is the headline, not MAPE.</p>
 
   <h2>Daily totals</h2>
-  <p class="meta">Click a column header to sort the table.</p>
+  <p class="meta">Click a column header to sort.</p>
   <table>
     <thead>
       <tr>
@@ -147,12 +147,11 @@
       </tr>
     </tbody>
   </table>
-  <p class="meta">The total row adds up the rounded daily LightGBM values, and the exact sum of forecast minus actual is about 2,824.6. Actual and lag-28 values are whole units.</p>
+  <p class="meta">The total row adds the rounded daily LightGBM values; the exact sum of forecast minus actual is about 2,825. Actual and lag-28 values are whole units.</p>
 
   <footer>
-    <p>Source: <a href="https://github.com/grjesusalves/supply-chain-portfolio/tree/main/01-demand-forecasting">01-demand-forecasting on GitHub</a>. This page is a single static file, so it opens on GitHub Pages or offline with no login.</p>
-    <p>Embedded daily series (date, actual, baseline, lightgbm), aggregated from the predictions file:</p>
-    <pre id="series">2016-04-25,4106.000000,3335.000000,3953.061808
+    <p>Source: <a href="https://github.com/grjesusalves/supply-chain-portfolio/tree/main/01-demand-forecasting">01-demand-forecasting on GitHub</a>. This page is a single static file; it opens on GitHub Pages or offline, without a login.</p>
+    <pre id="series" hidden>2016-04-25,4106.000000,3335.000000,3953.061808
 2016-04-26,3182.000000,3493.000000,3673.875654
 2016-04-27,3234.000000,3299.000000,3602.655764
 2016-04-28,3115.000000,3432.000000,3615.120256

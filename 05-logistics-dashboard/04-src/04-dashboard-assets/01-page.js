@@ -12,7 +12,7 @@
   var T = WK.map(function (w) { return Date.parse(w.d + "T00:00:00Z"); });
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var fmtN = function (v) { return v.toLocaleString("en-US"); };
-  var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "–"; };
+  var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "n/a"; };
 
   // ---------------------------------------------------------------- tooltip
   var tip = document.getElementById("tip");
@@ -246,7 +246,7 @@
       var ta = X(T[tail[0]]), tb = X(T[tail[tail.length - 1]] + 7 * DAY);
       mk("line", { x1: ta, x2: tb, y1: P[1].bottom - 6, y2: P[1].bottom - 6, stroke: C.muted }, svg);
       if (!compact) {
-        tx(svg, left + plotW, P[1].top + 12, "Sep–Oct 2018: purchases but no", fs - 1, C.text2, "end", 400, true);
+        tx(svg, left + plotW, P[1].top + 12, "Sep to Oct 2018: purchases but no", fs - 1, C.text2, "end", 400, true);
         tx(svg, left + plotW, P[1].top + 25, "delivered order, left blank ↓", fs - 1, C.text2, "end", 400, true);
       }
     }
@@ -347,7 +347,7 @@
     }
     var full = range[0] === 0 && range[1] === N - 1;
     document.getElementById("wk-summary").innerHTML =
-      "<b>" + (full ? "Full period" : "Selected weeks") + ":</b> weeks of " + WK[range[0]].lab.d + " – " + WK[range[1]].lab.d +
+      "<b>" + (full ? "Full period" : "Selected weeks") + ":</b> weeks of " + WK[range[0]].lab.d + " to " + WK[range[1]].lab.d +
       " · " + wk + " purchase weeks · " + fmtN(p) + " orders purchased · " + fmtN(n) + " delivered · " +
       pct(o, n) + " on time (" + fmtN(o) + " / " + fmtN(n) + ") · " + pct(ci, it) + " of delivered items cross a state" +
       "<small>Rates here are sums of weekly counts. Medians are not recomputed for a range; the KPI cards above stay full-period.</small>";

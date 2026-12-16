@@ -355,7 +355,7 @@ def main():
     # The page is drawn by 03-build_dashboard.py from the CSVs just written,
     # so a full rebuild and a page-only rebuild produce the same HTML. It
     # re-checks every locked figure before it writes anything.
-    import build_dashboard
+    build_dashboard = importlib.import_module("03-build_dashboard")
 
     build_dashboard.build()
     con.close()

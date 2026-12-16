@@ -2,8 +2,6 @@
 
 PACE stage: **Plan**. The USAID supply chain extract holds 10,324 line items, and a single freight charge can repeat on every line of a delivery note; this page decides how that money is counted before anyone ranks a vendor. It settles the question, the unit of analysis, which dollar figures deserve trust and what a later model may explain. It computes no freight rate, fits no regression and recommends no mode shift.
 
-The checks Analyze will run are listed at the bottom.
-
 ## How I would say this in an interview
 
 The business is not asking for a model. It is asking what drives freight and shipment cost across vendors, countries and shipping modes, and where money could come out. That question splits into two jobs which draw on the same file and must not be confused.
@@ -95,24 +93,6 @@ A coefficient is not savings. The savings figure is a scenario: take a stated sh
 
 Demand and freight forecasting are out. So is a lead time or on-time delivery scorecard, since project 03 already owns late delivery on a different dataset; so is rebuilding a vendor's price list, because pack price and unit price describe the commodity, not the freight. Nor is this extract a guide to current market rates: the file is the 2015 SCMS delivery history, so any dollar figure is historical. The dashboard, the executive summary and the business report are out of scope at this stage.
 
-## What Analyze will check
-
-1. Reconfirm 10,324 rows, 33 columns and a Latin-1 read.
-2. Count distinct `ASN/DN #` against rows.
-3. Within one `ASN/DN #`, test whether `Freight Cost (USD)` and `Weight (Kilograms)` are constant; this is the gate for the shipment rollup.
-4. Classify freight strings into numeric, included in price, invoiced separately, see another note, and anything else, and do the same for weight, publishing the counts without coercing text to zero.
-5. Count nulls and blank `Shipment Mode`.
-6. List distinct `Shipment Mode` and `Vendor INCO Term` with shipment counts, before any ranking.
-7. Count distinct `Vendor`, `Country` and `Manufacturing Site`.
-8. Find the earliest and latest delivery dates, so that the write-up can state which years the extract covers.
-9. Confirm that line item value sums to a positive number on the shipments kept.
-
 ## Decisions locked here
 
 Money sits at `ASN/DN #` grain, subject to the constancy check; if freight is not constant inside a delivery note, the work stops and the rule is rewritten. Non-numeric freight is excluded, never zeroed, and the exclusion is reported. The headline metric is median freight per kilogram on the weighed set, with freight-to-value beside it and insurance left out. Vendor and country comparisons must survive a control for mode and shipment size before anyone is called expensive. The regression explains freight per kilogram; it does not produce the savings figure, which is a labeled scenario. No dashboard and no executive write-up come before a clean shipment table exists; the dashboard comes in at Construct.
-
-## Before Analyze
-
-Nothing needs downloading. `SCMS_Delivery_History_Dataset.csv` already sits in `03-data/01-raw/` on the project machine, git-ignored because of its size.
-
-Send **A** for Analyze. Any wish to keep the grain at line item, or to fold insurance into the headline cost, should be raised before sending A; otherwise both decisions stand.

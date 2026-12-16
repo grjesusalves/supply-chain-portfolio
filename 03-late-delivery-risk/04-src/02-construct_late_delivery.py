@@ -440,7 +440,6 @@ def top_share_mask(scores: np.ndarray, share: float, tie: np.ndarray) -> tuple[n
     k is round-half-up of share times the test line count. The share is
     the training late rate, so every model is asked to flag about as many
     lines as were late in training. That is not an operating threshold.
-    Execute still has to pick one.
 
     Equal scores are ordered by a seeded shuffle (tie), not by Order Id
     and not by the late flag. Order Id can follow time. Using it as the
@@ -475,7 +474,7 @@ def score_block(
     Recall at 0.5 treats the score as a probability and flags scores at
     or above one half. The rate-matched recall flags the top training-late-rate
     share instead, so a constant score of 0.57 is not rewarded for sitting
-    above 0.5. Both are descriptions. Neither is the threshold Execute will use.
+    above 0.5. Both are descriptions. Neither is an operating threshold.
     """
     y_true = np.asarray(y_true).astype(int)
     scores = np.asarray(scores, dtype=float)
@@ -508,7 +507,7 @@ def score_block(
     confusion = {
         "model": name,
         "threshold": 0.5,
-        "note": "not the decision; Execute picks the threshold",
+        "note": "not the decision; no operating threshold is set",
         "tn": tn,
         "fp": fp,
         "fn": fn,

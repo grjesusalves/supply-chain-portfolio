@@ -228,7 +228,7 @@ Every estimate is stored at `00:00:00`, all 99,441 of them, and comparing full t
 
 The gap between the two rules is exactly those 1,292 orders. On the calendar rule, **6,534** orders, or 6.8%, are late; nonetheless, the on-time rate is never the only time metric, for reasons the section on delivery time makes plain.
 
-## 10. Item distance, and the bands Construct will freeze
+## 10. Item distance, and the proposed bands
 
 Distance is defined on the 109,651 delivered items with both centroids. The rank quantile below is an observed kilometer, the value at rank `ceil(p × n)` in the sorted list, so for this odd count the 50% rank is the median.
 
@@ -262,7 +262,7 @@ The **proposed bands** are right-open, so 50 km belongs to 50 to 200 rather than
 | 1,000 km | Between the 75th percentile (792 km) and the 90th (1,446 km). |
 | 1,000+ | The tail. Not its own set of pretty cuts. |
 
-These bands are not frozen yet, since the distribution is too lumpy to settle them in passing. Construct writes down one set and does not move it to make a chart smoother.
+These bands are a proposal rather than a final cut, since the distribution is too lumpy to settle them in passing; once one set is written down, it should not move to make a chart smoother.
 
 ## Delivery time by distance
 
@@ -368,17 +368,3 @@ Together they hold 786 people and 807 orders. All 27 customer states and all 23 
 First, distance is not shown to cause a longer transit or a higher freight bill. The bands are a cross-section, and product mix, the day of the week and the way the promise was set can all move with distance, while the file names no carrier. Second, flat seller handling across the bands does not prove that sellers are fast; it proves only that the extra days in the longer bands do not sit in the handling leg. Third, the on-time rate does not measure speed, since a 16-day delivery can be on time.
 
 Haversine kilometers are neither road kilometers nor what the carrier charges, and the mean centroid is wrong for any prefix whose points are scattered; the 313 wide prefixes and the ten centroids outside Brazil, used by 8 delivered items, were left in deliberately, and although they set the maximum, they do not set the medians. The mean of freight-per-kilogram ratios is not the cost per kilogram shipped, and total freight over total kilograms, R$9.57, is not the KPI either. No reais were converted to dollars, no review score was computed, and no warehouse was recommended.
-
-## What Construct will build
-
-Construct freezes the five bands above, unless a different round cut is chosen before that work starts, and it does not retune them after seeing the chart.
-
-The weekly page carries the seven lines from the plan, on these definitions. Orders purchased that week come from `order_purchase_timestamp`, not only from delivered orders. Median purchase-to-door days and median transit days use the delivered population, and the on-time rate by calendar date sits next to the median days rather than replacing them. Total freight and median freight per item are in reais, beside the cross-state share of delivered items. The distance-band table shows order count, median purchase-to-door, median transit and median freight per item, with time following the farthest seller and freight following the item. Customers by state sit next to sellers by state.
-
-The page is shaped as a weekly review of a historical extract, not a live feed, and a week of purchases that have not been delivered never receives a door time of zero. The page is an interactive HTML dashboard, and the SQL in `05-sql/02-kpi_analyze.sql` is the definition the page should read, because a number that exists only in a notebook will drift. Construct carries no routing model, no warehouse solver, no regression leaderboard, no review text, no payments and no currency conversion.
-
-## Decisions left
-
-None blocks Construct. The band edges are the one choice still standing as a proposal, and the pattern Construct would freeze is already visible: transit rises, handling does not, freight per item rises, and freight per kilogram is not a straight line. Unless the cuts should differ, those five stand, and they will not be moved later to make a bar chart smoother.
-
-The out-of-Brazil centroids and the wide prefixes stay in, affecting 8 delivered items for the box and 2,544 for the wide-prefix flag. Dropping them would produce a different metric, and that was not done here. Execute is not carried out in this file, so there is no recommendation and no impact estimate yet.

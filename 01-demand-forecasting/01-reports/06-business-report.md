@@ -73,8 +73,6 @@ The highest-volume training item for this store and category is **FOODS_3_090**,
 
 **One window, one store, one category.** The holdout covers late April and May 2016, so it proves nothing about November, CA_1 or hobbies. Moreover, the tree count was chosen on a slice of training days that the final fit also sees; the holdout played no part in that choice, which limits how clean the tree count is without leaking any holdout sales.
 
-## Next step
-
-Project **02, inventory optimization**, is where these errors become a reorder point and a safety stock quantity. This project stops, deliberately, at the unit forecast and the recommendation.
+## Recommendation
 
 **Use LightGBM for CA_3 food replenishment planning, keep the lag-28 forecast as the benchmark, and do not claim dollar savings.**

@@ -382,7 +382,7 @@ def null_table(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def cardinality_table(df: pd.DataFrame) -> pd.DataFrame:
-    """Distinct levels for the cuts Construct might one-hot.
+    """Distinct levels for the cuts a model might one-hot.
 
     Order City and Order State are in this table because a one-hot of
     thousands of levels memorizes rare places. The count is the warning.
@@ -416,7 +416,7 @@ def cardinality_table(df: pd.DataFrame) -> pd.DataFrame:
 def high_cardinality_tails(df: pd.DataFrame) -> pd.DataFrame:
     """How many levels are rare. One-hot treats a 1-line city as a feature.
 
-    Computed on all lines, which is the column Construct would encode if it
+    Computed on all lines, which is the column a model would encode if it
     ignored the cancel filter. distinct_values matches cardinality_table.
     """
     rows = []

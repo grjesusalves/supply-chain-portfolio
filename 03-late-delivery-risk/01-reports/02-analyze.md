@@ -177,7 +177,7 @@ I checked this on all 180,519 lines, canceled included, because the promise is s
 | Second Class | 2 | 35,216 |
 | Standard Class | 4 | 107,752 |
 
-The two columns say the same thing, so a model that takes both counts the promise twice. Construct should use only one, and `Shipping Mode` is the one a fulfillment lead can say out loud.
+The two columns say the same thing, so a model that takes both counts the promise twice. A model should use only one, and `Shipping Mode` is the one a fulfillment lead can say out loud.
 
 ## 9. Number of levels
 

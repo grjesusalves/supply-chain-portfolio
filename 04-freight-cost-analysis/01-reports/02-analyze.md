@@ -679,14 +679,6 @@ This run matched the SQL to the Python scorecard (`41-sql_check_match.csv`, `mat
 
 The SQL does not compute the country and vendor rankings, the weight band, the quantiles other than the median, or the small-n file, all of which live in the Python scorecard. Nor does it compute the delivery date window, because SQLite's `date()` cannot parse `2-Jun-06`.
 
-## What this stage still does not do
-
-There is no regression, no savings scenario, no dashboard and no executive summary; Key Findings, Recommendation and Impact on the project README remain empty by design, as they belong to Execute.
+## What stays unresolved
 
 Manufacturing site remains deliberately unresolved, since 880 of 7,030 shipments have more than one site and the scorecard picks none. Insurance is not in the headline, blank shipment mode is not a mode, and non-numeric freight is not a zero. The weight band is one stated control, not every possible way to hold size constant.
-
-## Before Construct
-
-The rollup rule is no longer the open question. What remains open are the questions Construct must answer without quietly changing the denominator.
-
-The outcome of a regression, if one is fit, is freight per kilogram on the weighed set of 6,174, neither the raw dollar bill nor a mean filled in with zeros for the 593 included and 239 invoiced shipments. Those 832 shipments, the 23 captured-separately weights and `ASN-22365` stay out of that outcome and stay counted; they are not a residual to impute. Freight-to-value, if used as a second description, keeps the 6,186 and does not divide by the 12 non-positive priced sums, and its median, not its mean, is the target. Manufacturing site needs its own rule before it can become a feature, whereas mode, vendor, country and INCO term do not; the cardinality is still 73 vendors, 43 countries and 88 sites, and the threshold of 20 weighed shipments is a scorecard rule, not yet a pooling rule for a model. Orgenics is the vendor whose high median survived air and the 500 to 5,000 kg band; that is a description, and a coefficient is not a saving. A mode-shift scenario belongs to Execute, on a stated set of shipments, beside the shipments excluded and beside the fact that the extract covers deliveries from 2006-05-02 to 2015-09-14. The dollars are historical; nothing on this page is a current lane rate.

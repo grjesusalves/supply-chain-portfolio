@@ -149,9 +149,9 @@ The inputs are `03-data/02-processed/54-execute_scenario_air_notes.csv`, the 1,6
 
 The fit is observational: switching a shipment onto truck is the scenario above, with its assumption written on it, not the truck coefficient. Excluded notes are missing, not zero. The log and the HC1 intervals handle a heavy tail; they are not a causal claim. Orgenics is one vendor indicator, not a full vendor model, and country is a check whose uncontrolled leaders do not keep their lead. The dashboard summarizes the weighed set rather than a savings column, because a summed counterfactual on a dashboard would look like an invoice.
 
-## What I would do next
+## Recommendation
 
-I would not fit another model first. I would take the 1,477 notes to someone who knows the lanes, ask which of them could actually move by truck, and reprice only that list at the truck median on this slice; the result will be smaller than **6.45 million USD**, or it will be zero. I would keep Orgenics as a procurement conversation inside air, separate from any mode shift. I would build no ocean business case until the DDP notes with hidden freight become visible, and I would not update the dollars to current tariffs from this file, which ends in 2015.
+Fitting another model is not the place to start. The 1,477 notes should instead go to someone who knows the lanes, who can say which of them could actually move by truck, and only that list should be repriced at the truck median on this slice; the result will be smaller than **6.45 million USD**, or it will be zero. Orgenics belongs in a procurement conversation inside air, separate from any mode shift. No ocean business case should be built until the DDP notes with hidden freight become visible, and the dollars should not be updated to current tariffs from a file that ends in 2015.
 
 ## How this was delivered
 

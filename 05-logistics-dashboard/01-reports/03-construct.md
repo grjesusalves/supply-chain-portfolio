@@ -2,7 +2,7 @@
 
 PACE stage: **Construct**. The weekly page reads 101 purchase weeks, five frozen distance bands and 27 customer states, and none of those rows is a new analysis; this page freezes the bands and builds the page the plan already specified. It reopens neither the grain, nor the haversine, nor the delivered-order population, and it writes no recommendation.
 
-The path through the page runs from what was built, to why each extract has its grain, to the bands now that they are frozen, and finally to what Execute still has to do.
+The path through the page runs from what was built, to why each extract has its grain, to the bands now that they are frozen, and finally to what the page shows.
 
 ## How I would say this in an interview
 
@@ -86,12 +86,6 @@ The order columns follow the farthest seller, while the freight column follows t
 The seven items read as follows. First, **orders purchased that week**: 99,441 orders across every status. Second, **median purchase-to-door and median transit**, 10.2 days and 7.1 days on the delivered orders, with transit measured on 96,446 of them. Third, the **on-time rate by calendar date**, 89,936 of 96,470, or 93.2%, where a weekly rate reflects that week's orders and is never averaged across weeks to reach the total. Fourth, **total freight and median freight per item**, R$2,202,835.80 on 110,189 delivered items with a median of R$16.26, zero freight and items without a distance included. Fifth, the **cross-state share**, 70,328 of 110,189 delivered items, or 63.8%. Sixth, **the band table** above. Seventh, **customers by state next to sellers by state**, 96,096 people and 3,095 sellers across 27 states, with São Paulo holding 41.9% of the people and 59.7% of the sellers; the state rows sum to 96,136 people, because 39 people appear in more than one state, while the share uses 96,096. Alagoas, Amapá, Roraima and Tocantins have customers and no sellers, and the chart matches Analyze's `res_state` on both people and sellers.
 
 These are the figures of [02-analyze.md](02-analyze.md), and Construct did not recompute them on a different population.
-
-## What Execute still has to do
-
-The README executive summary is still the placeholder, and the recommendation and impact lines remain empty; this file does not fill them. Execute writes the executive summary, the business report and the recommendation, and it is the stage that says what a logistics lead, a fulfillment lead or a finance partner should do with the page.
-
-Execute should not retune the bands to make a bar smoother, add review score, freight per kilogram or a weekly handling series to the weekly page, convert reais, or treat a week with no delivery as zero days.
 
 ## How to reproduce
 

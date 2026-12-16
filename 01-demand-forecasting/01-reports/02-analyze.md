@@ -1,6 +1,6 @@
 # Analyze: California demand (Walmart M5)
 
-PACE stage: **Analyze**. The California slice of M5 contains 12,196 item-store series and about 29.2 million units sold between 2011 and 2016; this page describes them and stops there. It fits neither LightGBM nor Prophet, not even the lag-28 baseline, and reports no forecast score, because all of that belongs to Construct.
+PACE stage: **Analyze**. The California slice of M5 contains 12,196 item-store series and about 29.2 million units sold between 2011 and 2016; this page describes them and stops there. It fits neither LightGBM nor Prophet, not even the lag-28 baseline, and reports no forecast score.
 
 Every figure comes from `04-src/01-analyze_ca.py`, run on the local raw files. The summary tables sit in [03-data/02-processed/](../03-data/02-processed/), the charts in [02-visualizations/](../02-visualizations/README.md), and the raw CSVs remain git-ignored.
 
@@ -143,7 +143,7 @@ The item id begins with the category, and `cat_id` sits on every row; there are 
 | HOUSEHOLD | 4,188 | 6,565,267 | 22.5% | 69.2% |
 | HOBBIES | 2,260 | 3,095,587 | 10.6% | 74.9% |
 
-Food accounts for two thirds of the units. Within it, department `FOODS_3` alone contributes **14,106,481** units, **48.3%** of all California units, from 3,292 series. `HOBBIES_2` is the small end, with 218,242 units (0.7% of the state) and 88.3% of its cells at zero.
+Food accounts for two thirds of the units. Within it, department `FOODS_3` alone contributes **14,106,481** units, **48.3%** of all California units, from 3,292 series. `HOBBIES_2` is the small end, with 218,242 units (0.7% of the state) and 88.3% of its cells at zero. The largest store's food, FOODS at CA_3, holds 1,437 item-store series and 7,625,660 units, 26.1% of the state, and only on 2014-12-25 does its daily total fall to zero.
 
 ![Units by store and by category](../02-visualizations/05-ca_volume_by_store_and_category.png)
 
@@ -181,11 +181,3 @@ The last 28 day columns are the test window the plan named, and the calendar con
 ## Worked lag-28 example (definition only)
 
 To show the baseline on a real series, I chose a fast seller, so that the copy is not a string of zeros: `FOODS_3_090` at `CA_3`, the highest-volume item in the Excel pair. The holdout day `d_1914` (2016-04-25, a Monday) sold **133** units, and its lag-28 forecast is the actual on `d_1886` (2016-03-28, also a Monday), **61** units. That source day lies inside training, since `d_1913` is the last training day, and the same shift covers the other 27 holdout days, all listed in `03-data/02-processed/17-ca_lag28_example.csv`. This is the definition made visible, not a score; a single day of 133 against 61 says nothing about whether the baseline fails.
-
-## Recommendation for Construct
-
-Construct should prove the pipeline on **FOODS at CA_3** before fitting all 12,196 series. Food is 19,535,863 of 29,196,717 California units (66.9%) and CA_3 is the largest store, so the pair holds 1,437 item-store series and **7,625,660** units (26.1% of the state), with only **one** day, 2014-12-25, on which the category-store total is zero. It is also the Excel pair, one category in one store whose daily total clearly shows the weekly shape. Should even 1,437 series prove too heavy for a first pass, `FOODS_3` (14,106,481 units, 48.3% of the state) is a smaller cut. HOBBIES is the wrong starting point, because 1,945 of its 2,260 series (86%) sell on fewer than half of their days, and a bug in the handling of zeros would go unnoticed there.
-
-The decision grain stays item-store-day for all four stores, rolled up from the bottom, and lag 28 remains the right naive baseline: Sunday averages about 18,507 units against about 12,947 on Wednesday, and the state total correlates 0.844 with itself 28 days later against 0.841 at lag 7. `snap_CA` stays on the feature list for food, partial Walmart weeks are not scored as full weeks, and pre-listing price weeks stay empty.
-
-The slice, the baseline and the traps are now measured. Only then does a model deserve to be trusted.

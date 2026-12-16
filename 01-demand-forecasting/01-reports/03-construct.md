@@ -1,6 +1,6 @@
 # Construct: FOODS at CA_3, 28-day forecast
 
-PACE stage: **Construct**. On 1,437 food items at Walmart's largest California store, I fit the seasonal naive baseline and one LightGBM model and scored both on the same 28-day holdout. The executive report and the dashboard belong to Execute.
+PACE stage: **Construct**. On 1,437 food items at Walmart's largest California store, I fit the seasonal naive baseline and one LightGBM model and scored both on the same 28-day holdout.
 
 Every figure comes from one run of `04-src/02-construct_forecast.py` on the local raw files. The metrics live in `03-data/02-processed/19-ca3_foods_metrics.csv` and the row-level forecasts in `20-ca3_foods_holdout_predictions.csv`; both store scores as ratios (0.649 rather than 64.9%), which this page writes as percents to one decimal.
 
@@ -111,10 +111,6 @@ The lines are sums across all 1,437 items, and both forecasts keep the weekend p
 ![CA_3 FOODS daily total error](../02-visualizations/07-ca3_foods_daily_error.png)
 
 The error chart plots the daily total forecast minus the daily total actual, so a point above zero marks a day on which the forecast ran high.
-
-## What Execute should say to a manager
-
-On food at CA_3, over the 28 days ending 2016-05-22, LightGBM beat the same-weekday copy on volume-weighted error, 64.9% against 77.7% WAPE, missing about 71,314 units against 85,369 on 109,870 sold. Both forecasts ran high in total, and LightGBM ran higher. MAPE on days with sales was 56.3% against 87.8%. On the busiest item, FOODS_3_090, the copy won (19.7% against 21.3% WAPE). The result covers one category, one store and one origin, and carries no dollar saving.
 
 ## What this page does not claim
 

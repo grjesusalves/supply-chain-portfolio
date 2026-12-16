@@ -2,8 +2,6 @@
 
 PACE stage: **Plan**. The M5 file holds 30,490 item-store series across ten Walmart stores and more than five years of daily sales; before any model touches them, the question, the scope, the score and the baseline must be written down. This page therefore fits nothing, tunes nothing and reports no accuracy figure. Its value lies elsewhere: once the rules are fixed here, no later result can quietly bend them.
 
-If you are reading in order, this page leads into [What Analyze will check](#what-analyze-will-check), the list of checks the next stage runs.
-
 ## Business question
 
 How many units will each item sell, in each California Walmart store, on each of the next 28 days?
@@ -141,13 +139,3 @@ Inventory optimization, that is, safety stock and reorder points, belongs to pro
 ## Assumptions
 
 I treat the evaluation file's unit columns as demand. A zero can mean either that nothing sold or that nothing was on the shelf, and since stockouts are not recorded separately, no zero should be called a demand zero without saying so. I assume all four California stores carry the same item list, which follows from the M5 layout and which Analyze confirms. The forecast origin is the morning of 2016-04-25, with history through 2016-04-24 and nothing later, and the Walmart week is the unit of rollup because price and the calendar are already keyed to `wm_yr_wk`. Finally, LightGBM is kept only if it beats lag 28 on WAPE without a worse bias. A model that wins on unweighted MAPE by fitting noise on tiny items does not clear that bar.
-
-## What Analyze will check
-
-Analyze stays descriptive and fits neither LightGBM nor Prophet. It confirms the 12,196-row California filter and that item counts match across stores; checks that the validation file equals the evaluation file on `d_1` to `d_1913`; measures the zero-sales share by store, category and, where needed, department; profiles mean units by weekday; compares FOODS on SNAP and non-SNAP days, by store and for the holdout alone; marks 2016-04-30, 2016-05-01, 2016-05-05 and 2016-05-08 on a daily total chart; confirms which Walmart weeks are partial; measures price coverage; picks the Excel category and store; and prints one lag-28 example by hand.
-
-## What the next stages are for
-
-Analyze writes up those checks without a model leaderboard. Construct then builds the lag-28 baseline, LightGBM under the leakage rule, the twelve-series Prophet check and the Excel workbook, and reports MAPE with its zero-day share, volume-weighted MAPE, bias and WAPE; Execute states what a planner should do with the result, in units, and hands inventory policy to project 02.
-
-Plan stops before any fitting on purpose. Its value is not a number; it is the rules.

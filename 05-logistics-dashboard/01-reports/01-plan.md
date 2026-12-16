@@ -2,8 +2,6 @@
 
 PACE stage: **Plan**. Olist does not publish a distance column, and its delivery clock sits on the order while freight and the seller sit on the item; this page therefore settles the question, the grain of each metric, and what 'distance', 'delivery time' and 'freight' mean before any of them is measured. It computes no rate, draws no map and builds no dashboard.
 
-The checks Analyze will run are listed at the bottom, and the project README points here.
-
 ## How I would say this in an interview
 
 Leadership is not asking for a map. It is asking whether customers and sellers sit in the same places, whether a longer haul genuinely means a slower delivery and a higher freight bill, and which few numbers deserve a look every week. I treat that as three questions that share one dataset and must not share one row grain.
@@ -110,25 +108,6 @@ Those definitions live in SQL (`05-sql/01-kpi_definitions.sql`), and the dashboa
 
 A routing or warehouse-location solver is out of scope; the work may show that demand and sellers sit in different states, but it will not recommend a new building from a centroid. Carrier choice is out as well, since the files name no carrier. So is a regression leaderboard, because distance bands, the transit split and freight per kilogram make the argument, and a model is optional rather than the deliverable. Review text, payments and marketing stay out, and so does any conversion of reais to dollars, which would rest on a rate nobody observed. The dashboard, finally, has no role at this stage.
 
-## What Analyze will check
-
-1. Confirm the row counts in `03-data/README.md` by reading the nine CSVs, rather than trusting the README over the files.
-2. Count distinct `customer_unique_id` against customers and against orders, count distinct sellers, and measure the share of orders with more than one seller.
-3. Count `order_status` values, null delivered timestamps, and timestamps that fall before the purchase.
-4. Find the purchase-date minimum and maximum, which define the window the weekly page covers, instead of assuming a date range from memory.
-5. Count zip prefixes on customers and sellers that are absent from geolocation, after the centroid aggregation.
-6. Count items before and after the geolocation join, a number that must not grow.
-7. Count coordinates that fall outside Brazil, without silently dropping them before their number is known.
-8. Count null and non-positive `freight_value`, `price` and product weight.
-9. Measure how often `order_estimated_delivery_date` is null on delivered orders.
-10. Describe the distribution of item distance, so that Construct's bands come from the data and are then frozen.
-
 ## Decisions locked here
 
 Customer location is the order's customer, counted as a person with `customer_unique_id` and as demand with `order_id`. Distance is haversine kilometers between zip-prefix centroids, and missing prefixes are excluded rather than imputed. Delivery time is compared with the farthest seller on the order, while freight stays at item grain and is also shown per kilogram. The headline time is purchase-to-door, with transit beside it; on-time uses Olist's estimated date and is never the only time metric. The weekly page holds the seven items listed above, with no review score, and an interactive HTML page on GitHub Pages is the dashboard from Construct onward.
-
-## Before Analyze
-
-Nothing needs downloading. The nine CSVs already sit in `03-data/01-raw/`, git-ignored, and GitHub is already connected.
-
-Send **A** for Analyze. Any wish to tie delivery time to the nearest seller instead of the farthest, or to add review score to the weekly page, should be raised before sending A; otherwise, those decisions stand.

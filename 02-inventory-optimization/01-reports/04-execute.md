@@ -70,7 +70,7 @@ This stage runs no new simulation and changes no safety stock, reorder point or 
 
 I did not run Excel Solver, nor did I invent a Solver answer. The integers are the Python enumeration from Construct, written into `01-reports/07-construct-solver.xlsx` so that the sheet matches `06-policy.csv`.
 
-## Dashboard and where to go next
+## Dashboard
 
 The [interactive dashboard](https://grjesusalves.github.io/supply-chain-portfolio/02-inventory-optimization/) runs on GitHub Pages, so a planner can search any class A item and sort the policy table in a browser; its source is [02-visualizations/01-class_a_policy_dashboard.html](../02-visualizations/01-class_a_policy_dashboard.html). The planner extract behind it is [03-data/02-processed/08-class_a_policy.csv](../03-data/02-processed/08-class_a_policy.csv), whose `fill_rate` column is the unfilled share, with `units_filled_share` beside it.
 

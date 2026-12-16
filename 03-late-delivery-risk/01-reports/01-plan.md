@@ -71,24 +71,11 @@ I report **ROC AUC** for ranking, that is, whether a line that was actually late
 | Models | Logistic regression, then one scikit-learn tree model | Interpretable first, then interactions. |
 | KPI tool | SQL | The scorecard is a grouped rate. |
 | Model tool | Python and scikit-learn | What the project brief asked for. |
-| Dashboard | Not at this stage | It comes in Execute, once the scorecard and the model exist. |
+| Dashboard | Not at this stage | It needs the scorecard and the model first. |
 
 ## Out of scope
 
 A dollar cost per late day is out: the file has sales and profit fields but states no penalty for lateness, so any cost figure here would be invented. Fraud, payment type and the access logs are out as well. I may recommend changing a customer's shipping mode, but I will not simulate a re-price.
-
-## What Analyze will check
-
-1. Confirm 180,519 rows and 53 columns, and that the read uses Latin-1.
-2. Count distinct `Order Id` against rows and, if they differ, show whether shipping mode, the late flag and real days are constant inside an order.
-3. Cross-tab `Late_delivery_risk` against `Delivery Status`.
-4. Compare the flag with real days minus scheduled days, and record every disagreement rather than smoothing it over.
-5. Count canceled lines and how the flag labels them.
-6. Measure the class balance of the flag on non-canceled lines.
-7. Count nulls, especially on the candidate features.
-8. Check whether `Days for shipment (scheduled)` is a one to one relabeling of `Shipping Mode`.
-9. Measure the number of levels in region, category and product name.
-10. List the personal data columns to drop before anything is saved.
 
 ## Decisions
 

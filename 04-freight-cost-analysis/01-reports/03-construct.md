@@ -254,11 +254,3 @@ The fit is observational, so a coefficient is a partial association in this extr
 ## Dashboard extract
 
 `03-data/02-processed/42-shipment_weighed.csv` is the weighed set, **6,174** rows, one per ASN/DN, with the columns `asn_dn`, `shipment_mode`, `country`, `vendor`, `vendor_inco_term`, `weight_kg`, `freight_usd`, `freight_per_kg`, `line_item_value_sum` and `in_regression_sample`, which is 1 on the 5,963 model rows and 0 on the 211 blank-mode rows. There is no manufacturing site, no insurance and no savings column, and the included and invoiced shipments are absent from the file rather than zeros. The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), and the summary charts drawn by `04-src/04-make_charts.py` read this file's aggregates rather than its rows.
-
-## What Execute still has to do
-
-A **savings scenario**, if one is published at all, must take a stated share of priced air shipments above a stated weight, price them at a cheaper mode's observed median freight per kilogram, and show them beside the excluded shipments and the reasons the scenario could be wrong: the goods may be unable to move by that mode, the INCO term may mean the invoice is not the real cost, and the extract covers deliveries from 2006-05-02 to 2015-09-14. The charter and ocean coefficients above are not inputs to a dollar saving, and since ocean is not distinguished from air once INCO is held constant, any 'air to ocean' dollar figure that ignores terms deserves suspicion. The **executive summary** and the **business report** remain to be written, and Key Findings, Recommendation and Impact in the project README stay empty by design. The dashboard and the summary charts already exist in `02-visualizations/`.
-
-## Before Execute
-
-The regression rules from the plan are those this page fitted: freight per kilogram rather than raw dollars as the headline, no manufacturing site, no insurance, no zero-filled text, no 73 vendor coefficients and no 43 country coefficients in the model I interpret. Send **E** for Execute if this sample and this log model are the ones to carry forward.

@@ -144,11 +144,9 @@ The 5,748 rows are 1,437 items over 4 blocks, and the 2,232 rows are 558 items o
 
 There is still no unit cost, holding cost rate or order cost, no on-hand position, no receipts and no supplier history, and the 7-day lead time remains an assumption.
 
-Construct comes next. It builds the reorder point and safety stock, sets the order quantity to 7 days of `lgbm`, and tests policies by simulation against the 5% unit fill rate cap, with cycle service and the day-level stockout rate reported beside it.
-
 ## What this stage does not do
 
-This stage gives no reorder point, safety stock, simulation, fill rate, Solver model or service factor, does not scale the daily standard deviation into a lead time buffer and does not debias. What it gives Construct is firm ground: a long class A list, and a forecast that runs low exactly where the volume is.
+This stage gives no reorder point, safety stock, simulation, fill rate, Solver model or service factor, does not scale the daily standard deviation into a lead time buffer and does not debias. What it does establish is firm ground: a long class A list, and a forecast that runs low exactly where the volume is.
 
 ## How to reproduce
 

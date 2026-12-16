@@ -92,7 +92,7 @@ Unmet demand is a lost sale. There is no case pack, supplier minimum or capacity
 
 ## What this stage does not do
 
-This stage names no class A item, although the rule is fixed, and it produces no standard deviation, service factor, safety stock, reorder point, Solver model, simulation or dashboard. Analyze applies the class A rule and measures the size and direction of the forecast errors; Construct builds the quantities, the workbook and the simulation; Execute says what a planner should change.
+This stage names no class A item, although the rule is fixed, and it produces no standard deviation, service factor, safety stock, reorder point, Solver model, simulation or dashboard.
 
 ## Decisions
 

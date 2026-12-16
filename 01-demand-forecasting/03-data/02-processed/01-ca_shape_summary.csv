@@ -32,11 +32,11 @@ non_snap_days,1301
 snap_avg_daily_units,15823.4234375
 non_snap_avg_daily_units,14657.74481168332
 snap_lift,0.07952646473197889
-excel_category,FOODS
-excel_store,CA_3
-excel_series_count,1437
-excel_total_units,7625660
-excel_zero_aggregate_days,1
+slice_category,FOODS
+slice_store,CA_3
+slice_series_count,1437
+slice_total_units,7625660
+slice_zero_aggregate_days,1
 lag28_example_id,FOODS_3_090_CA_3_evaluation
 n_series_listed_after_first_sales_week,7681
 n_series_with_price_covering_last_sales_week,12196

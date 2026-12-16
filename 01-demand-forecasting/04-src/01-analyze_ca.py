@@ -3,8 +3,8 @@
 
 The California slice of M5 holds 12,196 item-store series, and this script
 describes them without training a model, tuning a parameter or scoring a
-forecast. It checks the slice and writes the small tables and charts that
-tell Construct what it is walking into.
+forecast. It checks the slice and writes the small tables and charts on
+which the modelling choices rest.
 
 Run from anywhere:
     python 01-demand-forecasting/04-src/01-analyze_ca.py
@@ -17,7 +17,7 @@ Inputs (git-ignored, already downloaded):
 
 Outputs:
     03-data/02-processed/*.csv   small summary tables (files 01 to 18)
-    02-visualizations/*.png      charts 02 to 05
+    02-visualizations/*.png      charts 04, 07, 08 and 09
 """
 
 from pathlib import Path
@@ -484,29 +484,29 @@ def main() -> None:
     holdout_weeks["partial"] = holdout_weeks["n_days"] < 7
 
     # ------------------------------------------------------------------
-    # Excel pair and a worked lag-28 example.
-    # The spreadsheet in Construct is one category at one store, summed to a
-    # daily total, because an item-level series is mostly zeros and will not
-    # show the weekly shape. Pick the highest-volume category, then the store
-    # where that category sells the most units. That choice is frozen here.
+    # Modelling slice and a worked lag-28 example.
+    # The model is fit on one category at one store: the highest-volume
+    # category, then the store where that category sells the most units
+    # (FOODS at CA_3 on this data). Its daily total and the number of days on
+    # which that total is zero go into the shape summary.
     # ------------------------------------------------------------------
     top_category = str(category_totals.iloc[0]["cat_id"])
     cat_store = zero_table.loc[
         zero_table["slice"].str.startswith(top_category + "|")
     ].sort_values("total_units", ascending=False)
-    excel_store = cat_store.iloc[0]["slice"].split("|")[1]
-    excel_mask = (cat == top_category) & (store == excel_store)
-    excel_daily = units[excel_mask].sum(axis=0).astype(np.int64)
-    excel_zero_days = int((excel_daily == 0).sum())
+    slice_store = cat_store.iloc[0]["slice"].split("|")[1]
+    slice_mask = (cat == top_category) & (store == slice_store)
+    slice_daily = units[slice_mask].sum(axis=0).astype(np.int64)
+    slice_zero_days = int((slice_daily == 0).sum())
 
-    # Lag-28 worked example on one item-store inside that pair: the item that
+    # Lag-28 worked example on one item-store inside that slice: the item that
     # sold the most units, so the copied week is not a string of zeros.
     # For holdout day d_t the seasonal naive is the actual on d_{t-28}.
     # d_1914 copies d_1886. d_1941 copies d_1913. All of those source days are
     # inside the training window (through d_1913). No test actual is used.
-    item_units = units[excel_mask].sum(axis=1)
-    excel_index = np.flatnonzero(excel_mask)
-    example_pos = excel_index[int(np.argmax(item_units))]
+    item_units = units[slice_mask].sum(axis=1)
+    slice_index = np.flatnonzero(slice_mask)
+    example_pos = slice_index[int(np.argmax(item_units))]
     example_id = sales.iloc[example_pos]
     holdout_day_numbers = list(range(1914, 1942))
     example_rows = []
@@ -684,11 +684,11 @@ def main() -> None:
         ("snap_avg_daily_units", float(snap_all.loc["snap", "avg_daily_units"])),
         ("non_snap_avg_daily_units", float(snap_all.loc["non_snap", "avg_daily_units"])),
         ("snap_lift", float(snap_all.loc["snap", "lift_vs_non_snap"])),
-        ("excel_category", top_category),
-        ("excel_store", excel_store),
-        ("excel_series_count", int(excel_mask.sum())),
-        ("excel_total_units", int(excel_daily.sum())),
-        ("excel_zero_aggregate_days", excel_zero_days),
+        ("slice_category", top_category),
+        ("slice_store", slice_store),
+        ("slice_series_count", int(slice_mask.sum())),
+        ("slice_total_units", int(slice_daily.sum())),
+        ("slice_zero_aggregate_days", slice_zero_days),
         ("lag28_example_id", example_id["id"]),
         ("n_series_listed_after_first_sales_week", n_listed_after_start),
         ("n_series_with_price_covering_last_sales_week", n_still_priced_at_end),
@@ -751,7 +751,7 @@ def main() -> None:
     ax.set_title("Weekend is high, midweek is low (Sunday peak, Wednesday trough)")
     ax.set_ylim(0, plot_wd["avg_daily_units"].max() / 1000 * 1.15)
     fig.tight_layout()
-    fig.savefig(IMG / "02-ca_weekday_seasonality.png", dpi=120)
+    fig.savefig(IMG / "04-ca_weekday_seasonality.png", dpi=120)
     plt.close(fig)
 
     # 2. Monthly average daily units, so a short month is not a fake dip.
@@ -762,7 +762,7 @@ def main() -> None:
     ax.set_title("Average daily units rose from 2011 to 2016, with a summer peak each year")
     ax.set_xlabel("Month")
     fig.tight_layout()
-    fig.savefig(IMG / "03-ca_monthly_trend.png", dpi=120)
+    fig.savefig(IMG / "07-ca_monthly_trend.png", dpi=120)
     plt.close(fig)
 
     # 3. SNAP vs non-SNAP average daily units, by category.
@@ -793,7 +793,7 @@ def main() -> None:
     )
     ax.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(IMG / "04-ca_snap_by_category.png", dpi=120)
+    fig.savefig(IMG / "08-ca_snap_by_category.png", dpi=120)
     plt.close(fig)
 
     # 4. Where the units are: store and category.
@@ -807,7 +807,7 @@ def main() -> None:
     axes[1].set_xlabel("Total units (millions)")
     axes[1].set_title("Units by category")
     fig.tight_layout()
-    fig.savefig(IMG / "05-ca_volume_by_store_and_category.png", dpi=120)
+    fig.savefig(IMG / "09-ca_volume_by_store_and_category.png", dpi=120)
     plt.close(fig)
 
     # Console recap so the write-up can be checked against a single run.
@@ -831,7 +831,7 @@ def main() -> None:
     print(holdout_weeks.to_string(index=False))
     print("holdout", holdout["date"].min().date(), holdout["date"].max().date())
     print("snap holdout days", int(holdout["snap_CA"].sum()))
-    print("excel", top_category, excel_store, "zero aggregate days", excel_zero_days)
+    print("slice", top_category, slice_store, "zero aggregate days", slice_zero_days)
     print("example", example_id["id"])
     print("corr", corr_lag_7, corr_lag_28)
     print("Wrote tables to", PROC)

@@ -24,4 +24,4 @@ Together they amount to 450.5 MB of CSV, which is why none of it is committed.
 
 ## Files in 02-processed/
 
-These are the small tables the scripts write. Files 01 to 18 come from `04-src/01-analyze_ca.py` and describe the California slice; files 19 and 20 come from `04-src/02-construct_forecast.py` and hold the holdout scores and the row-level forecasts from which every chart and the dashboard are drawn.
+These are the small tables the scripts write, numbered in the order the scripts write them rather than the order in which the reports cite them, so a report may point to a higher number before a lower one. Files 01 to 18 come from `04-src/01-analyze_ca.py` and describe the California slice; files 19 and 20 come from `04-src/02-construct_forecast.py` and hold the holdout scores and the row-level forecasts from which every chart and the dashboard are drawn.

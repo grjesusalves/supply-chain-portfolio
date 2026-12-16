@@ -44,7 +44,7 @@ def headline_scores(metrics: pd.DataFrame) -> None:
     ax.legend(frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(VIS / "08-headline_scores.png", dpi=120)
+    fig.savefig(VIS / "03-headline_scores.png", dpi=120)
     plt.close(fig)
 
 
@@ -64,7 +64,7 @@ def wape_by_weekday(metrics: pd.DataFrame) -> None:
     ax.legend(frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(VIS / "09-wape_by_weekday.png", dpi=120)
+    fig.savefig(VIS / "05-wape_by_weekday.png", dpi=120)
     plt.close(fig)
 
 
@@ -83,7 +83,7 @@ def zero_share(zero: pd.DataFrame) -> None:
     ax.set_title("About two thirds of California item-days sell nothing (dotted line = all CA)")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(VIS / "10-zero_share_by_category_and_store.png", dpi=120)
+    fig.savefig(VIS / "06-zero_share_by_category_and_store.png", dpi=120)
     plt.close(fig)
 
 
@@ -93,7 +93,7 @@ def main() -> None:
     headline_scores(metrics)
     wape_by_weekday(metrics)
     zero_share(zero)
-    print("Wrote 08, 09 and 10 to", VIS)
+    print("Wrote 03, 05 and 06 to", VIS)
 
 
 if __name__ == "__main__":

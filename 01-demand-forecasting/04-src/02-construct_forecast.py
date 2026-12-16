@@ -261,8 +261,8 @@ def score_block(actual: np.ndarray, forecast: np.ndarray, weekday: np.ndarray, m
     A zero actual would make that ratio undefined, so those days are left
     out of MAPE only. They stay in WAPE and bias.
 
-    WAPE = sum(|forecast - actual|) / sum(actual). This is the volume-weighted
-    score: a high-unit item moves it more than a one-unit item.
+    WAPE = sum(|forecast - actual|) / sum(actual). Because it divides total
+    error by total units, a high-unit item moves it more than a one-unit item.
 
     bias = sum(forecast - actual) / sum(actual). Positive means the forecast
     is high in total units. Negative means it is low.
@@ -328,7 +328,7 @@ def save_charts(dates: pd.DatetimeIndex, actual: np.ndarray, baseline: np.ndarra
     ax.legend(frameon=False)
     fig.autofmt_xdate()
     fig.tight_layout()
-    fig.savefig(IMG / "06-ca3_foods_forecast_vs_actual.png", dpi=120)
+    fig.savefig(IMG / "02-ca3_foods_forecast_vs_actual.png", dpi=120)
     plt.close(fig)
 
     # Error chart: daily total forecast minus daily total actual.
@@ -343,7 +343,7 @@ def save_charts(dates: pd.DatetimeIndex, actual: np.ndarray, baseline: np.ndarra
     ax.legend(frameon=False)
     fig.autofmt_xdate()
     fig.tight_layout()
-    fig.savefig(IMG / "07-ca3_foods_daily_error.png", dpi=120)
+    fig.savefig(IMG / "10-ca3_foods_daily_error.png", dpi=120)
     plt.close(fig)
 
 
@@ -664,8 +664,8 @@ def main() -> None:
     )
     print(f"Wrote {pred_path}")
     print(f"Wrote {metrics_path}")
-    print(f"Wrote {IMG / '06-ca3_foods_forecast_vs_actual.png'}")
-    print(f"Wrote {IMG / '07-ca3_foods_daily_error.png'}")
+    print(f"Wrote {IMG / '02-ca3_foods_forecast_vs_actual.png'}")
+    print(f"Wrote {IMG / '10-ca3_foods_daily_error.png'}")
     print(f"Wrote {REPORTS / '07-ca3_foods_one_item_forecast.xlsx'}")
     print(f"Trees {n_trees} negative_clipped {n_negative}")
 

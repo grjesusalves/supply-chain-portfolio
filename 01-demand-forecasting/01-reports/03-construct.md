@@ -1,6 +1,6 @@
 # Construct: FOODS at CA_3, 28-day forecast
 
-PACE stage: **Construct**. On 1,437 food items at Walmart's largest California store, I fit the seasonal naive baseline and one LightGBM model and scored both on the same 28-day holdout.
+On 1,437 food items at Walmart's largest California store, I fit the seasonal naive baseline and one LightGBM model and scored both on the same 28-day holdout.
 
 Every figure comes from one run of `04-src/02-construct_forecast.py` on the local raw files. The metrics live in `03-data/02-processed/19-ca3_foods_metrics.csv` and the row-level forecasts in `20-ca3_foods_holdout_predictions.csv`; both store scores as ratios (0.649 rather than 64.9%), which this page writes as percents to one decimal.
 
@@ -15,8 +15,8 @@ The **baseline** is the lag-28 seasonal naive: each holdout day receives the ite
 | `04-src/02-construct_forecast.py` | The fit, the scores, the charts and the one-item workbook |
 | `03-data/02-processed/20-ca3_foods_holdout_predictions.csv` | 40,236 rows: `item_id`, `day`, `actual`, `baseline`, `lgbm` |
 | `03-data/02-processed/19-ca3_foods_metrics.csv` | MAPE, WAPE and bias, overall and by weekday |
-| `02-visualizations/06-ca3_foods_forecast_vs_actual.png` | Daily total actual vs both forecasts |
-| `02-visualizations/07-ca3_foods_daily_error.png` | Daily total forecast minus actual for both models |
+| `02-visualizations/02-ca3_foods_forecast_vs_actual.png` | Daily total actual vs both forecasts |
+| `02-visualizations/10-ca3_foods_daily_error.png` | Daily total forecast minus actual for both models |
 | `01-reports/07-ca3_foods_one_item_forecast.xlsx` | The highest-volume item, baseline vs LightGBM |
 
 The 40,236 rows are simply 1,437 items over 28 days.
@@ -28,7 +28,7 @@ Sales features are restricted to lags of 28 days or more. At a 28-day horizon, y
 | Feature | What it is | Why it is here |
 |---|---|---|
 | `lag_28` | Units on the same weekday four weeks before the target day | It is the seasonal naive forecast itself, and the most recent same-weekday actual that is always already observed 28 days ahead |
-| `lag_35` | Same weekday five weeks back | A second week, so one odd week isn't the whole story |
+| `lag_35` | Same weekday five weeks back | A second week, so one odd week is not the whole story |
 | `lag_42` | Same weekday six weeks back | A third point on the weekly cycle, still outside the horizon |
 | `roll_mean_7_ending_lag28` | Mean of the 7 days ending on the lag-28 day | The latest fully known week, next to the single lag-28 point |
 | `roll_mean_28_ending_lag28` | Mean of the 28 days ending on the lag-28 day | A month of level, shifted along with the target day |
@@ -36,9 +36,9 @@ Sales features are restricted to lags of 28 days or more. At a 28-day horizon, y
 | `month` | Month of the target day, categorical | Known ahead, and it carries the level within the year without using a future sales total |
 | `snap_CA` | 1 on California SNAP days (the 1st to the 10th) | Known ahead. Analyze showed food moves more than household or hobbies on these days, and the holdout includes 2016-05-01 to 2016-05-10 |
 | `event_flag` | 1 if `event_name_1` or `event_name_2` is filled | Known ahead. One flag, not one column per holiday |
-| `sell_price` | Price of this item at CA_3 for the Walmart week that contains the target day | Comes from `sell_prices` when that week has a row. A price can change demand, and it isn't a sales lag |
+| `sell_price` | Price of this item at CA_3 for the Walmart week that contains the target day | Comes from `sell_prices` when that week has a row. A price can change demand, and it is not a sales lag |
 
-`wday` and `month` enter as categories, so that the tree does not treat Saturday (1) as 'less than' Friday (7). There is no `item_id` column, given that each series' level arrives through its own lags. On the refit model, gain ranked the features as follows: `roll_mean_28_ending_lag28`, `roll_mean_7_ending_lag28`, `lag_28`, `sell_price`, `month`, `lag_42`, `lag_35`, `wday`, `snap_CA` and `event_flag`. The event flag was barely used; that ranking, however, describes this one fit, not a law that events never matter. Holdout prices were complete, and weeks before an item's listing stay missing in training instead of borrowing a later price.
+`wday` and `month` enter as categories, so that the tree does not treat Saturday (1) as 'less than' Friday (7). There is no `item_id` column, given that each series' level arrives through its own lags. On the refit model, gain ranked the features as follows: `roll_mean_28_ending_lag28`, `roll_mean_7_ending_lag28`, `lag_28`, `sell_price`, `month`, `lag_42`, `lag_35`, `wday`, `snap_CA` and `event_flag`. The event flag was barely used; that ranking, however, describes this one fit, not a law that events never matter. Holdout prices were complete, and weeks before an item's listing stay missing in training instead of borrowing a later price. The tree learned mostly from recent levels.
 
 ## Leakage rule
 
@@ -48,7 +48,7 @@ Because the forecast is direct rather than recursive, the same columns are fille
 
 Holdout actuals are never training labels. I chose the number of trees on an earlier slice that also precedes the holdout, `d_1886` to `d_1913`, with 2,629,710 training rows before it and 40,236 rows inside it. Early stopping watched L2 on that slice with a patience of 40 rounds and a cap of 400 trees, and the best iteration was **82**, with a validation L2 of about **12.24**. The scored model is a refit of **82** trees on every feature-complete day from `d_56` to `d_1913`, slice included, so the holdout sits in neither fit.
 
-The remaining settings were fixed before I saw any holdout score: L2 regression, a learning rate of 0.05, 63 leaves, `min_child_samples` of 100, a bagging fraction of 0.8 on every tree, a feature fraction of 1 and seed 42. Negative predictions are clipped to zero, and this run clipped **0** of the 40,236.
+The remaining settings were fixed before I saw any holdout score: L2 regression, a learning rate of 0.05, 63 leaves, `min_child_samples` of 100, a bagging fraction of 0.8 on every tree, a feature fraction of 1 and seed 42. Negative predictions are clipped to zero, and this run clipped **0** of the 40,236. No holdout actual touched either fit.
 
 ## Metrics
 
@@ -63,11 +63,13 @@ The holdout contains **109,870** actual units across **40,236** item-days. Of th
 | Seasonal naive (lag-28) | 87.8% | 77.7% | +1.1% | 85,369 | +1,175 |
 | LightGBM | 56.3% | 64.9% | +2.6% | 71,314.0 | +2,824.6 |
 
-![Headline scores, lag-28 vs LightGBM](../02-visualizations/08-headline_scores.png)
+![Headline scores, lag-28 vs LightGBM](../02-visualizations/03-headline_scores.png)
 
-**LightGBM beats the baseline on WAPE and on MAPE.** WAPE is the volume-weighted comparison the plan asked for, and absolute error falls from 85,369 units to about 71,314.
+**LightGBM beats the baseline on WAPE and on MAPE.** WAPE is the headline measure the plan chose, and on it absolute error falls from 85,369 units to about 71,314.
 
 **On bias, however, LightGBM loses.** Both forecasts run high in total, the baseline by 1,175 units (1.1%) and LightGBM by about 2,825 units (2.6%). A lower absolute error with a higher total is still an over-forecast, and it gives no grounds for calling the model unbiased.
+
+The plan's rule kept LightGBM only if it beat lag 28 on WAPE without a worse bias. Judged by that rule, LightGBM fails the bias condition, +2.6% against +1.1%. I therefore recommend it on WAPE alone, and I carry its slight over-forecast into project 02, where safety stock is set on top of this very forecast. The rule stands; the model meets half of it.
 
 MAPE comes out far larger than WAPE for both models because it is a plain average over item-days, many of them small counts; a one-unit miss on a day that sold one unit is a 100% error. That is why MAPE should never lead a conversation with a manager.
 
@@ -83,9 +85,9 @@ MAPE comes out far larger than WAPE for both models because it is a plain averag
 | Thursday | 13,309 | 85.5% | 80.7% | +1.4% | 57.2% | 71.0% | +10.7% |
 | Friday | 14,507 | 89.7% | 78.1% | +2.0% | 57.8% | 67.7% | +4.3% |
 
-![WAPE by weekday](../02-visualizations/09-wape_by_weekday.png)
+![WAPE by weekday](../02-visualizations/05-wape_by_weekday.png)
 
-LightGBM's WAPE is lower on every weekday; its bias is not. Thursday is the high extreme at 10.7% and Sunday the low extreme at 4.2% below actual, while the baseline's Sunday bias is positive at 6.2%, on the busiest weekday of the window, with 19,254 actual units.
+LightGBM's WAPE is lower on every weekday; its bias is not. Thursday is the high extreme at 10.7% and Sunday the low extreme at 4.2% below actual, while the baseline's Sunday bias is positive at 6.2%, on the busiest weekday of the window, with 19,254 actual units. Lower error, in short, does not mean steadier bias.
 
 ## One item in Excel
 
@@ -104,16 +106,16 @@ These are the scores on this item alone, from the Item metrics sheet.
 
 ## What the charts show
 
-![CA_3 FOODS daily actual vs both forecasts](../02-visualizations/06-ca3_foods_forecast_vs_actual.png)
+![CA_3 FOODS daily actual vs both forecasts](../02-visualizations/02-ca3_foods_forecast_vs_actual.png)
 
 The lines are sums across all 1,437 items, and both forecasts keep the weekend peak. The baseline's largest daily miss falls on Sunday **2016-05-08**, Mother's Day, with an actual of **4,327**, a baseline of **5,453** (1,126 too high) and LightGBM at about **4,828** (about 501 too high). LightGBM's largest shortfall falls on the last day, Sunday **2016-05-22**, with an actual of **5,069**, LightGBM at about **4,399** (about 670 too low) and the baseline at **4,698** (371 too low).
 
-![CA_3 FOODS daily total error](../02-visualizations/07-ca3_foods_daily_error.png)
+![CA_3 FOODS daily total error](../02-visualizations/10-ca3_foods_daily_error.png)
 
 The error chart plots the daily total forecast minus the daily total actual, so a point above zero marks a day on which the forecast ran high.
 
 ## What this page does not claim
 
-No dollar impact is claimed, because none was calculated. LightGBM is not claimed to be unbiased, since its total bias is positive, nor to win on the highest-volume item, where it loses on WAPE. Nothing is claimed about CA_1, CA_2, CA_4, HOUSEHOLD or HOBBIES, which were not fit. Finally, the early-stopping slice sits inside the refit, so the tree count was chosen on days the final model also trains on; the holdout played no part in that choice, which limits how clean the tree count is without leaking a single holdout actual.
+LightGBM is not claimed to be unbiased, since its total bias is positive, nor to win on the highest-volume item, where it loses on WAPE. Nothing is claimed about CA_1, CA_2, CA_4, HOUSEHOLD or HOBBIES, which were not fit. Finally, the early-stopping slice sits inside the refit, so the tree count was chosen on days the final model also trains on; the holdout played no part in that choice, which limits how clean the tree count is without leaking a single holdout actual.
 
-The improvement is real, but it is bounded: lower volume-weighted error on one slice, accompanied by a modest over-forecast that must be reported beside it.
+The improvement is real, but it is bounded: a lower WAPE on one slice, accompanied by a modest over-forecast that must be reported beside it. Both halves travel together.

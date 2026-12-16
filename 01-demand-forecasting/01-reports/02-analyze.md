@@ -1,6 +1,6 @@
 # Analyze: California demand (Walmart M5)
 
-PACE stage: **Analyze**. The California slice of M5 contains 12,196 item-store series and about 29.2 million units sold between 2011 and 2016; this page describes them and stops there. It fits neither LightGBM nor Prophet, not even the lag-28 baseline, and reports no forecast score.
+The California slice of M5 contains 12,196 item-store series and about 29.2 million units sold between 2011 and 2016. This page describes them and fits nothing, not even the lag-28 baseline, so it reports no forecast score. Description comes before prediction.
 
 Every figure comes from `04-src/01-analyze_ca.py`, run on the local raw files. The summary tables sit in [03-data/02-processed/](../03-data/02-processed/), the charts in [02-visualizations/](../02-visualizations/README.md), and the raw CSVs remain git-ignored.
 
@@ -27,7 +27,7 @@ I filtered `sales_train_evaluation` to `CA_1`, `CA_2`, `CA_3` and `CA_4` and joi
 
 The plan expected 3,049 items in 4 stores, or 12,196 series, and the filter returns exactly that. The validation file holds the same history without the last 28 days, and on the overlapping days the two files agree exactly once rows are matched on `item_id` and `store_id` (the `id` suffix reads `_evaluation` in one file and `_validation` in the other).
 
-A zero, however, is not one thing, and treating it as one would damage every score that follows. Some zeros fall before the item was even listed, and, as the price check below shows, those weeks carry **0** units. Others fall after listing, on days when the item simply did not sell; a few fall on Christmas, which is closer to a shutdown than to a demand observation. The file does not say which of the remaining zeros were stockouts, so I do not call every zero a demand zero.
+A zero, however, is not one thing, and treating it as one would damage every score that follows. Some zeros fall before the item was even listed, and, as the price check below shows, those weeks carry **0** units. Others fall after listing, on days when the item simply did not sell; a few fall on Christmas, which is closer to a shutdown than to a demand observation.
 
 No date has a zero total across all four stores together. Christmas comes closest, and even Christmas is not clean.
 
@@ -59,7 +59,7 @@ Sunday is the peak and Wednesday the trough, with Sunday's average about **1.43 
 
 The same shape appears when the statewide daily total is correlated with itself: **0.841** at a lag of 7 days and **0.844** at a lag of 28. Given that 28 days is exactly four weeks, lag 28 lands on the same weekday and preserves the weekly pattern on the state total as well as lag 7 does. That is the descriptive fact behind the baseline. It is not a fitted model, and it describes the aggregate rather than each item.
 
-![Average California units by weekday](../02-visualizations/02-ca_weekday_seasonality.png)
+![Average California units by weekday](../02-visualizations/04-ca_weekday_seasonality.png)
 
 ## 3. Trend
 
@@ -78,7 +78,7 @@ The clear shift is the early climb from 2011 to 2013; from 2013 to 2014 the leve
 
 Within each year the monthly pattern repeats, higher in summer and lower in winter. In 2015, August averages about 18,247 units a day and January about 14,783, so August runs 23.4% above January. December is the weak month, with Christmas inside it, while January 2011 contains only 3 days in the file; it is a short month, not a collapse in demand.
 
-![Monthly average daily units](../02-visualizations/03-ca_monthly_trend.png)
+![Monthly average daily units](../02-visualizations/07-ca_monthly_trend.png)
 
 The consequence for any forecast is plain even before one is fitted. A method that copies 2011 will sit too low; lag 28 avoids that trap, because for the holdout it copies 2016-03-28 to 2016-04-24, already on the 2016 level. A model that learns a single global mean, on the other hand, will smear the summer peak into the spring holdout.
 
@@ -99,9 +99,9 @@ The SNAP average runs about **8.0%** higher, and the lift is far from evenly sha
 | HOUSEHOLD | 3,463.5 | 3,342.5 | 3.6% |
 | HOBBIES | 1,626.5 | 1,579.3 | 3.0% |
 
-Food moves; household and hobbies barely do. A California model that drops `snap_CA`, or substitutes `snap_TX` or `snap_WI`, will therefore pile its food error onto the first ten days of every month, and the holdout itself contains ten consecutive SNAP days, **2016-05-01 to 2016-05-10**.
+Food moves; household and hobbies barely do. A California model that drops `snap_CA`, or substitutes `snap_TX` or `snap_WI`, will therefore pile its food error onto the first ten days of every month, and the holdout itself contains ten consecutive SNAP days, **2016-05-01 to 2016-05-10**. The holdout cannot dodge SNAP.
 
-![SNAP vs non-SNAP by category](../02-visualizations/04-ca_snap_by_category.png)
+![SNAP vs non-SNAP by category](../02-visualizations/08-ca_snap_by_category.png)
 
 ## 5. Intermittency, and why it hurts MAPE
 
@@ -116,7 +116,7 @@ Here a series 'sells on a day' when it records more than zero units, and I call 
 
 Listing dates explain part of this, but not all of it. Even after each series' own first sale, 7,679 of 12,196 series, or 63%, still sell on fewer than half of the remaining days. The median series is positive on about 29% of all days and on about 41% of the days after it starts. Hobbies form the thin end, with the median hobby series selling on about a quarter of its days after the first sale, while food sits closer to a coin flip than to an item that sells every day. By category, the zero share of cells is **60.1%** for FOODS, **69.2%** for HOUSEHOLD and **74.9%** for HOBBIES.
 
-![Share of zero-sale item-days by category and store](../02-visualizations/10-zero_share_by_category_and_store.png)
+![Share of zero-sale item-days by category and store](../02-visualizations/06-zero_share_by_category_and_store.png)
 
 MAPE divides each miss by the actual, so on a zero-actual day the ratio is undefined, and such days account for 15,621,951 of 23,672,436 item-store-days. A MAPE that silently drops them scores only the minority of days; a MAPE that keeps them explodes. Moreover, when the actual is one unit, a one-unit miss is a 100% error, whereas when the actual is two, the same miss is 50%; an intermittent series can therefore post a dreadful MAPE on a tiny miss while a daily seller posts a modest MAPE on a far larger one. This is the arithmetic behind the plan's decision to score MAPE only on positive-actual days, to print the share excluded and to set WAPE beside it.
 
@@ -145,7 +145,7 @@ The item id begins with the category, and `cat_id` sits on every row; there are 
 
 Food accounts for two thirds of the units. Within it, department `FOODS_3` alone contributes **14,106,481** units, **48.3%** of all California units, from 3,292 series. `HOBBIES_2` is the small end, with 218,242 units (0.7% of the state) and 88.3% of its cells at zero. The largest store's food, FOODS at CA_3, holds 1,437 item-store series and 7,625,660 units, 26.1% of the state, and only on 2014-12-25 does its daily total fall to zero.
 
-![Units by store and by category](../02-visualizations/05-ca_volume_by_store_and_category.png)
+![Units by store and by category](../02-visualizations/09-ca_volume_by_store_and_category.png)
 
 ## 8. Price coverage
 
@@ -180,4 +180,4 @@ The last 28 day columns are the test window the plan named, and the calendar con
 
 ## Worked lag-28 example (definition only)
 
-To show the baseline on a real series, I chose a fast seller, so that the copy is not a string of zeros: `FOODS_3_090` at `CA_3`, the highest-volume item in the Excel pair. The holdout day `d_1914` (2016-04-25, a Monday) sold **133** units, and its lag-28 forecast is the actual on `d_1886` (2016-03-28, also a Monday), **61** units. That source day lies inside training, since `d_1913` is the last training day, and the same shift covers the other 27 holdout days, all listed in `03-data/02-processed/17-ca_lag28_example.csv`. This is the definition made visible, not a score; a single day of 133 against 61 says nothing about whether the baseline fails.
+To show the baseline on a real series, I chose a fast seller, so that the copy is not a string of zeros: `FOODS_3_090` at `CA_3`, the FOODS item at CA_3 with the most training units, which is also the item the Excel workbook traces. The holdout day `d_1914` (2016-04-25, a Monday) sold **133** units, and its lag-28 forecast is the actual on `d_1886` (2016-03-28, also a Monday), **61** units. That source day lies inside training, since `d_1913` is the last training day, and the same shift covers the other 27 holdout days, all listed in `03-data/02-processed/17-ca_lag28_example.csv`. This is the definition made visible, not a score; a single day of 133 against 61 says nothing about whether the baseline fails.

@@ -44,7 +44,7 @@ def items_vs_units(summary: pd.DataFrame) -> None:
     ax.legend(frameon=False)
     tidy(ax)
     fig.tight_layout()
-    fig.savefig(VIS / "05-items_vs_units_by_class.png", dpi=120)
+    fig.savefig(VIS / "03-items_vs_units_by_class.png", dpi=120)
     plt.close(fig)
 
 
@@ -62,7 +62,7 @@ def bias_by_class(err: pd.DataFrame) -> None:
     ax.set_title("The forecast runs low on class A and high everywhere else")
     tidy(ax)
     fig.tight_layout()
-    fig.savefig(VIS / "06-bias_by_class.png", dpi=120)
+    fig.savefig(VIS / "04-bias_by_class.png", dpi=120)
     plt.close(fig)
 
 
@@ -78,7 +78,7 @@ def unfilled_share(policy: pd.DataFrame) -> None:
     ax.set_title("All 558 class A items finish under the 5% cap")
     tidy(ax)
     fig.tight_layout()
-    fig.savefig(VIS / "07-unfilled_share_by_item.png", dpi=120)
+    fig.savefig(VIS / "02-unfilled_share_by_item.png", dpi=120)
     plt.close(fig)
 
 
@@ -98,7 +98,7 @@ def safety_stock_vs_error(policy: pd.DataFrame, errors: pd.DataFrame) -> None:
         tidy(ax)
     fig.suptitle("Safety stock follows how far the forecast fell short, not how much the item sells")
     fig.tight_layout()
-    fig.savefig(VIS / "08-safety_stock_vs_forecast_miss.png", dpi=120)
+    fig.savefig(VIS / "05-safety_stock_vs_forecast_miss.png", dpi=120)
     plt.close(fig)
 
 
@@ -111,7 +111,7 @@ def main() -> None:
     bias_by_class(err)
     unfilled_share(policy)
     safety_stock_vs_error(policy, errors)
-    print("Wrote charts 05 to 08 to", VIS)
+    print("Wrote charts 02 to 05 to", VIS)
 
 
 if __name__ == "__main__":

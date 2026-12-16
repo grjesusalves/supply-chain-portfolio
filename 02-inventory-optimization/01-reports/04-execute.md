@@ -2,7 +2,7 @@
 
 Load the reorder point and safety stock for each of the 558 class A items from `03-data/02-processed/06-policy.csv`, order seven days of each item's mean LightGBM forecast every time, and resist three temptations: managing by cycle service, debiasing the forecast and claiming a dollar saving.
 
-PACE stage: **Execute**. This page recomputes no policy, changes no safety stock and runs no new simulation. Every number below already appears in [Construct](03-construct.md), [Analyze](02-analyze.md), `06-policy.csv` or `07-policy_summary.csv`; this page only says what to load and what to leave alone.
+This page recomputes no policy, changes no safety stock and runs no new simulation. Every number below already appears in [Construct](03-construct.md), [Analyze](02-analyze.md), `06-policy.csv` or `07-policy_summary.csv`; this page only says what to load and what to leave alone.
 
 ## What to set
 
@@ -12,7 +12,7 @@ For each of those 558 rows, three values are set. **Safety stock** comes from `s
 
 These integers keep the unit shortfall strictly under 5%. On the class A total, that is **2,681.6 units out of 88,230, about 3.0%**, so about **97.0%** of units were sold, and **no** item missed the cap. The objective, average end-of-day on-hand, adds up to about **14,461** units, while half the order quantity plus safety stock adds up to **14,620.5**, that is, a cycle stock of **10,541.5** plus a safety stock of **4,079**.
 
-![Unfilled share by class A item](../02-visualizations/07-unfilled_share_by_item.png)
+![Unfilled share by class A item](../02-visualizations/02-unfilled_share_by_item.png)
 
 ## Do not manage by cycle service
 
@@ -26,9 +26,9 @@ The item closest to the cap is `FOODS_2_266`, at a shortfall of about **4.99%**,
 
 ## Do not debias
 
-Use `lgbm` exactly as it stands. Across the whole holdout file the forecast runs about 2.6% high, yet on class A it runs low by about **5,021** units, or about **5.7%** of class A units. The safety stocks were searched against that low forecast, not against a corrected mean; subtracting the bias before ordering would be a different policy altogether, and this stage does not build it.
+Use `lgbm` exactly as it stands. Across the whole holdout file the forecast runs about 2.6% high, yet on class A it runs low by about **5,021** units, or about **5.7%** of class A units. The safety stocks were searched against that low forecast, not against a corrected mean; subtracting the bias before ordering would be a different policy altogether, and that policy was never built.
 
-![Forecast bias by class](../02-visualizations/06-bias_by_class.png)
+![Forecast bias by class](../02-visualizations/04-bias_by_class.png)
 
 `FOODS_3_681` shows why. Its forecast added up to about 919 units against 1,253 actual, a gap of about 334, yet its safety stock is **193**, not that gap, with a reorder point of about 422.8 and an order quantity of 230. The 193 is merely the smallest integer that brought this item's shortfall under 5%, to about 4.96%, and the forecast itself was never touched.
 
@@ -40,24 +40,14 @@ There is still no unit cost, holding cost rate or order cost, and `sell_price` w
 
 The search kept the smallest feasible integer on every item. Most items sit close to the cap, with a median item shortfall of about **3.81%**, or about **4.31%** among items with a positive safety stock, so trimming a unit from those rows in the name of leaner inventory would be a mistake. On `FOODS_3_090`, a safety stock of 38 gives a shortfall of about **4.98%**, while 37 gives about **5.01%** and fails the strict cap. 38 stands.
 
-Volume does not decide the buffer, and the same five names from Analyze make that plain.
+Volume does not decide the buffer, as the five busiest items in the [Construct table](03-construct.md#class-a-totals) make plain. `FOODS_3_586` is the second busiest item and needs no safety stock, whereas `FOODS_3_681` is fifth and carries the largest buffer in the file, because the forecast on it runs low. That row deserves watching. A planner who 'corrects' the forecast while keeping 193 would buffer twice, and a planner who drops the 193 because the item is not the busiest would push the shortfall back over the cap; neither change belongs in this policy.
 
-| Item | Units demanded | Order quantity | Safety stock | Reorder point | Unit shortfall |
-|---|---:|---:|---:|---:|---:|
-| FOODS_3_090 | 3,357 | 713 | 38 | 750.9 | 4.98% |
-| FOODS_3_586 | 1,883 | 474 | 0 | 473.9 | 1.07% |
-| FOODS_3_120 | 1,617 | 435 | 0 | 434.1 | 4.02% |
-| FOODS_3_252 | 1,405 | 272 | 71 | 342.5 | 4.95% |
-| FOODS_3_681 | 1,253 | 230 | 193 | 422.8 | 4.96% |
-
-`FOODS_3_586` is the second busiest item and needs no safety stock, whereas `FOODS_3_681` is fifth and carries the largest buffer in the file, because the forecast on it runs low. That row deserves watching. A planner who 'corrects' the forecast while keeping 193 would buffer twice, and a planner who drops the 193 because the item is not the busiest would push the shortfall back over the cap; neither change belongs in this policy.
-
-![Safety stock against volume and against the forecast miss](../02-visualizations/08-safety_stock_vs_forecast_miss.png)
+![Safety stock against volume and against the forecast miss](../02-visualizations/05-safety_stock_vs_forecast_miss.png)
 
 `FOODS_3_090` is the worked example in `01-reports/07-construct-solver.xlsx`.
 
 ## Dashboard
 
-The [interactive dashboard](https://grjesusalves.github.io/supply-chain-portfolio/02-inventory-optimization/) runs on GitHub Pages, so a planner can search any class A item and sort the policy table in a browser; its source is [02-visualizations/01-class_a_policy_dashboard.html](../02-visualizations/01-class_a_policy_dashboard.html). The planner extract behind it is [03-data/02-processed/08-class_a_policy.csv](../03-data/02-processed/08-class_a_policy.csv), whose `fill_rate` column is the unfilled share, with `units_filled_share` beside it.
+The [interactive dashboard](https://grjesusalves.github.io/supply-chain-portfolio/02-inventory-optimization/) runs on GitHub Pages, so a planner can search any class A item and sort the policy table in a browser; its source is [02-visualizations/01-class_a_policy_dashboard.html](../02-visualizations/01-class_a_policy_dashboard.html). The planner extract behind it is [03-data/02-processed/08-class_a_policy.csv](../03-data/02-processed/08-class_a_policy.csv).
 
 The one-page version is the [executive summary](05-executive-summary.md), and the longer story is the [business report](06-business-report.md). The policy is ready to load. What it needs now is not a better number on this window, but a second window and a real lead time to test it against.

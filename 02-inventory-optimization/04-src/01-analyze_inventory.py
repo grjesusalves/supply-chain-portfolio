@@ -18,8 +18,8 @@ Outputs under 02-inventory-optimization/:
     03-data/02-processed/03-forecast_errors.csv
     03-data/02-processed/04-forecast_error_summary.csv
     03-data/02-processed/05-seven_day_blocks.csv
-    02-visualizations/02-abc_cumulative_share.png
-    02-visualizations/03-daily_forecast_error_hist.png
+    02-visualizations/06-abc_cumulative_share.png
+    02-visualizations/07-daily_forecast_error_hist.png
 """
 
 from pathlib import Path
@@ -65,7 +65,7 @@ def load_forecast(path: Path) -> pd.DataFrame:
     Columns are daily unit sales. sell_price is not loaded. The shelf price
     is what the shopper paid, not the unit cost, and there is no holding-cost
     rate to turn a price into a cost. Ranking or scoring in dollars would
-    invent that cost. This stage stays in units.
+    invent that cost. The analysis stays in units.
     """
     if not path.is_file():
         raise SystemExit(f"missing forecast file: {path}")
@@ -456,9 +456,9 @@ def main() -> None:
     summary.to_csv(PROC / "04-forecast_error_summary.csv", index=False)
     block_calendar.to_csv(PROC / "05-seven_day_blocks.csv", index=False)
 
-    plot_abc(abc, IMG / "02-abc_cumulative_share.png")
+    plot_abc(abc, IMG / "06-abc_cumulative_share.png")
     class_a_ids = set(abc.loc[abc["abc_class"] == "A", "item_id"])
-    plot_errors(df, class_a_ids, IMG / "03-daily_forecast_error_hist.png")
+    plot_errors(df, class_a_ids, IMG / "07-daily_forecast_error_hist.png")
 
     # Stdout is for the report writer. The CSVs are the record.
     print(

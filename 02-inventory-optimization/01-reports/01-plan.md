@@ -1,8 +1,8 @@
 # Plan: CA_3 food inventory policy (reorder point and safety stock)
 
-PACE stage: **Plan**. Project 01 left behind a LightGBM forecast for 1,437 food items at Walmart store CA_3, accurate on volume and about 2.6% high in total; this page decides how that forecast becomes a reorder point and a safety stock. It settles the question, the scope, the meaning of the policy terms and the way a later stage keeps score. It computes no reorder point, no safety stock, no order quantity and no holding cost.
+Project 01 left behind a LightGBM forecast for 1,437 food items at Walmart store CA_3, accurate on volume and about 2.6% high in total, and this page decides how that forecast becomes a reorder point and a safety stock. It settles the question, the scope, the meaning of the policy terms and the way the policy is scored; it computes no reorder point, no safety stock, no order quantity and no holding cost.
 
-The [decisions at the bottom](#decisions) are the part on which every later stage leans.
+The [decisions at the bottom](#decisions) are the part on which everything after this page leans.
 
 ## Business question
 
@@ -18,7 +18,7 @@ A **reorder point** is the inventory position that triggers a purchase order. In
 
 The forecast I plan from runs **high**, not low. On the holdout, LightGBM beat the seasonal naive on WAPE, 64.9% against 77.7%, while running about 2.6% high in units. A high forecast already behaves a little like extra inventory, since the plan expects more sales than occurred; sizing safety stock as though the forecast were unbiased, let alone low, would stack a buffer on top of a forecast already above actual. I therefore use the forecast as it stands.
 
-The **order quantity** is how many units to order once the reorder point is reached. The textbook answer, the economic order quantity, balances an order cost against a holding cost; M5 records neither, and I chose not to invent them. The order quantity is therefore 7 days of the LightGBM forecast, one lead time of supply, in units. It is a rule, not a cost optimum. Moreover, order quantity and safety stock are not substitutes, because a store can order a sensible batch and still stock out if its reorder point is too low; safety stock is thus the one lever the later search may move.
+The **order quantity** is how many units to order once the reorder point is reached. The textbook answer, the economic order quantity, balances an order cost against a holding cost; M5 records neither, and I chose not to invent them. The order quantity is therefore 7 days of the LightGBM forecast, one lead time of supply, in units. It is a rule, not a cost optimum. Moreover, order quantity and safety stock are not substitutes, because a store can order a sensible batch and still stock out if its reorder point is too low; safety stock is thus the one lever the search moves.
 
 A **5% stockout cap** treats service as a constraint rather than as a goal of perfect availability. Among the policies under the cap, I want the one that holds the fewest units, so a policy that almost never stocks out while holding a large buffer fails whenever a smaller buffer would also have stayed under 5%.
 
@@ -28,13 +28,13 @@ The skill underneath all of this is the **trade-off between units held and servi
 
 ## Scope
 
-In scope are store **CA_3**, category **FOODS** and the **1,437** items in the project 01 holdout file. The holdout window, **2016-04-25 to 2016-05-22**, is the period on which a policy is later tested, and 1,437 items over 28 days gives the file's **40,236** rows. The 'top products' come from a rule fixed in advance: ABC on unit volume, using actual holdout units, where class A is the set of items that together reach 80% of holdout units, rather than retail value or a count picked beforehand. Each chosen item receives one policy, that is, a reorder point, a safety stock and an order quantity of 7 days of forecast, and the objective is units held, cycle stock plus safety stock, under the 5% cap.
+In scope are store **CA_3**, category **FOODS** and the **1,437** items in the project 01 holdout file. The holdout window, **2016-04-25 to 2016-05-22**, is the period on which the policy is tested, and 1,437 items over 28 days gives the file's **40,236** rows. The 'top products' come from a rule fixed in advance: ABC on unit volume, using actual holdout units, where class A is the set of items that together reach 80% of holdout units, rather than retail value or a count picked beforehand. Each chosen item receives one policy, that is, a reorder point, a safety stock and an order quantity of 7 days of forecast, and the objective is units held, cycle stock plus safety stock, under the 5% cap.
 
 Out of scope are HOBBIES, HOUSEHOLD, the other California stores, Texas and Wisconsin; so is any new forecast, given that project 01 already built the unit forecast this policy uses; and so are warehouses and transfers between stores, because the M5 files show no distribution center. Nor will I claim that a price or a SNAP day caused a sales change.
 
-## Data I will use
+## Data
 
-There is no new download, because project 02 reads project 01. The planning file is `01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv`.
+Project 02 reads project 01, so there is no new download. The planning file is `01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv`.
 
 | Column | What it is |
 |---|---|
@@ -44,7 +44,7 @@ There is no new download, because project 02 reads project 01. The planning file
 | `baseline` | Project 1's seasonal naive, the same weekday four weeks earlier |
 | `lgbm` | The LightGBM forecast, in units per day |
 
-Every one of those columns is **daily unit sales, not dollars**. The planning forecast is **`lgbm`**; `baseline` is the comparison project 01 already ran; and `actual` is what a later simulation scores a policy against. Treating `actual` as the demand I 'expected' would mean planning with information no buyer held on 2016-04-24.
+Every one of those columns is **daily unit sales, not dollars**. The planning forecast is **`lgbm`**; `baseline` is the comparison project 01 already ran; and `actual` is what the simulation scores a policy against. Treating `actual` as the demand I 'expected' would mean planning with information no buyer held on 2016-04-24.
 
 The five items with the most actual holdout units are context, not the assortment.
 
@@ -60,29 +60,29 @@ A high-volume item does not automatically deserve a deep safety stock study if i
 
 Two more project 01 files remain available, still git-ignored in `01-demand-forecasting/03-data/01-raw/`. `sell_prices.csv` holds the weekly shelf price per item and store, which is what the shopper paid; `calendar.csv` dates the holdout but carries no supplier dates.
 
-## What I don't have
+## What I do not have
 
 I searched the forecast columns, `sell_prices.csv`, `calendar.csv` and the project 01 data notes, and four things are absent. There is no **unit cost**, that is, what the retailer paid, and `sell_price` is not that, so I will neither use it as a stand-in nor apply a cost-to-price ratio. There is no **holding cost rate** and no **order cost**. There is no **lead time** from order to receipt, nor any record of how it varies, so the working lead time is an assumed 7 days, fixed. Finally, there is no on-hand inventory, receipt or open purchase order, so I cannot rebuild the position CA_3 actually held in April 2016; the policy is therefore a forward rule scored on holdout demand, not an account of what the store did.
 
-Given those gaps, every comparison stays in **units of inventory**. No dollar savings are claimed, here or in any later stage.
+Given those gaps, every comparison stays in **units of inventory**. No dollar savings are claimed anywhere in this project.
 
-## How I will keep score
+## How the policy is scored
 
 **Stockouts under 5%.** The constraint is the unit fill rate: on the holdout, the simulated policy must fill all but under 5% of the units demanded for the chosen items. I test it with a simulation rather than with the formula alone, because a formula can promise 95% cycle service and still fail on lumpy food demand, on a high forecast or over a 28-day window.
 
 **Units held, minimized.** Among the policies that pass the cap, I keep the one that holds the fewest units, cycle stock (about half the order quantity on the textbook average) plus safety stock. A policy that breaks the cap fails, and so does a policy far under the cap whose buffer could be smaller and still clear 5%.
 
-## Method I intend
+## Method
 
-Nothing below is calculated yet.
+Nothing below is calculated on this page.
 
 **ABC analysis** selects the top products by unit volume, because class A is where a poor reorder point is expensive to explain and class C is where a full safety stock study is hard to justify.
 
-**Safety stock math** turns uncertainty into a unit buffer. The textbook form multiplies the spread of demand over the lead time by a service factor tied to the cap, and that spread should come from this holdout's forecast errors, `lgbm` against `actual`, rather than from a guessed standard deviation. Since the lead time is fixed, only demand uncertainty enters.
+**Safety stock math** turns uncertainty into a unit buffer. The textbook form multiplies the spread of demand over the lead time by a service factor tied to the cap, and that spread should come from this holdout's forecast errors, `lgbm` against `actual`, rather than from a guessed standard deviation. Since the lead time is fixed, only demand uncertainty enters. In the event the formula served only as a benchmark: Construct tested it item by item, it failed the cap on 186 items, and safety stock was set by a direct search instead.
 
 **Simulation** is the test of the 5% cap. Python replays each chosen item, applying the reorder point, consuming demand, receiving each order after the assumed lead time, and counting stockouts and average inventory. It checks the formula; it is not a new forecasting model.
 
-**Excel Solver** shows the trade-off between units and service in a workbook an interviewer can open, using the same definitions as the Python path. Solver may only change safety stock.
+**Excel Solver** was meant to show the trade-off between units and service in a workbook any reader can open, using the same definitions as the Python path, with safety stock as the only cell it may change. The workbook, `07-construct-solver.xlsx`, was built on exactly that setup, but Solver itself was never run, because no Solver binary was available; the decision cells hold the Python search result instead.
 
 ## Assumptions
 
@@ -90,9 +90,9 @@ Expected daily demand is the LightGBM forecast as it stands. A zero in `actual` 
 
 Unmet demand is a lost sale. There is no case pack, supplier minimum or capacity limit, and there is one store, so a miss at CA_3 is not filled from CA_1. The test rests on one 28-day origin, so a policy that survives May 2016 is not proven for a holiday quarter. Holdout actuals score the policy; they never refit the forecast.
 
-## What this stage does not do
+## What the plan leaves out
 
-This stage names no class A item, although the rule is fixed, and it produces no standard deviation, service factor, safety stock, reorder point, Solver model, simulation or dashboard.
+The plan names no class A item, although the rule is fixed, and it produces no standard deviation, service factor, safety stock, reorder point, Solver model, simulation or dashboard.
 
 ## Decisions
 

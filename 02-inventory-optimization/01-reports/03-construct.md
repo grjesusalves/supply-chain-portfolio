@@ -1,10 +1,10 @@
 # Construct: CA_3 food inventory (reorder point and safety stock)
 
-PACE stage: **Construct**. Across the 558 class A items, a policy holding about 14,461 units on average left 3.0% of demanded units unfilled on the holdout, under the 5% cap on every single item; this page shows how that policy was built and where it is weaker than the headline suggests. The [plan's decisions](01-plan.md#decisions) stay closed, class A is still the 558 items from [Analyze](02-analyze.md), and the forecast is neither refit nor debiased.
+Across the 558 class A items, a policy holding about 14,461 units on average left 3.0% of demanded units unfilled on the holdout, under the 5% cap on every single item, and this page shows how that policy was built and where it is weaker than the headline suggests. The [plan's decisions](01-plan.md#decisions) stay closed, class A is still the 558 items from [Analyze](02-analyze.md), and the forecast is neither refit nor debiased.
 
-## What I counted
+## Class A and its error
 
-The demand file is the one Analyze used, `01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv`. I recompute the class cut with the Analyze functions rather than retyping it, which gives a class A of **558** items and **88,230** holdout units from **2016-04-25 to 2016-05-22**.
+Class A is **558** items and **88,230** holdout units from **2016-04-25 to 2016-05-22**, recomputed with the Analyze functions rather than retyped, from the same demand file, `01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv`.
 
 Signed error is still **`lgbm` minus `actual`**, and on class A the forecast runs about **5,021** units, or **5.7%**, low. I restate it so that the reorder point is not built on a different error, but I do not subtract it from `lgbm`; the forecast is used as it stands, and the objective stays in units.
 
@@ -30,7 +30,7 @@ Across class A, **136** item-days placed more than one lot, so the second look d
 
 There is no on-hand history, and I did not invent one from the month before the holdout. On the morning of **2016-04-25**, on-hand equals the reorder point and on-order is zero; since the position already sits at the reorder point, every class A item orders on day 0, and the first receipt arrives on the morning of **2016-05-02**.
 
-That starting point is part of the result, and it is a real limitation. The first week is covered only by the opening balance, so a different opening would change both the shortfall and the average on-hand, and I did not test other openings. That is the most serious limitation of the result: the 3.0% unfilled share is the score of this start on this one window, not proof that CA_3 would have missed 3% of units in April 2016.
+That starting point is part of the result. The first week is covered only by the opening balance, so a different opening would change both the shortfall and the average on-hand, and I did not test other openings. It is therefore the most serious limitation of the result: the 3.0% unfilled share is the score of this start on this one window, not proof that CA_3 would have missed 3% of units in April 2016.
 
 ## Order quantity and expected lead time demand
 
@@ -77,7 +77,7 @@ The summary row is `03-data/02-processed/07-policy_summary.csv`, and the item ro
 
 The shortfall is 2,681.6 units over 88,230, about 3.0%, so about 97.0% of units were sold. No class A item missed the cap, and the highest item shortfall, about **4.99%** on `FOODS_2_266`, remains under it.
 
-![Unfilled share by class A item](../02-visualizations/07-unfilled_share_by_item.png)
+![Unfilled share by class A item](../02-visualizations/02-unfilled_share_by_item.png)
 
 The objective, minimized item by item, adds up to about **14,461** units of average on-hand, whereas the textbook expression, half the order quantity plus safety stock, adds up to **14,620.5**. The two are close on this window but not identical, because the search used the simulation; the textbook figure is reported only so that the difference stays visible.
 
@@ -95,11 +95,11 @@ The five names from Analyze show that the buffer does not follow volume.
 
 `FOODS_3_586` is the second busiest item and needs no safety stock, whereas `FOODS_3_681` is fifth and needs 193. Its forecast added up to about 919 units against 1,253 actual, a gap of about 334. Because the reorder point was not handed that gap as a debiased mean, the simulation placed 193 units on the safety stock instead, the only lever the search may move and the smallest integer that brings this item under 5%.
 
-![Safety stock against volume and against the forecast miss](../02-visualizations/08-safety_stock_vs_forecast_miss.png)
+![Safety stock against volume and against the forecast miss](../02-visualizations/05-safety_stock_vs_forecast_miss.png)
 
 The scatter makes the point directly: safety stock barely relates to how much an item sells, yet it climbs steeply as the 28-day forecast miss turns more negative.
 
-![Safety stock and the unit shortfall](../02-visualizations/04-class_a_safety_stock.png)
+![Safety stock and the unit shortfall](../02-visualizations/08-class_a_safety_stock.png)
 
 The left panel shows the unit shortfall at the chosen safety stock, with the dashed line at 5%; the bar at zero holds the items that never stocked out, and the rest pile up against the cap, exactly as a search that stops at the first feasible integer should produce. The right panel plots safety stock against holdout units, with `FOODS_3_090` and `FOODS_3_681` labeled. A bigger item does not mean a bigger buffer.
 
@@ -123,11 +123,11 @@ The opening on-hand is about 750.9 units, and the first receipt arrives on 2016-
 
 The shortfall lands on three days, 2016-04-30, 2016-05-01 and 2016-05-13. Orders go out on day indexes 0, 5, 12, 18 and 25, one lot each, and two of the five cycles contain a stockout; on this item, therefore, the cycle stockout share is 2 in 5 while the unit shortfall sits just under 5%. Same item, different score.
 
-A safety stock of 37, the integer just below, leaves about 168.1 units short, a shortfall of about **5.008%**, which fails the strict cap. Its average on-hand, about 345.73, is slightly lower than at 38, about 345.91, so the objective would have taken 37 had 37 been feasible; it is not. A safety stock of 0, which is also the normal-loss candidate for this item, gives a shortfall of about 16.3%. The full enumeration, from 0 to 2,645, is on `Example_search` in the workbook, and its minimum feasible safety stock is 38, matching the Python choice.
+A safety stock of 37, the integer just below, leaves about 168.1 units short, a shortfall of about **5.008%**, which fails the strict cap. Its average on-hand, about 345.73, is slightly lower than at 38, about 345.91, so the objective would have taken 37 had 37 been feasible; it is not. A safety stock of 0, which is also the normal-loss candidate for this item, gives a shortfall of about 16.3%. The full enumeration, from 0 to 2,645, is on `Example_search` in the workbook, and its minimum feasible safety stock is 38, matching the Python choice. The sheet and the code agree.
 
 ## The workbook
 
-`01-reports/07-construct-solver.xlsx` has four sheets.
+Four sheets make up `01-reports/07-construct-solver.xlsx`, and one of them is a live model.
 
 `Example_FOODS_3_090` is the model. Safety stock in B8 is the decision; average end-of-day on-hand in B11 is the objective, computed by formula from the 28-day simulation beneath it; and the shortfall in B14, units short over units demanded, is held strictly under 0.05. The order quantity is `ROUNDUP` of mean daily `lgbm` times 7, at least 1, and a Solver run should change neither it, the lead time, the forecast nor the actuals. The named ranges are `SafetyStock`, `AvgOnHand`, `FillRate`, `OrderQty` and `ReorderPoint`. I recalculated that sheet outside Python, and at a safety stock of 38 the largest gap between the formula results and the Python trace was 0 to eight decimal places.
 
@@ -137,9 +137,9 @@ I did not run Excel Solver, because no Solver binary was available, and I did no
 
 To run Solver on the example sheet, minimize `AvgOnHand` by changing `SafetyStock`, an integer at or above 0, with the shortfall under the cap. The Solver dialog offers `<=` but no strict `<`, so the practical constraint is a shortfall `<= 0.049999`. Use **Evolutionary**, because the simulation is a step function of safety stock; **GRG Nonlinear** assumes a smooth function and can stall on a flat step between integers, and simplex does not apply, since lost sales do not make a linear program.
 
-## What this stage does not do
+## What the policy leaves out
 
-This stage sets no class B or C policy, does not debias `lgbm`, derives no per-item sigma from four blocks and does not treat a service factor as the answer. The order quantity stays fixed inside the search, and there is no alternative lead time, no lead time variability, no historical on-hand and no dollar cost. What it delivers is a class A policy that clears the unit cap on this window, with its weaker cycle-level service stated beside it rather than hidden.
+The policy covers no class B or C item, does not debias `lgbm`, derives no per-item sigma from four blocks and does not treat a service factor as the answer. The order quantity stays fixed inside the search, and there is no alternative lead time, no lead time variability, no historical on-hand and no dollar cost. What it delivers is a class A policy that clears the unit cap on this window, with its weaker cycle-level service stated beside it rather than hidden.
 
 ## How to reproduce
 
@@ -158,5 +158,5 @@ The construct script loads `01-analyze_inventory.py` for the file check, the sig
 | `03-data/02-processed/06-policy.csv` | One row per class A item |
 | `03-data/02-processed/07-policy_summary.csv` | One row of class A totals |
 | `01-reports/07-construct-solver.xlsx` | The example simulation, the search and the class A sheet |
-| `02-visualizations/04-class_a_safety_stock.png` | Shortfall at the chosen safety stock, and safety stock against volume |
-| `02-visualizations/07-unfilled_share_by_item.png` and `08-safety_stock_vs_forecast_miss.png` | Drawn by `04-src/03-make_charts.py` from the two CSVs above |
+| `02-visualizations/08-class_a_safety_stock.png` | Shortfall at the chosen safety stock, and safety stock against volume |
+| `02-visualizations/02-unfilled_share_by_item.png` and `05-safety_stock_vs_forecast_miss.png` | Drawn by `04-src/03-make_charts.py` from the two CSVs above |

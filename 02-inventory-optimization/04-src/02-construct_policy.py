@@ -18,12 +18,14 @@ Input (already in the repo, not a raw CSV):
 Outputs under 02-inventory-optimization/:
     03-data/02-processed/06-policy.csv
     03-data/02-processed/07-policy_summary.csv
+    03-data/02-processed/08-class_a_policy.csv
     01-reports/07-construct-solver.xlsx
-    02-visualizations/04-class_a_safety_stock.png
+    02-visualizations/08-class_a_safety_stock.png
 """
 
 import json
 import math
+from decimal import Decimal
 import importlib
 from pathlib import Path
 
@@ -928,7 +930,7 @@ def _write_class(ws, policy: pd.DataFrame) -> None:
 
 def _write_notes(ws, summary: pd.Series, chosen_ss: int, candidate_ss: int, candidate_fill: float) -> None:
     paragraphs = [
-        "Notes for the workbook. The interview write-up is 01-reports/03-construct.md. This sheet is the Solver setup and the definitions the sheet uses.",
+        "Notes for the workbook. The construct report is 01-reports/03-construct.md. This sheet is the Solver setup and the definitions the sheet uses.",
         "Excel Solver was not executed. No Solver binary is installed in the environment that built this file. The safety stock values were computed by enumerating integers in 02-construct_policy.py. Writing those values into B8 and into the Class_A safety_stock column is the record of that search. It is not a claim that Excel's Solver dialog produced them.",
         "Example_FOODS_3_090 is the model. SafetyStock (B8) is the only decision. AvgOnHand (B11) is the objective, and it is a formula of the 28-day simulation below it. FillRate (B14) is units short divided by units demanded. The constraint is FillRate < 0.05. OrderQty (B7) is ROUNDUP of mean daily lgbm times 7, at least 1. A Solver run must not change OrderQty, the lead time, the lgbm column, or the actual column.",
         "How to set Excel Solver on the example sheet: Data > Solver. Set Objective: AvgOnHand, To: Min, By Changing: SafetyStock. Constraints: SafetyStock >= 0, SafetyStock integer, and FillRate under the cap. The Solver dialog offers <= and not a strict <. The cap in the plan is strict, so either constrain FillRate <= 0.049999 or throw away a solution that lands on exactly 0.05. Make Unconstrained Variables Non-Negative can stay on. Solving method: Evolutionary. GRG Nonlinear is the wrong method: the simulation is a step function of safety stock, and GRG assumes a smooth function it can differentiate. It can stop on a flat step between two integers. Simplex LP does not apply, because lost-sales inventory is not a linear program. Evolutionary is the method that matches an integer search on a non-smooth simulation. Example_search is that integer search already done, for this one item, from 0 through a stockout-proof upper bound.",
@@ -985,7 +987,7 @@ def main() -> None:
     per_a = per.loc[per["item_id"].isin(class_a_ids)].copy()
     blocks_a = block_rows.loc[block_rows["item_id"].isin(class_a_ids)].copy()
 
-    # The analyze-stage class A bias, recomputed so this stage is using that definition.
+    # The analyze-stage class A bias, recomputed so the policy uses that same definition.
     bias_units = float(daily_a["error"].sum())
     actual_units = float(daily_a["actual"].sum())
     bias_share = bias_units / actual_units
@@ -1153,7 +1155,16 @@ def main() -> None:
     summary_path = PROC / "07-policy_summary.csv"
     summary_df.to_csv(summary_path, index=False)
 
-    plot_policy(policy, IMG / "04-class_a_safety_stock.png")
+    # Planner extract that the dashboard reads: the columns a planner loads,
+    # plus units_filled_share, which is one minus fill_rate (fill_rate here is
+    # the unfilled share). Decimal keeps that subtraction exact on the printed value.
+    extract = policy[["item_id", "units_demanded", "order_qty", "safety_stock", "reorder_point", "units_short", "fill_rate"]].copy()
+    extract["units_filled_share"] = [str(Decimal(1) - Decimal(repr(float(v)))) for v in policy["fill_rate"]]
+    for col in ["days_stocked_out", "cycles", "cycles_with_stockout", "avg_on_hand"]:
+        extract[col] = policy[col]
+    extract.to_csv(PROC / "08-class_a_policy.csv", index=False)
+
+    plot_policy(policy, IMG / "08-class_a_safety_stock.png")
     write_workbook(
         policy,
         example_pack["days"],

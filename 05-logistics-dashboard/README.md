@@ -6,18 +6,18 @@ On 96,470 delivered Olist orders, 93.2% arrived on or before the promised date, 
 
 ## Start here
 
-The files are numbered in reading order, from the big picture down to the code.
+The reports are numbered in the order the work was done, and the list below follows those numbers. A reader in a hurry can open the [executive summary](01-reports/05-executive-summary.md) alone, since it stands on its own.
 
 1. This README, which gives the question and the main findings.
-2. The [executive summary](01-reports/05-executive-summary.md), the findings and the recommendation on one page.
-3. The [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/), the result at a glance, with a date range, a band highlight and a state picker to try.
-4. [01-reports/01-plan.md](01-reports/01-plan.md), the definitions of customer, order, seller, distance and on time, and the reasoning behind each.
-5. [01-reports/02-analyze.md](01-reports/02-analyze.md), the analysis and its charts in [02-visualizations/](02-visualizations/), including the zip-code padding and the data checks.
-6. [01-reports/03-construct.md](01-reports/03-construct.md), how the distance bands were frozen and how the weekly extracts and the dashboard were built.
-7. [01-reports/04-execute.md](01-reports/04-execute.md) and the [business report](01-reports/06-business-report.md), the full recommendation, its limits, and why there is no saving.
-8. The SQL in [05-sql/](05-sql/), the metric definitions behind every number.
-9. The code, in the order it runs: [01-analyze_logistics.py](04-src/01-analyze_logistics.py), [02-construct_logistics.py](04-src/02-construct_logistics.py) and [03-build_dashboard.py](04-src/03-build_dashboard.py).
-10. [03-data/README.md](03-data/README.md) for the source and license, and [03-data/02-processed/](03-data/02-processed/) to check a number yourself, for example in [10-distance_bands.csv](03-data/02-processed/10-distance_bands.csv) or [09-weekly_scorecard.csv](03-data/02-processed/09-weekly_scorecard.csv).
+2. [01-reports/01-plan.md](01-reports/01-plan.md), the definitions of customer, order, seller, distance and on time, and the reasoning behind each.
+3. [01-reports/02-analyze.md](01-reports/02-analyze.md), the analysis and its charts, including the zip-code padding and the data checks.
+4. [01-reports/03-construct.md](01-reports/03-construct.md), how the distance bands were frozen and how the weekly extracts and the dashboard were built.
+5. [01-reports/04-execute.md](01-reports/04-execute.md), the recommendation, its limits, and why there is no saving.
+6. [01-reports/05-executive-summary.md](01-reports/05-executive-summary.md), the findings and the recommendation on one page.
+7. [01-reports/06-business-report.md](01-reports/06-business-report.md), the full write-up.
+8. [02-visualizations/](02-visualizations/README.md), the weekly dashboard (file 01) and every chart in one place, together with the [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/), which has a date range, a band highlight and a state picker.
+9. [03-data/README.md](03-data/README.md) for the source and license, and [03-data/02-processed/](03-data/02-processed/) to check a number yourself, for example in [10-distance_bands.csv](03-data/02-processed/10-distance_bands.csv) or [09-weekly_scorecard.csv](03-data/02-processed/09-weekly_scorecard.csv).
+10. The code, in the order it runs: [01-analyze_logistics.py](04-src/01-analyze_logistics.py), [02-construct_logistics.py](04-src/02-construct_logistics.py), [03-build_dashboard.py](04-src/03-build_dashboard.py) and [05-make_charts.py](04-src/05-make_charts.py), with the metric definitions in [05-sql/](05-sql/).
 
 ## Executive summary
 
@@ -53,7 +53,7 @@ Median purchase-to-door time on 96,470 delivered orders is 10.2 days, and the ga
 
 Coverage is the first of the three conversations. Paraná is seller-heavy, with 5.1% of people and 11.3% of sellers, and Alagoas, Tocantins, Amapá and Roraima have customers and no seller at all.
 
-The impact is not a money figure, and it is not a forecast. In this extract, the median purchase-to-door time is 11.5 days longer in the 1,000 km or more band than under 50 km, 16.4 against 4.9; median transit is 11.2 days longer, while handling differs by only 0.2 days. Those are differences between medians, neither days saved nor reais saved.
+Granted, the gaps between the bands are large. However, the impact is not a money figure, and it is not a forecast. In this extract, the median purchase-to-door time is 11.5 days longer in the 1,000 km or more band than under 50 km, 16.4 against 4.9; median transit is 11.2 days longer, while handling differs by only 0.2 days. Those are differences between medians, neither days saved nor reais saved.
 
 ## Dashboard
 
@@ -74,12 +74,13 @@ SQL in SQLite, with the definitions in `05-sql/`, and Python with pandas. The da
 │   ├── README.md        source, license, download date and file list
 │   ├── 01-raw/          Olist download (git-ignored)
 │   └── 02-processed/    output tables, numbered in the order the scripts write them
-├── 04-src/              01-analyze_logistics.py, 02-construct_logistics.py, 03-build_dashboard.py, 04-dashboard-assets/
+├── 04-src/              01-analyze_logistics.py, 02-construct_logistics.py, 03-build_dashboard.py, 04-dashboard-assets/, 05-make_charts.py
 └── 05-sql/              01-kpi_definitions.sql, 02-kpi_analyze.sql, 03-kpi_construct.sql
 ```
 
 ## How to reproduce
 
 1. Download the raw data into `03-data/01-raw/`, following `03-data/README.md`.
-2. From `05-logistics-dashboard/`, run `python3 04-src/01-analyze_logistics.py` and then `python3 04-src/02-construct_logistics.py`, which also rebuilds the dashboard. The KPI definitions are the SQL in `05-sql/`.
-3. Processed outputs land in `03-data/02-processed/`, charts and the dashboard in `02-visualizations/`, and the write-ups in `01-reports/`.
+2. From `05-logistics-dashboard/`, run `python3 04-src/01-analyze_logistics.py` and then `python3 04-src/02-construct_logistics.py`, which also rebuilds the dashboard, and then `python3 04-src/05-make_charts.py` for the weekly and band charts. The KPI definitions are the SQL in `05-sql/`.
+3. From the repository root, run `python3 01-visualizations/06-sync_visualizations.py` to refresh the gallery mirror and the GitHub Pages copy.
+4. Processed outputs land in `03-data/02-processed/`, charts and the dashboard in `02-visualizations/`, and the write-ups in `01-reports/`.

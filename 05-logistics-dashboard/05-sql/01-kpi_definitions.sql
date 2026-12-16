@@ -1,5 +1,5 @@
--- Plan definitions for the Olist logistics dashboard. In the Plan stage this file
--- runs against no data; Analyze executes these rules and records the row counts.
+-- Plan definitions for the Olist logistics dashboard. This file runs against
+-- no data; 05-sql/02-kpi_analyze.sql executes these rules and records the row counts.
 -- The comments use -- rather than #, and the reasoning lives in them.
 
 -- Geolocation has many points per zip prefix (about 1,000,163 rows in the file).
@@ -66,7 +66,7 @@
 -- One row per week of order_purchase_timestamp (the Monday of that week),
 -- plus the distance-band cut and the state cut.
 --
--- Bands frozen in Construct. Right-open. The last band includes the tail.
+-- The frozen bands. Right-open. The last band includes the tail.
 -- 50 km belongs to 50-200, not to 0-50.
 --   0-50 km
 --   50-200 km

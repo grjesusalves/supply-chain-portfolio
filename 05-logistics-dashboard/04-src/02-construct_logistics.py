@@ -9,12 +9,12 @@ The script imports the Analyze module and runs 05-sql/02-kpi_analyze.sql first,
 so the centroid and the haversine stay in that file and no second version is
 defined here.
 
-What this stage freezes:
+What the script freezes:
     The five distance bands Analyze proposed, right-open, with the last band
     holding the tail: 0 to 50, 50 to 200, 200 to 500, 500 to 1000 and 1000+ km.
     They are never retuned after the chart is drawn.
 
-What this stage writes:
+What the script writes:
     03-data/02-processed/09-weekly_scorecard.csv
     03-data/02-processed/10-distance_bands.csv
     03-data/02-processed/11-state_coverage.csv

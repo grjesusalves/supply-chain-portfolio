@@ -1,12 +1,12 @@
 # Analyze: logistics network and executive dashboard (Olist)
 
-PACE stage: **Analyze**. Of 110,189 delivered items, 70,328 cross a state line, and that single count already says more about this network than any map would; this page checks the grain, builds distance, and sets delivery time and freight beside that distance. It neither builds the dashboard, nor freezes the distance bands, nor writes a recommendation.
+Of 110,189 delivered items, 70,328 cross a state line, and that single count already says more about this network than any map would; this page checks the grain, builds distance, and sets delivery time and freight beside that distance. It neither builds the dashboard, nor freezes the distance bands, nor writes a recommendation.
 
 Every figure comes from `04-src/01-analyze_logistics.py`, run on the local raw files rather than a fresh download; the joins and the KPI filters are the SQL in `05-sql/02-kpi_analyze.sql`, the aggregate tables sit in `03-data/02-processed/`, and the charts in `02-visualizations/`. The raw CSVs stay git-ignored. Purchase timestamps in the file carry no timezone, so they are reported as stored, and the currency is Brazilian reais throughout, with nothing converted.
 
 ## What was checked
 
-The plan's ten checks come first, and the relationships those checks justify follow; no dashboard is built here.
+The ten checks below come first, and the relationships those checks justify follow; no dashboard is built here.
 
 1. Row counts against `03-data/README.md`, from the nine CSVs.
 2. People against orders against sellers, and the share of orders with more than one seller.
@@ -138,7 +138,7 @@ On the delivered-item population, the same rule drops the distance, not the item
 | Missing the seller centroid | 250 (8 distinct prefixes) |
 | Missing both | 1 |
 
-538 items lose their distance, since one item misses on both sides. **478** delivered orders have no item distance, and **4** have a distance on some items but not all; the 478 stay in the purchase-to-door median and the on-time rate, but they are placed in no distance band.
+538 items lose their distance, since one item misses on both sides. **478** delivered orders have no item distance, and **4** have a distance on some items but not all; the 478 stay in the purchase-to-door median and the on-time rate, but they are placed in no distance band. Missing stays missing, and no distance is invented.
 
 ## 6. The join does not multiply items
 
@@ -153,7 +153,7 @@ Had the customer side been joined to the raw points instead of the centroid, the
 
 ## 7. Coordinates outside Brazil
 
-The box from the plan spans latitude -34 to 6 and longitude -74 to -32, a point on the boundary counts as inside, and this stage counts without **dropping**.
+The box from the plan spans latitude -34 to 6 and longitude -74 to -32, a point on the boundary counts as inside, and the analysis counts without **dropping**.
 
 | Check | Count |
 |---|---:|
@@ -166,7 +166,7 @@ The box from the plan spans latitude -34 to 6 and longitude -74 to -32, a point 
 
 The ten outside centroids are listed in `03-data/02-processed/02-centroids_outside_brazil.csv`; their mean latitudes run from -0.48 to 42.18, and one mean longitude is 121.11. A mean can also hide a bad point, since ten prefixes have an outside point yet a centroid that still lands inside Brazil, the other points pulling the average back. Those were not removed either.
 
-A second warning, again not a drop: **313** prefixes span more than one degree of latitude or longitude (15,937 points), and **2,544** delivered items use one of them as the customer or seller prefix. Plan locked the mean. A median coordinate would resist a stray point; however, this stage does not switch rules.
+A second warning, again not a drop: **313** prefixes span more than one degree of latitude or longitude (15,937 points), and **2,544** delivered items use one of them as the customer or seller prefix. Plan locked the mean. A median coordinate would resist a stray point; however, the analysis does not switch rules.
 
 **7** item distances reach 3,500 km or more, **4** reach 4,000 km and **1** reaches 6,000 km, with a maximum of **8,678 km**. They stay in the 1,000+ band, whose median is 1,664 km, so these few points do not set the median.
 
@@ -347,7 +347,7 @@ Four states have customers and no seller.
 | AP | 67 | 68 | 0 |
 | RR | 45 | 46 | 0 |
 
-Together they hold 786 people and 807 orders. All 27 customer states and all 23 seller states are in `03-data/02-processed/04-state_summary.csv`, and the chart shows the top 10 because that is where the mismatch is large enough to see. This is a coverage picture, not a site-selection model. A centroid is not a warehouse.
+Together they hold 786 people and 807 orders. All 27 customer states and all 23 seller states are in `03-data/02-processed/04-state_summary.csv`, and the chart shows the top 10 because that is where the mismatch is large enough to see. This is a coverage picture, not a site-selection model.
 
 ## What is not claimed
 

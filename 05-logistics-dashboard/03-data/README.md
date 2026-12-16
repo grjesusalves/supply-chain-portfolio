@@ -22,4 +22,4 @@ The files go in `03-data/01-raw/`, which is git-ignored.
 | `olist_sellers_dataset.csv` | 0.2 MB | 3,095 | 4 | utf-8 |
 | `product_category_name_translation.csv` | 2.6 KB | 71 | 2 | utf-8 |
 
-The total CSV size is 125.1 MB. Everything the scripts write goes to [02-processed/](02-processed/), numbered in the order the scripts write it.
+The total CSV size is 125.1 MB. Everything the scripts write goes to [02-processed/](02-processed/). The file numbers follow the order in which the scripts write the files: `01-analyze_logistics.py` writes 01 to 08 and `02-construct_logistics.py` writes 09 to 11, so a lower number was always written first.

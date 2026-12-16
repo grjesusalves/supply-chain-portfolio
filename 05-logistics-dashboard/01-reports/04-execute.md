@@ -1,10 +1,10 @@
 # Execute: logistics network and executive dashboard (Olist)
 
-PACE stage: **Execute**. The longest distance band is 89.6% on time with a median wait of 16.4 days, and that pairing is the heart of what a logistics lead needs to hear. This is the page I would walk through with one; it neither recomputes a median, nor moves a distance band, nor attaches a reais figure to a recommendation, because the counts come from Analyze and the page from Construct, and both are used as published.
+The longest distance band is 89.6% on time with a median wait of 16.4 days, and that pairing is the heart of what a logistics lead needs to hear. This page neither recomputes a median, nor moves a distance band, nor attaches a reais figure to a recommendation, because the counts come from Analyze and the page from Construct, and both are used as published. Nothing here is new arithmetic.
 
 ## What we deliver
 
-A weekly reader receives three things, all of them in this repository. First, the weekly page, already published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, whose repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). Second, the recommendation below, in which coverage, transit and the promise are three conversations, and freight a fourth that does not end in a price change. Third, the SQL that defines every number the page uses: `05-sql/01-kpi_definitions.sql`, `05-sql/02-kpi_analyze.sql` and `05-sql/03-kpi_construct.sql`.
+Three deliverables, all of them in this repository, reach the weekly reader. First, the weekly page, already published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, whose repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). Second, the recommendation below, in which coverage, transit and the promise are three conversations, and freight a fourth that does not end in a price change. Third, the SQL that defines every number the page uses: `05-sql/01-kpi_definitions.sql`, `05-sql/02-kpi_analyze.sql` and `05-sql/03-kpi_construct.sql`.
 
 ## Question
 
@@ -36,21 +36,21 @@ Run four checks off the weekly page, and turn none of them into a savings target
 
 ![Transit rises across the bands. Handling does not.](../02-visualizations/03-median_days_by_distance_band.png)
 
-**The promise.** Report median purchase-to-door days and median transit days next to the on-time rate, every week. **93.2%** on time, and about **89.6%** in the longest band, can sit on top of a **16.4-day** wait, so the network should never be managed to the rate alone. The estimate is already looser where the haul is longer, although this file does not say how it was built.
+**The promise.** Report median purchase-to-door days and median transit days next to the on-time rate, every week. **93.2%** on time, and about **89.6%** in the longest band, can sit on top of a **16.4-day** wait, so the network should never be managed to the rate alone. The estimate is already looser where the haul is longer.
 
 ![The wait more than triples across the bands; the on-time rate slips only a few points](../02-visualizations/08-band_on_time_vs_median_days.png)
 
-**Freight.** Read median freight per item next to the band, and do not reprice from that slope. The medians rise from **R$9.06** to **R$25.38**, yet freight per kilogram dips in the 50 to 200 km band before rising, and the median item there is heavier. That is consistent with a weight mix, not a cause. A finance partner looking for a saving will not find one here, because none is estimated.
+**Freight.** Read median freight per item next to the band, and do not reprice from that slope. The medians rise from **R$9.06** to **R$25.38**, yet freight per kilogram dips in the 50 to 200 km band before rising, the weight-mix pattern [Analyze](02-analyze.md) describes. A finance partner looking for a saving will not find one here, because none is estimated.
 
 ![Freight per item rises. Freight per kilogram dips, then rises.](../02-visualizations/04-median_freight_by_distance_band.png)
 
 ## What we deliberately did not do
 
-There is no warehouse and no routing solver, since uneven coverage is a fact about these states rather than a site recommendation. The five cuts stayed frozen, and no new distance was built. Nor is there a review score or a live feed; the page holds the seven items Construct already published.
+There is no warehouse and no routing solver, since uneven coverage is a fact about these states rather than a site recommendation. The five cuts stayed frozen, and no new distance was built. Nor is there a review score; the page holds the seven items Construct already published.
 
 ## Where the dashboard is
 
-Tooltips, the weekly date range, band highlighting and the state picker change only the view, because the KPI cards stay full-period.
+The weekly page is published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, and its repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). Tooltips, the weekly date range, band highlighting and the state picker change only the view, because the KPI cards stay full-period.
 
 The extracts behind the page are `03-data/02-processed/09-weekly_scorecard.csv`, `03-data/02-processed/10-distance_bands.csv` and `03-data/02-processed/11-state_coverage.csv`, and `04-src/05-make_charts.py` draws the weekly and band charts from the same files.
 

@@ -19,7 +19,7 @@ Why a centroid:
     longitude are taken per prefix before any join; joining the raw points
     would multiply items. The mean is the rule Plan locked. Missing prefixes
     stay missing rather than receiving a state average, because a filled
-    distance would invent the very pattern this stage measures.
+    distance would invent the very pattern this project measures.
 
 Why the grain:
     Freight and the seller live on the order item, so freight versus distance
@@ -121,7 +121,7 @@ LOAD = {
     ),
 }
 
-# Frozen in Construct. Right-open except the last, which holds the tail.
+# The frozen bands. Right-open except the last, which holds the tail.
 # 50 km is in 50-200. Do not edit these cuts to make a chart smoother.
 # 05-sql/01-kpi_definitions.sql and 05-sql/03-kpi_construct.sql record the same cuts.
 BANDS = ["0-50", "50-200", "200-500", "500-1000", "1000+"]
@@ -420,10 +420,6 @@ def write_charts(days, freight, state, distances, summary):
     fig.savefig(IMG / "02-item_distance_distribution.png", dpi=140)
     plt.close(fig)
     return {"days_title": title}
-
-    return {
-        "days_title": title if False else None,
-    }
 
 
 def main():

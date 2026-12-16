@@ -772,7 +772,7 @@ def coverage_svg(states, no_seller):
 
     Shares come straight from people_share and seller_share. They are not
     recomputed from customer_people, whose rows sum to 96,136 (39 people
-    appear in two states); the distinct-people denominator is 96,096.
+    appear in more than one state, 38 in two and 1 in three); the distinct-people denominator is 96,096.
 
     Each state is one <g> drawn around y = 0 and moved into place with a CSS
     transform. The page script re-sorts by changing only that transform, so
@@ -1306,7 +1306,7 @@ def page_html(weekly, bands, band_summary, states, summary, m):
       <h4>Method notes</h4>
       <ul>
         <li>Medians use the two-central-value rule and are computed on orders or items, never averaged across weeks.</li>
-        <li>Customer shares use the distinct-people denominator (96,096); state rows sum to 96,136 because 39 people appear in two states.</li>
+        <li>Customer shares use the distinct-people denominator (96,096); state rows sum to 96,136 because 39 people appear in more than one state, 38 in two and 1 in three.</li>
         <li>Week, band and state are different grains and are shown in separate exhibits; they are not joined.</li>
         <li>Review scores are out of scope for this page.</li>
         <li>Filters, ranges, sorting and highlights only change the view. They do not change any definition, population or full-period figure; a selected range shows sums and ratios of weekly counts, never a median of weekly medians.</li>

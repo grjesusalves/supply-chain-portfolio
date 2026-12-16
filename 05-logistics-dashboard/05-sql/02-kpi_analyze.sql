@@ -27,7 +27,7 @@
 -- of the medians.
 --
 -- Distance is haversine kilometers with an earth radius of 6371, great-circle
--- rather than road. The bands below are the cuts Construct freezes, right-open,
+-- rather than road. The bands below are the frozen cuts, right-open,
 -- so that 50 km belongs to 50 to 200 and not to 0 to 50, and 1000+ includes the
 -- extreme tail, none of which is dropped here. See 05-sql/01-kpi_definitions.sql
 -- and 05-sql/03-kpi_construct.sql.

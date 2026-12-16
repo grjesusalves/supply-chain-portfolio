@@ -1,6 +1,6 @@
 # Business report: where customers sit, and what distance shows up as
 
-São Paulo hosts 59.7% of Olist's sellers but only 41.9% of its customers, and almost two thirds of delivered items cross a state line before they reach a door. This report, written for a logistics lead, a fulfillment lead and a finance partner, follows that imbalance into delivery days and freight. The two-minute page is [04-execute.md](04-execute.md), and the one-page decision is [05-executive-summary.md](05-executive-summary.md). Nothing here is a saving, and nothing here is in dollars.
+São Paulo hosts 59.7% of Olist's sellers but only 41.9% of its customers, and almost two thirds of delivered items cross a state line before they reach a door. That imbalance runs into delivery days and into freight, and a logistics lead, a fulfillment lead and a finance partner each own a piece of it. The two-minute page is [04-execute.md](04-execute.md), and the one-page decision is [05-executive-summary.md](05-executive-summary.md). Nothing here is a saving, and nothing here is in dollars.
 
 ## Question
 
@@ -10,7 +10,11 @@ The person who can act on the answer differs for each part. Coverage is a logist
 
 ## What we looked at
 
-Purchases in the file run from **4 Sep 2016** to **17 Oct 2018**, and the completed deliveries used below were purchased from **15 Sep 2016** to **29 Aug 2018**. The file counts **96,096** customer people, **99,441** orders and **3,095** sellers; delivery time and freight rely on **96,470** delivered orders and **110,189** items. The definitions of distance, the five bands, on time and the farthest-seller rule are set in the [plan](01-plan.md) and measured in [Analyze](02-analyze.md).
+Purchases in the file run from **4 Sep 2016** to **17 Oct 2018**, and the completed deliveries used below were purchased from **15 Sep 2016** to **29 Aug 2018**. The file counts **96,096** customer people, **99,441** orders and **3,095** sellers; delivery time and freight rely on **96,470** delivered orders and **110,189** items. The file is a historical extract, not a live feed.
+
+A few definitions carry the rest of the page. An order is one `order_id`, and its delivery clock runs on the order, while freight and the seller sit on each item. Purchase-to-door runs from purchase to the customer's door, handling from approval to the carrier handoff, and transit from the handoff to the door. On time means delivered on or before Olist's estimated delivery date. Distance is the straight-line (haversine) kilometers between the customer's and the seller's zip-prefix centroids, not road distance; an order with more than one seller, which is true of **1,275** delivered orders, takes its farthest seller for delivery time, while each item keeps its own distance for freight. The **538** items and **478** orders with no distance stay in the totals and out of the five bands. The full rules sit in the [plan](01-plan.md) and are measured in [Analyze](02-analyze.md).
+
+None of what follows is a causal claim. The extract shows what moves together, not what moves what.
 
 ## What we found
 
@@ -80,7 +84,7 @@ Freight per kilogram is the check on weight, and its median across items with a 
 
 ## What we recommend
 
-Use the weekly page as four checks, and stop wherever a check would require a number this file does not have.
+Granted, a 93.2% on-time rate and a freight curve that climbs with distance both invite a quick fix: celebrate the first, reprice the second. However, the rate hides a 16.4-day wait, and the curve hides the weight of what is shipped. Use the weekly page as four checks instead, and stop wherever a check would require a number this file does not have.
 
 **Coverage.** Read customers by state beside sellers by state. São Paulo is seller-heavy, Rio de Janeiro has a larger share of people than of sellers, Paraná has a larger share of sellers than of people, and four states have no seller at all, while **63.8%** of delivered items cross a state. That belongs in a coverage conversation, not in a site-selection model.
 

@@ -167,7 +167,9 @@ The weight patterns come from the same table.
 
 They add up to 7,030, and the 1,322 non-constant weight shipments are 1,234, 65 and 23. The 23 are the case the freight gate would have missed on its own: freight is the constant phrase `Freight Included in Commodity Cost`, while weight is not constant.
 
-The chart `02-visualizations/02-freight_text_patterns_by_shipment.png` draws constant freight strings in blue and the 1,299 shipments whose freight strings disagree in red. It shows shipment counts of text, not a freight rate.
+![Freight strings agree on most notes and disagree on 1,299](../02-visualizations/02-freight_text_patterns_by_shipment.png)
+
+The chart draws constant freight strings in blue and the 1,299 shipments whose freight strings disagree in red. It shows shipment counts of text, not a freight rate.
 
 ### Four shipments, so that the strings are visible
 
@@ -250,7 +252,9 @@ Freight, on every line, over a denominator of 10,324:
 | included_in_price | `Freight Included in Commodity Cost` | 1,442 | 14.0% |
 | invoiced_separately | `Invoiced Separately` | 239 | 2.3% |
 
-The counts add up to 10,324, and the shares are those counts over 10,324 (`26-freight_class_counts.csv`). The chart `02-visualizations/03-freight_class_by_line.png` counts lines, and its title states that it is not a cost rate.
+The counts add up to 10,324, and the shares are those counts over 10,324 (`26-freight_class_counts.csv`). The chart below counts lines, and its title states that it is not a cost rate.
+
+![Freight text class on every line, not a cost rate](../02-visualizations/03-freight_class_by_line.png)
 
 Weight, on every line, over the same denominator:
 
@@ -524,7 +528,9 @@ The shipments add up to 7,030 and the weighed shipments to 6,174; the included s
 
 Air's median is the high one. Air charter's median sits above truck and ocean and far below its own mean, and ocean has the low median. Blank sits between air and air charter on the median, and it is not interpreted as a mode.
 
-The chart `02-visualizations/04-freight_per_kg_by_mode.png` shows median freight per kilogram by shipment mode, on the weighed set alone, with a title naming the weighed set and the Yes-line rule. The bar labels give the medians, rounded for the axis, and the weighed counts; blank appears so that the weighed set is complete.
+The chart below shows median freight per kilogram by shipment mode, on the weighed set alone, with a title naming the weighed set and the Yes-line rule. The bar labels give the medians, rounded for the axis, and the weighed counts; blank appears so that the weighed set is complete.
+
+![Median freight per kilogram by shipment mode, weighed set](../02-visualizations/04-freight_per_kg_by_mode.png)
 
 The freight-to-value count is not the weighed count. Air's freight-to-value count is 4,104: the 4,096 weighed shipments, minus 11 weighed air shipments with a non-positive value sum, plus the 18 weight-text shipments and the 1 zero-weight shipment, all of which have numeric freight and a positive value sum. The twelfth non-positive priced shipment is on Truck.
 
@@ -543,6 +549,10 @@ The freight-to-value count is not the weighed count. Air's freight-to-value coun
 | Weight 500 to 5,000 kg | 2,856 | 7.31 | 1.53 | 3.09 | 5.71 | 9.84 | 15.20 | 18.55 | 86.12 |
 
 Air charter is the lesson of mean against median within a single mode. Half of its 423 shipments sit at or below about 4.32 USD per kilogram, yet its 95th percentile is about 199.22, and its maximum is the 4 kg charter. Inside the 500 to 5,000 kg band, by contrast, the mean (about 7.31) and the median (about 5.71) are close, and the maximum is about 86.1 rather than 31,088. The gap therefore stems from the light tail and a few extreme bills, not from a second typical rate.
+
+![The median is the typical shipment; the mean is the tail](../02-visualizations/06-median_vs_mean_by_mode.png)
+
+The chart sets each named mode's median beside its mean, and air charter shows the widest gap, a median of about 4.32 against a mean of about 162.33.
 
 Freight-to-value, on 6,186 priced shipments with a positive value sum, has the same shape: about 0.016 at the 10th percentile, 0.036 at the 25th, 0.088 at the median, 0.20 at the 75th, 0.66 at the 90th, 1.38 at the 95th, and a maximum of 134,494. The median is the figure; the mean is the right tail.
 
@@ -585,6 +595,10 @@ The band holds **2,856** shipments (`12-kpi_by_mode_weight_band.csv`). Its popul
 The reference median for a vendor or a country is therefore the air median inside the band: about **7.09**, on **1,971** shipments.
 
 Country and vendor medians inside all Air shipments are in `08-kpi_by_country_within_top_mode.csv` and `09-kpi_by_vendor_within_top_mode.csv`; the same medians inside Air and the weight band are in `10-kpi_by_country_within_top_mode_weight_band.csv` and `11-kpi_by_vendor_within_top_mode_weight_band.csv`; and `14-kpi_control_survival.csv` places the three medians on one row for every vendor and country with at least 20 weighed shipments on the whole file.
+
+Before the weight band is applied, the twelve air vendors with at least 50 weighed air shipments rank as follows, with Orgenics at the top.
+
+![Air vendors with at least 50 weighed air shipments](../02-visualizations/07-air_vendor_medians.png)
 
 A high uncontrolled median **does not survive** unless at least 20 weighed shipments sit inside Air and the band. Once that count is met, 'above the reference' means the controlled median is higher than that of the typical air shipment of similar weight. It is still not a savings figure.
 

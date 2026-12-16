@@ -32,6 +32,8 @@ The dollar difference is the sum of weight times the air rate minus that truck m
 | Dollar difference, USD | $25.8 million |
 | 25 percent of that difference, USD | $6.45 million |
 
+![A what-if upper bound, not a booked saving](../02-visualizations/08-what_if_upper_bound.png)
+
 The 25% share is not a selected subset of notes, and the plan named no share. Both figures are upper bounds.
 
 Several groups are excluded from the sum, and none is treated as a zero: the 593 included in price, the 239 invoiced separately, the 23 non-numeric weights and `ASN-22365`, whose weight is 0. Blank mode is not in it, although **79** weighed blank notes sit at or above the cutoff; charter is not moved, although **301** weighed charters sit at or above it; and ocean is not the counterfactual, with **250** weighed ocean notes at or above the cutoff and most ocean model rows on DDP.

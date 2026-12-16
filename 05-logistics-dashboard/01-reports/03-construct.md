@@ -51,6 +51,12 @@ The week starts on Monday. SQLite's day of week is 0 on Sunday, so days since Mo
 
 101 weeks have at least one purchase. Eleven Mondays between the first and the last have none; they are not rows, and on the chart they appear as gaps, not zeros. Ten of the 101 weeks have purchases but no delivered order, and those weeks keep an order count while their days, on-time rate, freight and cross-state share stay blank.
 
+![Weekly orders purchased; Mondays with no purchase are gaps](../02-visualizations/06-weekly_orders.png)
+
+![Weekly median days and on-time rate](../02-visualizations/07-weekly_days_and_on_time.png)
+
+The weekly charts leave blank every week with fewer than 100 delivered orders, because a median of a handful of orders is noise rather than a week's service; the weekly extract itself keeps them.
+
 Medians use the same two-central-row rule as Analyze. A weekly median is never averaged across weeks to produce the extract median; the extract median is computed on the orders, and the page titles use that number.
 
 Negative transit, on 23 orders, is excluded from the transit median only, and those orders stay in the purchase-to-door median, the delivered order count and the on-time rate. The weekly transit denominator therefore sums to 96,446, which is 96,470 minus 1 order with no carrier timestamp and minus those 23.
@@ -68,6 +74,8 @@ Analyze proposed five cuts from the distance distribution, and they are frozen h
 | 1,000 km or more | 15,401 | 16.4 | 13.2 | 17,251 | R$25.38 |
 
 The order counts sum to 95,992, every delivered order with a distance; the other 478 delivered orders stay in the weekly time metrics and out of this table. The item counts sum to 109,651, every delivered item with a distance, and the other 538 items stay in the weekly freight total, inside the R$2,202,835.80 rather than in a second total.
+
+![The wait more than triples across the bands; the on-time rate slips only a few points](../02-visualizations/08-band_on_time_vs_median_days.png)
 
 The order columns follow the farthest seller, while the freight column follows the item, so an order can have items in different bands. That is the plan, and the SQL groups by Analyze's `order_band` and `item_band` rather than cutting the kilometers again. The same medians, at full precision, match `res_med_p2d_band`, `res_med_transit_band` and `res_med_freight_band`; the page rounds days to one decimal and freight to cents, while the CSV keeps the full value.
 

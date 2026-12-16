@@ -36,6 +36,8 @@ Customers are in **27** states, sellers in **23**.
 
 Four states, Alagoas, Tocantins, Amapá and Roraima, have customers and no seller, and together they account for **786** people and **807** orders, from Alagoas with 401 people and 413 orders down to Roraima with 45 and 46. The gap is real. It is simply not where most of the volume sits.
 
+![Seller share does not follow customer share](../02-visualizations/05-customers_vs_sellers_by_state.png)
+
 **70,328 of 110,189** delivered items, or **63.8%**, go to a customer in a different state from the seller. Short hauls stay mostly inside one state, while the 1,000 km or more band is entirely cross-state in this extract. This is a coverage picture, not a recommendation to open a building.
 
 ### The extra days are in transit
@@ -58,11 +60,15 @@ The bands hold the 95,992 delivered orders that have a distance; the other **478
 
 Handling does not move, staying between **1.7 and 1.9 days**, whereas transit climbs from **2.0 days** under 50 km to **13.2 days** at 1,000 km or more. The shortest and longest bands therefore differ by **11.5 days** of purchase-to-door, by **11.2 days** of transit and by only **0.2 days** of handling. That is a difference in this extract, not days the business would get back.
 
+![Transit rises across the bands. Handling does not.](../02-visualizations/03-median_days_by_distance_band.png)
+
 ### On time is not the same as fast
 
 **89,936 of 96,470** delivered orders, or **93.2%**, meet the promised calendar date, which leaves **6,534** orders, or **6.8%**, late.
 
 The longest band is still about **89.6%** on time, 13,792 of 15,401 orders, yet its median customer waits **16.4 days**; the shortest band is **95.6%** on time with a wait of **4.9 days**. The promise moves with the haul. A weekly review that shows only the rate will call both of those weeks a success.
+
+![The wait more than triples across the bands; the on-time rate slips only a few points](../02-visualizations/08-band_on_time_vs_median_days.png)
 
 ### Freight per item rises, but that is not a price list
 
@@ -80,6 +86,8 @@ Median freight per item is higher in every longer band, and the medians at the t
 
 Freight per kilogram is the check on weight, and its median across items with a positive weight is **R$22.22**. Within the bands, it falls from **R$18.33** to **R$17.27** in the 50 to 200 km band, where the median item is heavier, at **610 g** against **500 g**, and only then rises; past that band, both item freight and per-kilogram freight are higher. That pattern is consistent with a weight mix, and it is neither a rate card nor a cause. The **538** items with no distance sit inside the total and outside the band table, so their freight is not a second total.
 
+![Freight per item rises. Freight per kilogram dips, then rises.](../02-visualizations/04-median_freight_by_distance_band.png)
+
 ## What we recommend
 
 Use the weekly page as four checks, and stop wherever a check would require a number this file does not have.
@@ -89,6 +97,10 @@ Use the weekly page as four checks, and stop wherever a check would require a nu
 **Where the days sit.** If a destination is slow, look at transit, and open no seller-handling program for a pattern absent from a handling column that is flat at **1.7 to 1.9 days**. The **11.5-day** and **11.2-day** gaps are differences of medians in this extract, not a target for days saved.
 
 **The promise.** Put median purchase-to-door days and median transit days on the same page as the on-time rate. **93.2%** on time, and about **89.6%** in the longest band, still leaves a **16.4-day** median wait, so the rate alone is no way to manage the network.
+
+![Weekly median days and on-time rate](../02-visualizations/07-weekly_days_and_on_time.png)
+
+Week to week, the on-time rate swings far more than the full-period 93.2% suggests, which is one more reason to read it beside the days.
 
 **Freight.** Show median freight per item by band, but do not reprice from that slope, because weight moves too, and freight per kilogram dips before it rises. Book no saving; none was estimated.
 

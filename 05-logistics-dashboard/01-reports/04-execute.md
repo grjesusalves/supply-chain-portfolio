@@ -44,11 +44,19 @@ Run four checks off the weekly page, and turn none of them into a savings target
 
 **Coverage.** Keep customers by state next to sellers by state. São Paulo holds most of the sellers, Rio de Janeiro has a larger share of people than of sellers, Paraná is the reverse, and four states have customers and no seller at all, while **63.8%** of delivered items already cross a state. A logistics lead uses that picture to discuss coverage; however, this extract does not choose a city for a new building.
 
+![Seller share does not follow customer share](../02-visualizations/05-customers_vs_sellers_by_state.png)
+
 **Transit, not handling.** When the wait is long, look at the haul rather than at seller handling, since handling is flat and the extra days are in transit. The **11.5-day** gap in median purchase-to-door and the **11.2-day** gap in median transit are differences inside this extract, not a promise that moving a seller would give those days back.
+
+![Transit rises across the bands. Handling does not.](../02-visualizations/03-median_days_by_distance_band.png)
 
 **The promise.** Report median purchase-to-door days and median transit days next to the on-time rate, every week. **93.2%** on time, and about **89.6%** in the longest band, can sit on top of a **16.4-day** wait, so the network should never be managed to the rate alone. The estimate is already looser where the haul is longer, although this file does not say how it was built.
 
+![The wait more than triples across the bands; the on-time rate slips only a few points](../02-visualizations/08-band_on_time_vs_median_days.png)
+
 **Freight.** Read median freight per item next to the band, and do not reprice from that slope. The medians rise from **R$9.06** to **R$25.38**, yet freight per kilogram dips in the 50 to 200 km band before rising, and the median item there is heavier. That is consistent with a weight mix, not a cause. A finance partner looking for a saving will not find one here, because none is estimated.
+
+![Freight per item rises. Freight per kilogram dips, then rises.](../02-visualizations/04-median_freight_by_distance_band.png)
 
 ## What we deliberately did not do
 

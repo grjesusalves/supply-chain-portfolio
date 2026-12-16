@@ -8,6 +8,8 @@ The longer page is the [business report](06-business-report.md), and the stage n
 
 The weighed set holds **6,174** shipments, one row per `ASN/DN #`, with freight and weight taken from the single First Line Designation Yes line and weight above zero. The median freight per kilogram is **7.26 USD**, the mean **38.93 USD**, and that mean is the tail: the maximum, about **31,088 USD** per kilogram, belongs to `DN-1683`, an air charter of **4** kg carrying freight of **124,351 USD**, while the 95th percentile of the weighed set is **67.65 USD**.
 
+![The median is the typical shipment; the mean is the tail](../02-visualizations/06-median_vs_mean_by_mode.png)
+
 Freight as a share of line item value, where the value sum is positive, has a median of **8.8%** on **6,186** shipments. Numeric Yes-line freight, counted once, totals **68.8 million USD** on the priced set and **68.7 million USD** on the weighed set; insurance is in neither figure.
 
 Five groups are excluded from the rate, and none is treated as a zero: **593** included in price, **239** invoiced separately, **0** See pointers on the Yes line, **23** with a non-numeric weight and **1** zero-weight note (`ASN-22365`).
@@ -56,6 +58,8 @@ A weighed Air shipment enters the scenario if its Yes-line weight is at or above
 | 25 percent of that difference, USD | $6.45 million |
 
 **187** of the 1,664 heavy air notes already sit at or below the truck median, so they contribute nothing. The 25% figure is a quarter of the dollar gap, not a list of chosen lanes. Both figures assume that those kilograms could have moved at the truck median, and four further assumptions could make the number wrong. First, truck may be infeasible for the lane, the lead time, the cold chain or the commodity. Second, INCO terms can hide freight inside the goods price, and the 593 included-in-price and 239 invoiced-separately shipments are absent from this figure rather than set to zero. Third, `ASN-22365` and blank mode are not in it; charter is not moved, although **301** weighed charters sit at or above 1,054.5 kg; and ocean is not the counterfactual, although **250** weighed ocean notes sit at or above the cutoff. Fourth, the dollars are prices from 2006 to 2015, and the Yes-line rule takes one freight string per note. The 4 kg charter is not in this scenario at all, its weight being far below the cutoff.
+
+![A what-if upper bound, not a booked saving](../02-visualizations/08-what_if_upper_bound.png)
 
 ## Recommendation
 

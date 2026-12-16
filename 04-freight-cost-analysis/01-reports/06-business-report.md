@@ -63,11 +63,15 @@ The weighed medians below were recomputed from `03-data/02-processed/42-shipment
 
 Air is the expensive named mode on the median, and charter's median sits below air's but above truck's and ocean's. That said, this unconditional order is not the regression, because charter's median weight on the model rows is far above air's: air's own median weight is **656** kg, whereas the weighed-set median across all modes is **1,054.5** kg.
 
+![The median is the typical shipment; the mean is the tail](../02-visualizations/06-median_vs_mean_by_mode.png)
+
 Inside a stated band of 500 to 5,000 kg inclusive, air still has the high median, **7.09 USD** on **1,971** shipments. That band is the scorecard's size control, not the savings population defined below.
 
 ## Vendor
 
 Orgenics, Ltd is the vendor whose high median survives both air and the weight band: inside air and 500 to 5,000 kg, it has **390** weighed shipments at a median of **15.12 USD**, against the air-in-band reference of **7.09 USD**.
+
+![Air vendors with at least 50 weighed air shipments](../02-visualizations/07-air_vendor_medians.png)
 
 In the log model, the Orgenics indicator is **0.573**, with an HC1 interval of **0.495** to **0.650**, so exp(coefficient) minus 1 is **0.773**: about 77% higher than other vendors, holding mode, log weight and grouped INCO constant. Yet **599** of its **600** model rows are air, so the indicator is an air comparison plus one ocean shipment. I would tell procurement that the rate stayed high after those controls; I would not quote 77% as a contract reduction.
 
@@ -105,6 +109,8 @@ Dropping weighed rates above **67.65 USD** leaves **5,658** model rows, and char
 
 Ocean is the result most easily misused. With mode and log weight only, ocean against air is **-0.447**, so exp(coefficient) minus 1 is **-0.360**, about 36% lower, with an interval that excludes zero; once INCO is added, the full-model interval includes zero. **193** of the **282** ocean rows in the model are DDP, and a DDP shipment whose Yes line says the freight is inside the commodity price never entered the regression at all. A low ocean median is therefore not a cheap mode to switch onto, nor is it the counterfactual in the scenario below.
 
+![Log freight per kilogram versus Air, full model and the 95th percentile cut](../02-visualizations/05-construct_mode_coefficients.png)
+
 The regression does not say what would happen if a note changed mode; it is a partial association in this extract. Raw-rate OLS is not interpreted (R-squared **0.029**), and a log-dollar model, being mostly weight, was not interpreted either.
 
 ## The savings what-if
@@ -130,6 +136,8 @@ A heavy air note contributes its kilograms times the gap between its rate and **
 | 25 percent of that difference, USD | $6.45 million |
 
 The 25% share is a straight quarter of the full dollar difference, neither the cheapest quartile nor a list of destinations that already have a truck, and it is labeled an upper bound in the same way as the full gap. The full gap assumes that every one of the 1,477 notes could have moved at the truck median; the quarter assumes that a quarter of that gap could have. Neither assumption was tested against a lane, a temperature requirement or a promised date.
+
+![A what-if upper bound, not a booked saving](../02-visualizations/08-what_if_upper_bound.png)
 
 Six groups are absent from the dollar figure. The **593** included-in-price shipments are not free, merely bundled into the commodity price; the **239** invoiced-separately shipments have a bill that is not in the extract and was not set to zero; `ASN-22365`, with zero weight, yields no per-kilogram rate; blank mode is not air, although **79** weighed blank notes sit at or above 1,054.5 kg; air charter is not moved, although **301** weighed charters sit at or above the cutoff; and ocean is not the counterfactual, although **250** weighed ocean notes sit at or above it, because most ocean model rows are DDP.
 

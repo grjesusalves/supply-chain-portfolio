@@ -189,7 +189,9 @@ EXW is higher than `N/A - From RDC` by about 17%, while CIP and DDP are lower, b
 
 The log-weight coefficient is about -0.505, interval -0.521 to -0.489. The rate falls as shipments grow heavier: a 1% difference in weight lines up with about a 0.505% difference in the rate, in the opposite direction. For a doubling, ln(2) times -0.505 gives about -0.350, and exp(-0.350) minus 1 gives a rate about 30% lower at twice the weight, holding mode, INCO and Orgenics constant. That describes this extract; it is not a lever.
 
-The chart `02-visualizations/05-construct_mode_coefficients.png` shows these three mode coefficients, the full model in blue and the 95th percentile cut in red, with zero standing for Air. Its title names log freight per kilogram and the named-mode weighed sample, and states that it is not a dollar saving.
+The chart below shows these three mode coefficients, the full model in blue and the 95th percentile cut in red, with zero standing for Air. Its title names log freight per kilogram and the named-mode weighed sample, and states that it is not a dollar saving.
+
+![Log freight per kilogram versus Air, full model and the 95th percentile cut](../02-visualizations/05-construct_mode_coefficients.png)
 
 ### Orgenics
 

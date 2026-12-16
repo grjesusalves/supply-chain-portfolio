@@ -4,7 +4,7 @@ This project downloaded no new data, so it has no `01-raw/` folder. It rests on 
 
 `../01-demand-forecasting/03-data/02-processed/20-ca3_foods_holdout_predictions.csv`
 
-Its 40,236 rows hold daily unit sales and both forecasts for 1,437 FOODS items at store CA_3 from 2016-04-25 to 2016-05-22, in the columns `item_id`, `day`, `actual`, `baseline` and `lgbm`. Its source and license are those of project 01, described in [../01-demand-forecasting/03-data/README.md](../01-demand-forecasting/03-data/README.md).
+Its 40,236 rows hold daily unit sales and both forecasts for 1,437 FOODS items at store CA_3 from 2016-04-25 to 2016-05-22, in the columns `item_id`, `day`, `actual`, `baseline` and `lgbm`. Its source and license are those of project 01, described in [../01-demand-forecasting/03-data/README.md](../../01-demand-forecasting/03-data/README.md).
 
 Everything this project produces goes to [02-processed/](02-processed/), numbered in the order the scripts write it. The work stays in units from start to finish, because the data carries no unit cost, holding rate or order cost, and inventing them would lend the result a false precision. The 7-day lead time is likewise a labeled assumption, not something read from the data.
 

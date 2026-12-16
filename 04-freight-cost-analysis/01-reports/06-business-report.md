@@ -152,7 +152,7 @@ What would make the number wrong:
 - The Yes-line rule takes one freight string and one weight string without averaging lines. If that rule were wrong, the dollars would move with it.
 - The tail that pulls the mean, `DN-1683` at about **$31,088** per kg, is not in this scenario, since its weight of 4 is below 1,054.5. Restricting to heavy air is what keeps that note out; it does not, however, turn the remaining gap into a forecast.
 
-The inputs are `03-data/02-processed/54-execute_scenario_air_notes.csv` (the 1,664 heavy air notes, with a flag for the 1,477 that enter the sum) and `03-data/02-processed/55-execute_scenario_truck_notes.csv` (the 793 truck notes whose median is the counterfactual). The result rows are in `03-data/02-processed/56-execute_scenario_result.csv`. Python is the source of truth, and no new SQL file was added: `05-sql/02-kpi_freight.sql` already checks the Yes-line rates, and a SQL copy of this scenario would amount to a second estimate.
+The inputs are `03-data/02-processed/54-execute_scenario_air_notes.csv` (the 1,664 heavy air notes, with a flag for the 1,477 that enter the sum) and `03-data/02-processed/55-execute_scenario_truck_notes.csv` (the 793 truck notes whose median is the counterfactual). The result rows are in `03-data/02-processed/56-execute_scenario_result.csv`. Python is the source of truth, and no new SQL file was added: `05-sql/01-kpi_freight.sql` already checks the Yes-line rates, and a SQL copy of this scenario would amount to a second estimate.
 
 ## Caveats
 

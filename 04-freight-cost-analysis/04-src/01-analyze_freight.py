@@ -57,7 +57,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 RAW = PROJECT / "03-data" / "01-raw" / "SCMS_Delivery_History_Dataset.csv"
 PROC = PROJECT / "03-data" / "02-processed"
 IMG = PROJECT / "02-visualizations"
-SQL_PATH = PROJECT / "05-sql" / "02-kpi_freight.sql"
+SQL_PATH = PROJECT / "05-sql" / "01-kpi_freight.sql"
 
 # The plan's expected shape. A different extract is a different question.
 EXPECTED_ROWS = 10_324
@@ -961,7 +961,7 @@ def _sqlite_numeric(expr: str) -> str:
 
 
 def verify_sql(df: pd.DataFrame, patterns: pd.DataFrame, shipments: pd.DataFrame) -> pd.DataFrame:
-    """Run 05-sql/02-kpi_freight.sql on an in-memory copy and require the same counts.
+    """Run 05-sql/01-kpi_freight.sql on an in-memory copy and require the same counts.
 
     The SQL file is what a person would run in SQLite. This check exists so
     the file cannot drift from the Python classification. It does not create
@@ -1094,7 +1094,7 @@ def _close(check: str, got, want, tol: float) -> None:
 
 
 def _check_yes_line_sql(result: pd.DataFrame, shipments: pd.DataFrame) -> None:
-    """The Yes-line rollup in 05-sql/02-kpi_freight.sql matches this run.
+    """The Yes-line rollup in 05-sql/01-kpi_freight.sql matches this run.
 
     Counts are exact. Rates are float, so the tolerance is there for a
     different addition order, not for a different population. A miss

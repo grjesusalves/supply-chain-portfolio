@@ -12,7 +12,7 @@ The reading order runs from the big picture down to the code; each step assumes 
 6. [Construct](01-reports/03-construct.md): the order-level split, the baselines, the models, and why they lost. Chart: [test AUC and AP by model](02-visualizations/04-test_auc_ap_by_model.png).
 7. [Execute](01-reports/04-execute.md): the recommendation, and why it carries neither a threshold nor a dollar figure.
 8. Code: [01-analyze_late_delivery.py](04-src/01-analyze_late_delivery.py), then [02-construct_late_delivery.py](04-src/02-construct_late_delivery.py). The `#` comments show how each number was produced.
-9. [SQL KPI queries](05-sql/02-kpi_late_delivery.sql): the same KPIs, written in SQL.
+9. [SQL KPI queries](05-sql/01-kpi_late_delivery.sql): the same KPIs, written in SQL.
 10. [Processed tables](03-data/02-processed/): open one to check a number yourself, for example [40-mode_scorecard.csv](03-data/02-processed/40-mode_scorecard.csv) or [25-construct_metrics.csv](03-data/02-processed/25-construct_metrics.csv).
 
 > Of 172,765 non-canceled lines, 98,977 arrived late, a late rate of 0.5728996035076549; on-time delivery is 73,788 / 172,765, or 0.4271003964923451.
@@ -53,5 +53,5 @@ Python (pandas, scikit-learn), SQL, and a browser dashboard. Tableau Public is n
 
 ## How to Reproduce
 1. Download the raw data into `03-data/01-raw/` (see `03-data/README.md`).
-2. From the repo root, run `python 03-late-delivery-risk/04-src/01-analyze_late_delivery.py`, then `python 03-late-delivery-risk/04-src/02-construct_late_delivery.py`. The KPI queries in `05-sql/02-kpi_late_delivery.sql` match the Analyze tables.
+2. From the repo root, run `python 03-late-delivery-risk/04-src/01-analyze_late_delivery.py`, then `python 03-late-delivery-risk/04-src/02-construct_late_delivery.py`. The KPI queries in `05-sql/01-kpi_late_delivery.sql` match the Analyze tables.
 3. Processed outputs go to `03-data/02-processed/`; charts to `02-visualizations/`; dashboards to `02-visualizations/`; write-ups to `01-reports/`.

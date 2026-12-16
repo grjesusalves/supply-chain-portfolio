@@ -2,7 +2,7 @@
 
 PACE stage: **Analyze**. This page checks the grain, classifies the freight and weight text, records that the raw-string gate failed, and then computes the scorecard under the Yes-line rule accepted on 2026-09-29. It publishes median freight per kilogram on the weighed set, with the mean beside it, and freight divided by the sum of line-item value. It fits no regression, prices no savings scenario, and builds no dashboard; the regression belongs to Construct, and the savings number to Execute.
 
-The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from one run of `04-src/01-analyze_freight.py` on the local raw file, not a fresh download. Aggregate tables are in `03-data/02-processed/`. The line-level classes, the constancy counts, and the Yes-line rates that SQLite can express are in `05-sql/02-kpi_freight.sql`, and charts are in `02-visualizations/`. The raw CSV stays git-ignored.
+The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from one run of `04-src/01-analyze_freight.py` on the local raw file, not a fresh download. Aggregate tables are in `03-data/02-processed/`. The line-level classes, the constancy counts, and the Yes-line rates that SQLite can express are in `05-sql/01-kpi_freight.sql`, and charts are in `02-visualizations/`. The raw CSV stays git-ignored.
 
 ## How I would say this in an interview
 
@@ -681,7 +681,7 @@ These were descriptive claims the plan allowed this stage to support or reject. 
 
 ## SQL
 
-`05-sql/02-kpi_freight.sql` still opens with the line-level classification and the raw-string gate, and those queries explain why no rate on the raw string appears in the file. The comments now state that the accepted rule is the Yes line, and the second half of the file implements that rollup.
+`05-sql/01-kpi_freight.sql` still opens with the line-level classification and the raw-string gate, and those queries explain why no rate on the raw string appears in the file. The comments now state that the accepted rule is the Yes line, and the second half of the file implements that rollup.
 
 SQLite has no `MEDIAN()` aggregate. The median in the file is the middle value, or the average of the two middle values, ordered by the rate, which is the same rule pandas uses. `CAST` is applied only after the plain-decimal test, and to `Line Item Value`, which is a plain decimal on every row; it is never applied to a See pointer.
 

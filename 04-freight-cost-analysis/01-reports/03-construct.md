@@ -42,7 +42,7 @@ Dropping rates above the weighed-set 95th percentile shrinks the charter-versus-
 | `02-visualizations/42-shipment_weighed.csv` | Weighed set, one row per ASN/DN, for a later Tableau workbook |
 | `02-visualizations/TABLEAU.md` | Sheets and filters. Not a published URL |
 
-No SQL file was added. `05-sql/02-kpi_freight.sql` already defines the Yes-line grouped rates, and Analyze matched them; a SQL regression would be a second, fake estimate. The coefficients at this stage come from statsmodels.
+No SQL file was added. `05-sql/01-kpi_freight.sql` already defines the Yes-line grouped rates, and Analyze matched them; a SQL regression would be a second, fake estimate. The coefficients at this stage come from statsmodels.
 
 statsmodels **0.14.4+dfsg**, pandas **3.0.6**. The covariance for every interval I quote is **HC1**, and the point estimates are OLS. WLS is not used: weighting by kilograms would answer for the typical kilogram and let the heaviest shipments dominate, whereas the scorecard's headline is the typical shipment. The log handles the tail, and HC1 then handles unequal variance across modes. Classical intervals are in the coefficient file; on the headline model, they do not change which intervals contain zero.
 

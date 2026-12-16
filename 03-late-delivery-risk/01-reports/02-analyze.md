@@ -2,7 +2,7 @@
 
 PACE stage: **Analyze**. This page checks the label, states the late rate, and cuts that rate by shipping mode, region, market, category, and department. It fits no classifier, no baseline, and no threshold; those belong to Construct.
 
-The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from `04-src/01-analyze_late_delivery.py`, run on the local raw file rather than a fresh download. Aggregate tables are in `03-data/02-processed/`, and the same population and grouped rates are defined in `05-sql/02-kpi_late_delivery.sql`. Charts are in `02-visualizations/`. The raw CSV stays git-ignored, and no personal-data value is written under `03-data/02-processed/`.
+The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from `04-src/01-analyze_late_delivery.py`, run on the local raw file rather than a fresh download. Aggregate tables are in `03-data/02-processed/`, and the same population and grouped rates are defined in `05-sql/01-kpi_late_delivery.sql`. Charts are in `02-visualizations/`. The raw CSV stays git-ignored, and no personal-data value is written under `03-data/02-processed/`.
 
 ## How I would say this in an interview
 
@@ -269,7 +269,7 @@ Also neither written nor used as features here: Customer City, Customer State, C
 
 ## KPIs
 
-Population: `Delivery Status` ≠ Shipping canceled. Grain: order line. Both are commented on every rate query in `05-sql/02-kpi_late_delivery.sql`. The SQL was run on a SQLite table loaded from the scorecard columns only, with no personal-data columns, and it matched these line counts and late counts for mode, region, market, category, department, and mode × market.
+Population: `Delivery Status` ≠ Shipping canceled. Grain: order line. Both are commented on every rate query in `05-sql/01-kpi_late_delivery.sql`. The SQL was run on a SQLite table loaded from the scorecard columns only, with no personal-data columns, and it matched these line counts and late counts for mode, region, market, category, department, and mode × market.
 
 ### Lead time and schedule slip
 

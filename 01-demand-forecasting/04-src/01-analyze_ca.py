@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Analyze stage: describe California unit sales before any forecast is fit.
 
-This script does not train a model, tune a parameter, or score a forecast.
-It checks the California slice of the M5 files and writes small tables and charts
-so the Construct stage knows what it is walking into.
+This script doesn't train a model, tune a parameter or score a forecast. I use
+it to check the California slice of the M5 files and write the small tables and
+charts that tell the Construct stage what it is walking into.
 
 Run from anywhere:
     python 01-demand-forecasting/04-src/01-analyze_ca.py
@@ -15,8 +15,8 @@ Inputs (git-ignored, already downloaded):
     03-data/01-raw/sell_prices.csv
 
 Outputs:
-    03-data/02-processed/*.csv   small summary tables
-    02-visualizations/*.png           charts
+    03-data/02-processed/*.csv   small summary tables (files 01 to 18)
+    02-visualizations/*.png      charts 02 to 05
 """
 
 from pathlib import Path
@@ -799,7 +799,7 @@ def main() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
     store_plot = store_totals.sort_values("store_id")
     axes[0].bar(store_plot["store_id"], store_plot["total_units"] / 1e6, color="#4C78A8")
-    axes[0].set_ylabel("Total units, 2011–2016 (millions)")
+    axes[0].set_ylabel("Total units, 2011 to 2016 (millions)")
     axes[0].set_title("Units by store")
     cat_plot = category_totals.sort_values("total_units", ascending=True)
     axes[1].barh(cat_plot["cat_id"], cat_plot["total_units"] / 1e6, color="#54A24B")

@@ -1,10 +1,10 @@
 # 03-data/01-raw
 
-This folder is empty on GitHub by design, not by oversight: the M5 files are simply too large to upload. Anyone reproducing the work should download the following files from the M5 record on Zenodo (https://zenodo.org/records/12636070) and place them here:
+This folder is empty on GitHub on purpose, because the M5 files are too big to upload. If you want to reproduce the work, download these files from the M5 record on Zenodo (https://zenodo.org/records/12636070) and put them here:
 
-- `sales_train_evaluation.csv`
-- `sales_train_validation.csv`
-- `calendar.csv`
-- `sell_prices.csv`
+1. `sales_train_evaluation.csv`
+2. `sales_train_validation.csv`
+3. `calendar.csv`
+4. `sell_prices.csv`
 
-Note that the code in `04-src/` reads them from this exact folder and from nowhere else, which means a misplaced file will stop the pipeline rather than quietly feed it the wrong data. The source and license are documented in `../README.md`.
+The code in `04-src/` reads them from this exact folder and nowhere else, which means a misplaced file stops the pipeline instead of quietly feeding it the wrong data. The source and license are in `../README.md`.

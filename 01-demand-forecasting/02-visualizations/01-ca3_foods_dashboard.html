@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CA_3 FOODS — 28-day forecast dashboard</title>
+<title>CA_3 food forecast: 28-day holdout dashboard</title>
 <style>
   :root { color-scheme: light; }
   body { margin: 0; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; background: #f7f4ee; color: #1c1915; }
@@ -35,25 +35,25 @@
 </head>
 <body>
 <main>
-  <p class="meta">PACE Execute · Walmart M5 · FOODS at store CA_3 · no model was refit for this page</p>
+  <p class="meta">PACE Execute · Walmart M5 · FOODS at store CA_3 · nothing was refit for this page</p>
   <h1>CA_3 food demand, 28-day holdout</h1>
-  <p class="lede">Question: how many food units will CA_3 sell over the next 28 days, and does LightGBM beat a same-weekday-four-weeks-ago copy? Answer: LightGBM has the lower volume-weighted error. Both forecasts are high, so the miss points to extra inventory, not stockouts.</p>
+  <p class="lede">I wanted to know how many food units CA_3 will sell over the next 28 days, and whether LightGBM beats simply copying the same weekday from four weeks earlier. It does on volume-weighted error, but both forecasts run high, which means the miss points toward extra inventory rather than empty shelves.</p>
 
   <div class="cards">
     <div class="card">
-      <div class="k">WAPE · quote this</div>
+      <div class="k">WAPE · the one to quote</div>
       <div class="v win">64.9%</div>
-      <div class="s">LightGBM. Lag-28 is 77.7%.</div>
+      <div class="s">LightGBM, against 77.7% for lag-28.</div>
     </div>
     <div class="card">
       <div class="k">MAPE · actual &gt; 0 only</div>
       <div class="v">56.3%</div>
-      <div class="s">LightGBM. Lag-28 is 87.8%. 25,302 of 40,236 days.</div>
+      <div class="s">LightGBM, against 87.8% for lag-28, on the 25,302 of 40,236 item-days that sold something.</div>
     </div>
     <div class="card">
       <div class="k">Bias · both high</div>
       <div class="v high">+2.6%</div>
-      <div class="s">LightGBM. Lag-28 is +1.1%. High forecast = extra inventory.</div>
+      <div class="s">LightGBM, against +1.1% for lag-28, so both plan extra inventory.</div>
     </div>
     <div class="card">
       <div class="k">Holdout units</div>
@@ -63,31 +63,26 @@
   </div>
 
   <h2>Daily total: actual vs both forecasts</h2>
+  <p class="meta">Hover over the chart to read any day, and click a name in the legend to hide or show that line.</p>
   <div class="legend">
-    <span><i class="swatch" style="background:#1f4e79"></i>Actual</span>
-    <span><i class="swatch" style="background:#c47b2b"></i>Lag-28 baseline</span>
-    <span><i class="swatch" style="background:#0f6b4c"></i>LightGBM</span>
-    <span><i class="swatch" style="background:#f3e2b8; height:10px"></i>SNAP days (May 1–10)</span>
+    <span class="toggle" data-series="actual"><i class="swatch" style="background:#1f4e79"></i>Actual</span>
+    <span class="toggle" data-series="baseline"><i class="swatch" style="background:#c47b2b"></i>Lag-28 baseline</span>
+    <span class="toggle" data-series="lgbm"><i class="swatch" style="background:#0f6b4c"></i>LightGBM</span>
+    <span><i class="swatch" style="background:#f3e2b8; height:10px"></i>SNAP days (May 1 to 10)</span>
   </div>
   <figure>
     <svg viewBox="0 0 980 440" width="100%" role="img" aria-label="Daily CA_3 FOODS units, actual versus lag-28 and LightGBM, 28 holdout days">
       <rect x="0" y="0" width="980" height="440" fill="#ffffff"/>
       <rect x="242.15" y="24" width="334.81" height="368" fill="#f3e2b8" opacity="0.85"/>
       <line x1="58" y1="392.00" x2="962" y2="392.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="396.00" text-anchor="end" font-size="11" fill="#5c584f">0</text><line x1="58" y1="300.00" x2="962" y2="300.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="304.00" text-anchor="end" font-size="11" fill="#5c584f">1,400</text><line x1="58" y1="208.00" x2="962" y2="208.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="212.00" text-anchor="end" font-size="11" fill="#5c584f">2,800</text><line x1="58" y1="116.00" x2="962" y2="116.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="120.00" text-anchor="end" font-size="11" fill="#5c584f">4,200</text><line x1="58" y1="24.00" x2="962" y2="24.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="28.00" text-anchor="end" font-size="11" fill="#5c584f">5,600</text>
-      <path d="M58.00,172.84 L91.48,162.46 L124.96,175.21 L158.44,166.47 L191.93,130.65 L225.41,98.52 L258.89,52.19 L292.37,116.33 L325.85,120.47 L359.33,140.38 L392.81,151.03 L426.30,133.28 L459.78,69.34 L493.26,33.66 L526.74,115.87 L560.22,149.38 L593.70,168.37 L627.19,172.25 L660.67,163.91 L694.15,108.97 L727.63,55.08 L761.11,140.51 L794.59,164.10 L828.07,176.06 L861.56,191.18 L895.04,167.98 L928.52,98.98 L962.00,83.27" fill="none" stroke="#c47b2b" stroke-width="2" stroke-dasharray="5 3"/>
-      <path d="M58.00,132.23 L91.48,150.57 L124.96,155.25 L158.44,154.43 L191.93,143.54 L225.41,94.84 L258.89,85.01 L292.37,117.50 L325.85,129.75 L359.33,132.72 L392.81,134.06 L426.30,126.06 L459.78,83.32 L493.26,74.76 L526.74,109.89 L560.22,127.33 L593.70,150.56 L627.19,151.54 L660.67,148.32 L694.15,101.79 L727.63,93.62 L761.11,133.78 L794.59,154.72 L828.07,157.72 L861.56,159.90 L895.04,155.51 L928.52,108.72 L962.00,102.90" fill="none" stroke="#0f6b4c" stroke-width="2.2"/>
-      <path d="M58.00,122.18 L91.48,182.90 L124.96,179.48 L158.44,187.30 L191.93,161.80 L225.41,108.44 L258.89,71.45 L292.37,118.76 L325.85,136.83 L359.33,121.72 L392.81,153.92 L426.30,152.60 L459.78,95.69 L493.26,107.65 L526.74,90.83 L560.22,137.36 L593.70,154.44 L627.19,187.30 L660.67,138.08 L694.15,108.71 L727.63,64.74 L761.11,149.84 L794.59,162.59 L828.07,166.93 L861.56,164.89 L895.04,162.20 L928.52,108.44 L962.00,58.89" fill="none" stroke="#1f4e79" stroke-width="2.4"/>
-      <circle cx="58.00" cy="122.18" r="2.4" fill="#1f4e79"/><circle cx="91.48" cy="182.90" r="2.4" fill="#1f4e79"/><circle cx="124.96" cy="179.48" r="2.4" fill="#1f4e79"/><circle cx="158.44" cy="187.30" r="2.4" fill="#1f4e79"/><circle cx="191.93" cy="161.80" r="2.4" fill="#1f4e79"/><circle cx="225.41" cy="108.44" r="2.4" fill="#1f4e79"/><circle cx="258.89" cy="71.45" r="2.4" fill="#1f4e79"/><circle cx="292.37" cy="118.76" r="2.4" fill="#1f4e79"/><circle cx="325.85" cy="136.83" r="2.4" fill="#1f4e79"/><circle cx="359.33" cy="121.72" r="2.4" fill="#1f4e79"/><circle cx="392.81" cy="153.92" r="2.4" fill="#1f4e79"/><circle cx="426.30" cy="152.60" r="2.4" fill="#1f4e79"/><circle cx="459.78" cy="95.69" r="2.4" fill="#1f4e79"/><circle cx="493.26" cy="107.65" r="2.4" fill="#1f4e79"/><circle cx="526.74" cy="90.83" r="2.4" fill="#1f4e79"/><circle cx="560.22" cy="137.36" r="2.4" fill="#1f4e79"/><circle cx="593.70" cy="154.44" r="2.4" fill="#1f4e79"/><circle cx="627.19" cy="187.30" r="2.4" fill="#1f4e79"/><circle cx="660.67" cy="138.08" r="2.4" fill="#1f4e79"/><circle cx="694.15" cy="108.71" r="2.4" fill="#1f4e79"/><circle cx="727.63" cy="64.74" r="2.4" fill="#1f4e79"/><circle cx="761.11" cy="149.84" r="2.4" fill="#1f4e79"/><circle cx="794.59" cy="162.59" r="2.4" fill="#1f4e79"/><circle cx="828.07" cy="166.93" r="2.4" fill="#1f4e79"/><circle cx="861.56" cy="164.89" r="2.4" fill="#1f4e79"/><circle cx="895.04" cy="162.20" r="2.4" fill="#1f4e79"/><circle cx="928.52" cy="108.44" r="2.4" fill="#1f4e79"/><circle cx="962.00" cy="58.89" r="2.4" fill="#1f4e79"/>
+      <path d="M58.00,172.84 L91.48,162.46 L124.96,175.21 L158.44,166.47 L191.93,130.65 L225.41,98.52 L258.89,52.19 L292.37,116.33 L325.85,120.47 L359.33,140.38 L392.81,151.03 L426.30,133.28 L459.78,69.34 L493.26,33.66 L526.74,115.87 L560.22,149.38 L593.70,168.37 L627.19,172.25 L660.67,163.91 L694.15,108.97 L727.63,55.08 L761.11,140.51 L794.59,164.10 L828.07,176.06 L861.56,191.18 L895.04,167.98 L928.52,98.98 L962.00,83.27" data-series="baseline" fill="none" stroke="#c47b2b" stroke-width="2" stroke-dasharray="5 3"/>
+      <path d="M58.00,132.23 L91.48,150.57 L124.96,155.25 L158.44,154.43 L191.93,143.54 L225.41,94.84 L258.89,85.01 L292.37,117.50 L325.85,129.75 L359.33,132.72 L392.81,134.06 L426.30,126.06 L459.78,83.32 L493.26,74.76 L526.74,109.89 L560.22,127.33 L593.70,150.56 L627.19,151.54 L660.67,148.32 L694.15,101.79 L727.63,93.62 L761.11,133.78 L794.59,154.72 L828.07,157.72 L861.56,159.90 L895.04,155.51 L928.52,108.72 L962.00,102.90" data-series="lgbm" fill="none" stroke="#0f6b4c" stroke-width="2.2"/>
+      <path d="M58.00,122.18 L91.48,182.90 L124.96,179.48 L158.44,187.30 L191.93,161.80 L225.41,108.44 L258.89,71.45 L292.37,118.76 L325.85,136.83 L359.33,121.72 L392.81,153.92 L426.30,152.60 L459.78,95.69 L493.26,107.65 L526.74,90.83 L560.22,137.36 L593.70,154.44 L627.19,187.30 L660.67,138.08 L694.15,108.71 L727.63,64.74 L761.11,149.84 L794.59,162.59 L828.07,166.93 L861.56,164.89 L895.04,162.20 L928.52,108.44 L962.00,58.89" data-series="actual" fill="none" stroke="#1f4e79" stroke-width="2.4"/>
+      <circle data-series="actual" cx="58.00" cy="122.18" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="91.48" cy="182.90" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="124.96" cy="179.48" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="158.44" cy="187.30" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="191.93" cy="161.80" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="225.41" cy="108.44" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="258.89" cy="71.45" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="292.37" cy="118.76" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="325.85" cy="136.83" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="359.33" cy="121.72" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="392.81" cy="153.92" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="426.30" cy="152.60" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="459.78" cy="95.69" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="493.26" cy="107.65" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="526.74" cy="90.83" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="560.22" cy="137.36" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="593.70" cy="154.44" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="627.19" cy="187.30" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="660.67" cy="138.08" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="694.15" cy="108.71" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="727.63" cy="64.74" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="761.11" cy="149.84" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="794.59" cy="162.59" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="828.07" cy="166.93" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="861.56" cy="164.89" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="895.04" cy="162.20" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="928.52" cy="108.44" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="962.00" cy="58.89" r="2.4" fill="#1f4e79"/>
       <text x="58.00" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-25</text><text x="124.96" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-27</text><text x="191.93" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-29</text><text x="258.89" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-01</text><text x="325.85" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-03</text><text x="392.81" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-05</text><text x="459.78" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-07</text><text x="526.74" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-09</text><text x="593.70" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-11</text><text x="660.67" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-13</text><text x="727.63" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-15</text><text x="794.59" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-17</text><text x="861.56" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-19</text><text x="928.52" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-21</text>
       <text x="58" y="16" font-size="12" fill="#5c584f">Units (sum of 1,437 items)</text>
     </svg>
-    <figcaption>Lines are daily sums from <code>03-data/02-processed/20-ca3_foods_holdout_predictions.csv</code>, not a new model. The shaded band is California SNAP (2016-05-01 through 2016-05-10). Weekend peaks stay visible in both forecasts.</figcaption>
-  </figure>
-
-  <h2>Same chart as a saved image</h2>
-  <figure>
-    <img class="chart" src="../02-visualizations/06-ca3_foods_forecast_vs_actual.png" alt="CA_3 FOODS daily actual versus lag-28 and LightGBM">
-    <figcaption>Linked file: <code>02-visualizations/06-ca3_foods_forecast_vs_actual.png</code>. The SVG above is drawn from the same daily totals so this page still shows the series if the image path does not resolve.</figcaption>
+    <figcaption>Each line is the daily sum over all 1,437 items from <code>20-ca3_foods_holdout_predictions.csv</code>, so this is the Construct result redrawn, not a new model. The shaded band is the California SNAP window (2016-05-01 to 2016-05-10), and you can see both forecasts keep the weekend peaks.</figcaption>
   </figure>
 
   <h2>Scorecard</h2>
@@ -99,7 +94,7 @@
         <th class="num">MAPE</th>
         <th class="num">Bias</th>
         <th class="num">Sum of absolute error</th>
-        <th class="num">Sum of (forecast − actual)</th>
+        <th class="num">Sum of forecast minus actual</th>
       </tr>
     </thead>
     <tbody>
@@ -116,24 +111,19 @@
         <td class="num">64.9%</td>
         <td class="num">56.3%</td>
         <td class="num">+2.6%</td>
-        <td class="num">71,314.04487632272</td>
-        <td class="num">2,824.600902230468</td>
+        <td class="num">71,314.0</td>
+        <td class="num">2,824.6</td>
       </tr>
     </tbody>
   </table>
-  <p class="meta">Ratios before rounding: lag-28 MAPE 0.8781250159967809, WAPE 0.777000091016656, bias 0.010694457085646673. LightGBM MAPE 0.5633893484087068, WAPE 0.6490765893903951, bias 0.02570857287913414. Percents are those ratios × 100, one decimal.</p>
+  <p class="meta">The scores are the Construct ratios written as percents with one decimal, and the unit sums come from the same file.</p>
 
   <h2>What to do with this</h2>
-  <ul>
-    <li>Use LightGBM for CA_3 food replenishment planning.</li>
-    <li>Keep the lag-28 forecast as the benchmark.</li>
-    <li>Do not claim dollar savings. None were calculated.</li>
-    <li>FOODS_3_090 is the exception: baseline WAPE 0.1975 beats LightGBM 0.2130 (training units 250,502; holdout units 3,357).</li>
-    <li>Out of scope: other stores, other categories, inventory policy (project 02).</li>
-  </ul>
-  <p class="note">A high forecast is extra inventory, not protection against stockouts. LightGBM is more high than the baseline (+2.6% vs +1.1%) even though its absolute error is smaller. About 66% of California item-days are zeros, which is why WAPE is the headline and MAPE is not.</p>
+  <p>My recommendation is to use LightGBM for CA_3 food replenishment planning and keep the lag-28 forecast as the benchmark at every refresh, without claiming any dollar savings, because none were calculated. The one clear exception is FOODS_3_090, the busiest item (250,502 training units and 3,357 in the holdout), where the baseline WAPE of 19.7% beats LightGBM at 21.3%. Other stores, other categories and inventory policy are out of scope here, since inventory is project 02.</p>
+  <p class="note">A high forecast means extra inventory, not protection against stockouts. LightGBM runs higher than the baseline (+2.6% against +1.1%) even though its absolute error is smaller, and since about 66% of California item-days are zeros, WAPE is the headline and MAPE is not.</p>
 
   <h2>Daily totals</h2>
+  <p class="meta">Click a column header to sort the table.</p>
   <table>
     <thead>
       <tr>
@@ -141,8 +131,8 @@
         <th class="num">Actual</th>
         <th class="num">Lag-28</th>
         <th class="num">LightGBM</th>
-        <th class="num">Lag-28 − actual</th>
-        <th class="num">LightGBM − actual</th>
+        <th class="num">Lag-28 minus actual</th>
+        <th class="num">LightGBM minus actual</th>
       </tr>
     </thead>
     <tbody>
@@ -157,10 +147,10 @@
       </tr>
     </tbody>
   </table>
-  <p class="meta">LightGBM’s official sum of (forecast − actual) is 2,824.600902230468. The total row rounds the daily LightGBM sums for display. Actual and lag-28 daily values are integers.</p>
+  <p class="meta">The total row adds up the rounded daily LightGBM values, and the exact sum of forecast minus actual is about 2,824.6. Actual and lag-28 values are whole units.</p>
 
   <footer>
-    <p>Tableau Public is not connected here. Publishing is a manual step: import <code>03-data/02-processed/20-ca3_foods_holdout_predictions.csv</code> into Tableau Public. This file does not log in anywhere.</p>
+    <p>Source: <a href="https://github.com/grjesusalves/supply-chain-portfolio/tree/main/01-demand-forecasting">01-demand-forecasting on GitHub</a>. This page is a single static file, so it opens on GitHub Pages or offline with no login.</p>
     <p>Embedded daily series (date, actual, baseline, lightgbm), aggregated from the predictions file:</p>
     <pre id="series">2016-04-25,4106.000000,3335.000000,3953.061808
 2016-04-26,3182.000000,3493.000000,3673.875654
@@ -193,7 +183,7 @@
   </footer>
 </main>
 <script>
-  // Confirms the embedded series has 28 days and the actual total is 109870.
+  // Checks that the embedded series has 28 days and that actual units add up to 109,870.
   const lines = document.getElementById("series").textContent.trim().split(/\n/);
   let actual = 0;
   for (const line of lines) {
@@ -204,5 +194,48 @@
     document.body.insertAdjacentHTML("afterbegin", "<p style='background:#f8d0d0;padding:8px'>Embedded series failed a total check.</p>");
   }
 </script>
+
+<div id="tip" style="position:fixed;pointer-events:none;display:none;background:#1c1915;color:#fff;font:12px 'Segoe UI',sans-serif;padding:6px 8px;border-radius:6px;z-index:9"></div>
+<script>
+  // Small interactive layer: legend toggles, a hover readout on the chart and sortable tables.
+  (function () {
+    const rows = document.getElementById("series").textContent.trim().split(/\n/).map(l => l.split(","));
+    document.querySelectorAll(".toggle").forEach(t => {
+      t.style.cursor = "pointer";
+      t.addEventListener("click", () => {
+        const off = t.classList.toggle("off");
+        t.style.opacity = off ? 0.35 : 1;
+        document.querySelectorAll('[data-series="' + t.dataset.series + '"]').forEach(el => { el.style.display = off ? "none" : ""; });
+      });
+    });
+    const svg = document.querySelector("figure svg");
+    const tip = document.getElementById("tip");
+    const fmt = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
+    svg.addEventListener("mousemove", e => {
+      const box = svg.getBoundingClientRect();
+      const x = (e.clientX - box.left) * 980 / box.width;
+      const i = Math.max(0, Math.min(27, Math.round((x - 58) / ((962 - 58) / 27))));
+      const r = rows[i];
+      tip.innerHTML = r[0] + "<br>Actual " + fmt(r[1]) + "<br>Lag-28 " + fmt(r[2]) + "<br>LightGBM " + fmt(r[3]);
+      tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; tip.style.display = "block";
+    });
+    svg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    document.querySelectorAll("table").forEach(table => {
+      const body = table.tBodies[0];
+      table.querySelectorAll("th").forEach((th, col) => {
+        th.style.cursor = "pointer";
+        th.addEventListener("click", () => {
+          const all = Array.from(body.rows);
+          const total = all.filter(r => r.cells.length < table.rows[0].cells.length);
+          const data = all.filter(r => !total.includes(r));
+          const dir = th.dataset.dir === "asc" ? -1 : 1; th.dataset.dir = dir === 1 ? "asc" : "desc";
+          const val = r => { const t = r.cells[col].textContent.replace(/[,%+]/g, ""); const n = parseFloat(t); return isNaN(n) ? t : n; };
+          data.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * dir);
+          data.concat(total).forEach(r => body.appendChild(r));
+        });
+      });
+    });
+  })();
+<\/script>
 </body>
 </html>

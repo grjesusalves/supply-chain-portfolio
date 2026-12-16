@@ -8,7 +8,7 @@ Scope (fixed before this script is run):
     Train labels: d_1 through d_1913 only.
     Target: daily unit sales.
 
-Two forecasts, same holdout, no holdout actuals in either one:
+I build two forecasts on the same holdout, and neither one uses a holdout actual:
     1. Seasonal naive (lag-28). The forecast for a holdout day is the
        actual from 28 days earlier, which is the same weekday four weeks
        back. For this horizon that window is d_1886 through d_1913, the

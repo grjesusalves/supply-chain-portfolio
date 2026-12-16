@@ -36,6 +36,11 @@
   footer { margin-top: 28px; font-family: "Segoe UI", sans-serif; font-size: 0.82rem; color: #5c584f; }
   code { font-family: ui-monospace, monospace; font-size: 0.9em; }
   pre { white-space: pre-wrap; }
+  .picker { margin: 14px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: "Segoe UI", sans-serif; font-size: 0.85rem; }
+  .picker button { border: 1px solid #c9c3b6; background: #fff; border-radius: 14px; padding: 3px 12px; cursor: pointer; font: inherit; }
+  .picker button[aria-pressed="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+  .readout { font-family: "Segoe UI", sans-serif; font-size: 0.9rem; background: #fff; border: 1px solid #e6e2da; border-radius: 8px; padding: 10px 12px; margin: 6px 0 14px; }
+  th.sortable { cursor: pointer; text-decoration: underline dotted; }
 </style>
 </head>
 <body>
@@ -120,6 +125,8 @@
 <tr><td><strong>All weighed</strong></td><td class='num'><strong data-exact='6174' data-kind='int'>6,174</strong></td><td class='num'><strong data-exact='7.263901636359817' data-kind='usd2'>$7.26</strong></td><td class='num'><strong data-exact='38.930123119648606' data-kind='usd2'>$38.93</strong></td><td class='num'><strong>1,054.5</strong></td><td class='num'><strong>5.4×</strong></td></tr>
     </tbody>
   </table>
+  <div class="picker" id="mode-picker" hidden><span>Read one mode:</span></div>
+  <p class="readout" id="mode-readout" aria-live="polite" hidden></p>
   <p class="meta">The named modes hold 5,963 notes, and the 211 blank-mode rows bring the total to 6,174. Those blank rows, at a median of $4.65, a mean of $55.84 and a median weight of 742 kg, are missing a mode, so they are not ranked here. The all-weighed median weight, 1,054.5 kg, is the what-if cutoff.</p>
 
   <h2>Orgenics versus every other air vendor</h2>
@@ -185,7 +192,8 @@
   </ul>
 
   <footer>
-    <p>This HTML file is the openable stand-in, since Tableau Public is still not published and there is no public URL. The extract for that manual upload is <code>03-data/02-processed/42-shipment_weighed.csv</code>, the 6,174 weighed shipments, from which these aggregates were computed; the raw rows are not embedded, and the page logs in nowhere.</p>
+    <p>This page is the project dashboard, served by GitHub Pages. Its aggregates were computed from <code>03-data/02-processed/42-shipment_weighed.csv</code>, the 6,174 weighed shipments; the raw rows are not embedded, and the page logs in nowhere.</p>
+    <p><a href="https://github.com/grjesusalves/supply-chain-portfolio/tree/main/04-freight-cost-analysis">Project folder, reports and code on GitHub</a></p>
     <pre id="scorecard" hidden>Air,4096,10.024019808611591,33.520457686941157,656.0
 Air Charter,423,4.317785194174758,162.328928758913946,3289.0
 Truck,1162,2.503295084213027,14.440804922441961,2673.0
@@ -290,6 +298,59 @@ All weighed,6174,7.263901636359817,38.930123119648606,1054.5</pre>
   if (lines.length !== 6 || namedN !== 5963 || blankN !== 211 || namedN + blankN !== 6174 || modeN !== 6174 || agg.source_rows !== 6174 || agg.whatif_n !== 1477 || agg.orgenics_air_n + agg.other_air_n !== 4096 || vendorN < 599 || bad.length) {
     document.body.insertAdjacentHTML("afterbegin", "<p style='background:#f8d0d0;padding:8px'>Freight dashboard check failed. " + bad.join("; ") + "</p>");
   }
+
+  (function () {
+    // Interactive layer: a mode picker that reads the embedded scorecard, and
+    // sortable tables. Neither computes a new figure; both only show or reorder
+    // numbers already on the page.
+    const picker = document.getElementById("mode-picker");
+    const readout = document.getElementById("mode-readout");
+    const rows = lines.map(function (l) { return l.split(","); }).filter(function (r) { return r[0] !== "All weighed"; });
+    function show(r) {
+      const median = Number(r[2]), mean = Number(r[3]);
+      const label = r[0] === "(blank)" ? "Blank mode (not a mode, left off the chart)" : r[0];
+      readout.textContent = label + ": " + Number(r[1]).toLocaleString("en-US") + " weighed shipments, median $" + median.toFixed(2) +
+        " per kg, mean $" + mean.toFixed(2) + " (" + (mean / median).toFixed(1) + " times the median), median weight " +
+        Number(r[4]).toLocaleString("en-US") + " kg.";
+      picker.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === r[0] ? "true" : "false"); });
+    }
+    rows.forEach(function (r) {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.mode = r[0]; b.textContent = r[0] === "(blank)" ? "Blank" : r[0];
+      b.addEventListener("click", function () { show(r); });
+      picker.appendChild(b);
+    });
+    picker.hidden = false; readout.hidden = false; show(rows[0]);
+
+    function cellValue(td) {
+      const ex = td.querySelector("[data-exact]") || (td.dataset.exact !== undefined ? td : null);
+      if (ex) return Number(ex.dataset.exact);
+      const t = td.textContent.replace(/[$,×%]/g, "").trim();
+      return t !== "" && !isNaN(Number(t)) ? Number(t) : td.textContent.trim().toLowerCase();
+    }
+    document.querySelectorAll("table").forEach(function (table) {
+      const ths = table.querySelectorAll("thead th");
+      const body = table.querySelector("tbody");
+      if (!body || body.rows.length < 3) return;
+      ths.forEach(function (th, i) {
+        th.classList.add("sortable"); th.title = "Click to sort";
+        let asc = false;
+        th.addEventListener("click", function () {
+          asc = !asc;
+          const all = Array.from(body.rows);
+          const total = all.filter(function (r) { return r.querySelector("strong"); });
+          const rest = all.filter(function (r) { return !r.querySelector("strong"); });
+          rest.sort(function (a, b) {
+            const x = cellValue(a.cells[i]), y = cellValue(b.cells[i]);
+            if (x < y) return asc ? -1 : 1;
+            if (x > y) return asc ? 1 : -1;
+            return 0;
+          });
+          rest.concat(total).forEach(function (r) { body.appendChild(r); });
+        });
+      });
+    });
+  })();
 </script>
 </body>
 </html>

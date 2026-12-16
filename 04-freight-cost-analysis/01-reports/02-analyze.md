@@ -667,7 +667,7 @@ The SQL does not compute the country and vendor rankings, the weight band, the q
 
 ## What this stage still does not do
 
-There is no regression, no savings scenario, no Tableau workbook and no executive summary; Key Findings, Recommendation and Impact on the project README remain empty by design, as they belong to Execute.
+There is no regression, no savings scenario, no dashboard and no executive summary; Key Findings, Recommendation and Impact on the project README remain empty by design, as they belong to Execute.
 
 Manufacturing site remains deliberately unresolved, since 880 of 7,030 shipments have more than one site and the scorecard picks none. Insurance is not in the headline, blank shipment mode is not a mode, and non-numeric freight is not a zero. The weight band is one stated control, not every possible way to hold size constant.
 

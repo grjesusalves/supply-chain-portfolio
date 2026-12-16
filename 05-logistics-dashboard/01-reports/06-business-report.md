@@ -104,4 +104,4 @@ The dashboard is one interactive HTML page, published at <https://grjesusalves.g
 
 Tooltips, the date range and the highlights change only the view. The KPI cards stay full-period, and a selected range shows sums of weekly counts rather than a new median. The page shows no review score, no weekly handling series and no freight per kilogram, because those checks live in this report rather than in a second weekly chart.
 
-There is no Tableau Public URL, because the workbook was not published. Should someone publish later, the sheet list is [02-visualizations/TABLEAU.md](../02-visualizations/TABLEAU.md), and the definitions the page uses are the SQL in `05-sql/`.
+Every figure on the page is defined by the SQL in `05-sql/`, and the weekly and band charts beside this report come from `04-src/05-make_charts.py`.

@@ -16,6 +16,6 @@ The interactive weekly page is the decision tool: <https://grjesusalves.github.i
 
 ## What not to conclude
 
-Distance is not shown to cause the extra days or the higher freight, the file names no carrier, and there is no dollar impact. **538** delivered items and **478** delivered orders have no distance and stay out of the band table, and the **1,275** multi-seller delivered orders keep the farthest-seller rule for the clock. The HTML page is the dashboard, and there is no Tableau Public URL.
+Distance is not shown to cause the extra days or the higher freight, the file names no carrier, and there is no dollar impact. **538** delivered items and **478** delivered orders have no distance and stay out of the band table, and the **1,275** multi-seller delivered orders keep the farthest-seller rule for the clock. The HTML page is the dashboard.
 
 The stage note is [04-execute.md](04-execute.md), and the longer story is [06-business-report.md](06-business-report.md).

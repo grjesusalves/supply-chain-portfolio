@@ -61,7 +61,7 @@ A weighed Air shipment enters the scenario if its Yes-line weight is at or above
 
 Manage the rate you can see, and do not turn a coefficient into a budget cut. Use the median, about 7.26 USD per kilogram, to describe a typical weighed shipment, and challenge Orgenics on air. Do not plan a charter premium from the 66% figure; if a charter comparison is needed at all, the cautious association is the 95th percentile cut, about 21%, and even that is not a saving. Do not switch a lane to ocean merely because the ocean median is low. If a mode conversation does happen, start from the heavy-air what-if above, label even the 25% share as an upper bound, and stop wherever truck is not actually available.
 
-Tableau Public was not published, so there is no URL.
+The [interactive dashboard](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/) shows these figures on one page.
 
 ## How I would say this in an interview
 
@@ -71,4 +71,4 @@ Charter looks cheaper than air until weight is held constant. The full log model
 
 Nor would I call a country expensive on the strength of the uncontrolled median. Botswana leads that list, yet it has only **7** weighed air shipments inside the weight band used as a control. Ocean's cheap median, meanwhile, is tangled with DDP, which enters only when freight was a visible number.
 
-The only dollar figure I would put on a slide is the what-if: weighed air at or above **1,054.5** kg, priced at the truck median on that same slice, **1.53 USD**, and only where air is actually higher. That comes to **1,477** notes, **4.76 million** kg, **33.1 million USD** of actual freight and a difference of **25.8 million USD**, a quarter of which is **6.45 million USD**. Both are upper bounds. Truck may not be feasible, the invoice can hide freight, and these prices run from 2006-05-02 to 2015-09-14. No Tableau workbook was published.
+The only dollar figure I would put on a slide is the what-if: weighed air at or above **1,054.5** kg, priced at the truck median on that same slice, **1.53 USD**, and only where air is actually higher. That comes to **1,477** notes, **4.76 million** kg, **33.1 million USD** of actual freight and a difference of **25.8 million USD**, a quarter of which is **6.45 million USD**. Both are upper bounds. Truck may not be feasible, the invoice can hide freight, and these prices run from 2006-05-02 to 2015-09-14.

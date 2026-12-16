@@ -90,7 +90,7 @@ def coef_of(robust, needle: str) -> tuple[str, float, float, float, float]:
 
 
 def verify_extract(shipments: pd.DataFrame, model: pd.DataFrame) -> dict:
-    """The Tableau extract is the weighed set. Stale means a different population.
+    """The dashboard extract is the weighed set. Stale means a different population.
 
     This does not add a savings column. A summed counterfactual on the
     extract would look like an invoice. The what-if stays in the scenario
@@ -459,7 +459,6 @@ def main() -> None:
     rows.append(("extract_rows", extract_info["rows"]))
     rows.append(("extract_rewritten", extract_info["rewritten"]))
     rows.append(("extract_check", extract_info["check"]))
-    rows.append(("tableau_published", 0))
 
     result = metric_frame(rows)
     air_path = save_csv(air_notes, "54-execute_scenario_air_notes.csv")

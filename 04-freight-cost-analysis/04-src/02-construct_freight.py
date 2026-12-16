@@ -4,8 +4,7 @@
 The outcome is freight per kilogram on the 6,174 weighed shipments of the
 Yes-line rollup, and the model interpreted is OLS of the log of that rate,
 neither OLS of the raw rate nor a model of raw freight dollars. This stage
-prices no savings scenario, writes no executive summary and publishes no
-Tableau workbook.
+prices no savings scenario and writes no executive summary.
 
 Run from the repo root:
     python 04-freight-cost-analysis/04-src/02-construct_freight.py

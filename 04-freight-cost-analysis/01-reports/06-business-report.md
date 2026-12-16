@@ -139,7 +139,7 @@ The inputs are `03-data/02-processed/54-execute_scenario_air_notes.csv`, the 1,6
 
 ## Caveats
 
-The fit is observational: switching a shipment onto truck is the scenario above, with its assumption written on it, not the truck coefficient. Excluded notes are missing, not zero. The log and the HC1 intervals handle a heavy tail; they are not a causal claim. Orgenics is one vendor indicator, not a full vendor model, and country is a check whose uncontrolled leaders do not keep their lead. Tableau Public was not published, and the extract is the weighed set rather than a savings column, because a summed counterfactual on a dashboard would look like an invoice.
+The fit is observational: switching a shipment onto truck is the scenario above, with its assumption written on it, not the truck coefficient. Excluded notes are missing, not zero. The log and the HC1 intervals handle a heavy tail; they are not a causal claim. Orgenics is one vendor indicator, not a full vendor model, and country is a check whose uncontrolled leaders do not keep their lead. The dashboard summarizes the weighed set rather than a savings column, because a summed counterfactual on a dashboard would look like an invoice.
 
 ## What I would do next
 
@@ -147,9 +147,9 @@ I would not fit another model first. I would take the 1,477 notes to someone who
 
 ## How this was delivered
 
-Plan locked the grain, the exclusions and the rule that a saving is a scenario ([Plan](01-plan.md)). Analyze built the Yes-line scorecard without fitting a model ([Analyze](02-analyze.md)), and Construct fit the log model without pricing a scenario ([Construct](03-construct.md)). This page supplies the scenario, the recommendation and the refusal to publish a Tableau URL.
+Plan locked the grain, the exclusions and the rule that a saving is a scenario ([Plan](01-plan.md)). Analyze built the Yes-line scorecard without fitting a model ([Analyze](02-analyze.md)), and Construct fit the log model without pricing a scenario ([Construct](03-construct.md)). This page supplies the scenario and the recommendation.
 
-The extract to upload manually is `03-data/02-processed/42-shipment_weighed.csv`, and the sheet list is `02-visualizations/TABLEAU.md`. This environment did not sign in, and no public Tableau URL exists.
+The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), is served by GitHub Pages at <https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/>, and it summarizes `03-data/02-processed/42-shipment_weighed.csv`.
 
 ## How I would say this in an interview
 

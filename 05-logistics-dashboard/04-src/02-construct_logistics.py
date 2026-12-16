@@ -313,7 +313,7 @@ def write_extracts(con):
     )
     weekly = weekly.drop(columns=["freight_cents"])
 
-    # Tableau reads blanks as null. A zero would say the delivery was instant.
+    # A blank reads as null. A zero would say the delivery was instant.
     weekly_path = PROC / "09-weekly_scorecard.csv"
     band_path = PROC / "10-distance_bands.csv"
     state_path = PROC / "11-state_coverage.csv"

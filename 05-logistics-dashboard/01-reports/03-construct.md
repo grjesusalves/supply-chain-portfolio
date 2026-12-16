@@ -12,7 +12,7 @@ I froze the five bands Analyze proposed, and I did not move a cut after the char
 
 The order count on the page covers every purchase that week, while the days and the on-time rate cover delivered orders alone, so a week that was purchased and never delivered receives no door time of zero. Freight stays on the item; the band for a delivery time is the farthest seller's, and the band for a freight bill is that item's own distance.
 
-The HTML page is the stand-in. Tableau Public is the tool the plan named, yet nothing was published from this machine, and there is no Tableau Public URL because none was created.
+The page is one self-contained HTML file, served by GitHub Pages.
 
 ## What was built
 
@@ -27,7 +27,7 @@ The script writes three extracts and one page.
 | `03-data/02-processed/11-state_coverage.csv` | Customers and sellers by state | 27 |
 | `02-visualizations/01-logistics_weekly.html` | The weekly page | n/a |
 
-`02-visualizations/TABLEAU.md` states which CSV feeds which view, and that the HTML page is what a reader opens before anyone publishes to Tableau Public; the workbook was not published.
+Each exhibit on the page reads exactly one of those extracts, and `04-src/05-make_charts.py` draws the weekly and band charts from the same files.
 
 Delivered purchases run from 15 Sep 2016 to 29 Aug 2018, and all purchases in the file from 4 Sep 2016 to 17 Oct 2018. The page is a weekly operating review of that historical extract, not a live feed.
 
@@ -83,7 +83,7 @@ These are the figures of [02-analyze.md](02-analyze.md), and Construct did not r
 
 The README executive summary is still the placeholder, and the recommendation and impact lines remain empty; this file does not fill them. Execute writes the executive summary, the business report and the recommendation, and it is the stage that says what a logistics lead, a fulfillment lead or a finance partner should do with the page.
 
-Tableau Public remains a manual publish, with `02-visualizations/TABLEAU.md` as the sheet list and the HTML page as the stand-in until that publication exists, and no URL that was never published should be added. Nor should Execute retune the bands to make a bar smoother, add review score, freight per kilogram or a weekly handling series to the weekly page, convert reais, or treat a week with no delivery as zero days.
+Execute should not retune the bands to make a bar smoother, add review score, freight per kilogram or a weekly handling series to the weekly page, convert reais, or treat a week with no delivery as zero days.
 
 ## How to reproduce
 

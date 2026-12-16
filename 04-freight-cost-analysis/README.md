@@ -1,5 +1,7 @@
 # 04. Freight cost analysis: USAID SCMS shipments
 
+**Live dashboard:** [https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/)
+
 On 6,174 weighed shipments of HIV medicines and lab supplies, the median freight was 7.26 USD per kilogram, while the mean, 38.93 USD, belonged to a tail that includes a single 4 kg air charter billed at about 31,088 USD per kilogram. The question was what drives freight cost across modes, vendors and countries, and where money could come out. The answer is weight and mode first, one vendor second, and no country at all; the only dollar figure is an upper bound on a what-if, not a saving.
 
 ## Start here
@@ -8,7 +10,7 @@ The files are numbered in reading order, from the big picture down to the code.
 
 1. This README, which gives the question and the main findings.
 2. The [executive summary](01-reports/05-executive-summary.md), the story and the recommendation on one page.
-3. [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html), the key numbers as charts in a browser.
+3. The [live dashboard](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/), the key numbers on one interactive page, with a mode picker and sortable vendor tables.
 4. [01-reports/01-plan.md](01-reports/01-plan.md), the question, the rules and the reasoning behind each choice.
 5. [01-reports/02-analyze.md](01-reports/02-analyze.md), the data cleaning, the median rates and the mode, vendor and country comparisons.
 6. [01-reports/03-construct.md](01-reports/03-construct.md), the regression.
@@ -38,7 +40,7 @@ The files are numbered in reading order, from the big picture down to the code.
 
 **Construct** ([03-construct.md](01-reports/03-construct.md)) fits OLS of log freight per kilogram on the weighed shipments that carry a named mode, and prices no scenario.
 
-**Execute** ([04-execute.md](01-reports/04-execute.md), the [executive summary](01-reports/05-executive-summary.md) and the [business report](01-reports/06-business-report.md)) supplies the heavy-air what-if, the recommendation and the Tableau status; Tableau Public was not published.
+**Execute** ([04-execute.md](01-reports/04-execute.md), the [executive summary](01-reports/05-executive-summary.md) and the [business report](01-reports/06-business-report.md)) supplies the heavy-air what-if and the recommendation.
 
 ## Key findings
 
@@ -54,7 +56,7 @@ No saving is booked. The impact is an upper-bound what-if only: 25.8 million USD
 
 ## Tools
 
-Python with pandas and statsmodels, plus SQL for the Analyze rate checks. The openable stand-in for a dashboard is [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html). Tableau Public is still not published, and its extract is `03-data/02-processed/42-shipment_weighed.csv`, the 6,174 weighed shipments.
+Python with pandas and statsmodels, plus SQL for the Analyze rate checks. The dashboard is one interactive HTML page, [02-visualizations/01-freight_dashboard.html](02-visualizations/01-freight_dashboard.html), published on [GitHub Pages](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/), and the summary charts come from `04-src/04-make_charts.py`, which reads only `03-data/02-processed/`.
 
 ## Folder layout
 

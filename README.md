@@ -10,6 +10,10 @@ Five projects answer five supply chain questions, from Walmart demand to Brazili
 | 04 | [Freight Cost Analysis](04-freight-cost-analysis/) | What drives freight cost and where to save | USAID SCMS Shipment Pricing Data | Regression, cost drivers, spend analysis |
 | 05 | [Logistics Dashboard](05-logistics-dashboard/) | Where customers sit relative to sellers, and how distance affects delivery time and freight | Olist Brazilian E-Commerce | SQL joins, geographic analysis, interactive HTML dashboard (GitHub Pages) |
 
+## Dashboards
+
+Every project has an interactive dashboard on GitHub Pages, built from that project's processed tables, and the [dashboard index](https://grjesusalves.github.io/supply-chain-portfolio/) lists all five: [01 demand forecasting](https://grjesusalves.github.io/supply-chain-portfolio/01-demand-forecasting/), [02 inventory optimization](https://grjesusalves.github.io/supply-chain-portfolio/02-inventory-optimization/), [03 late delivery risk](https://grjesusalves.github.io/supply-chain-portfolio/03-late-delivery-risk/), [04 freight cost analysis](https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/) and [05 logistics dashboard](https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/). The PNG charts sit in each project's `02-visualizations/` folder, drawn by numbered scripts in `04-src/`.
+
 ## Repository structure
 
 Every project shares the same layout, and that consistency is not cosmetic: a reader who has navigated one project can navigate all five without a map. Files and folders are numbered in reading order.

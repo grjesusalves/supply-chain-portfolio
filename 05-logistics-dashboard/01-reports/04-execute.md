@@ -16,7 +16,7 @@ Freight per item rises with distance, but it is not a rate card. Total freight o
 
 ## What we deliver
 
-A weekly reader receives three things, and none of them is a Tableau workbook. First, the weekly page, already published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, whose repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). Second, the recommendation below, in which coverage, transit and the promise are three conversations, and freight a fourth that does not end in a price change. Third, the SQL that defines every number the page uses: `05-sql/01-kpi_definitions.sql`, `05-sql/02-kpi_analyze.sql` and `05-sql/03-kpi_construct.sql`.
+A weekly reader receives three things, all of them in this repository. First, the weekly page, already published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>, whose repo copy is [02-visualizations/01-logistics_weekly.html](../02-visualizations/01-logistics_weekly.html). Second, the recommendation below, in which coverage, transit and the promise are three conversations, and freight a fourth that does not end in a price change. Third, the SQL that defines every number the page uses: `05-sql/01-kpi_definitions.sql`, `05-sql/02-kpi_analyze.sql` and `05-sql/03-kpi_construct.sql`.
 
 The one-page version is [05-executive-summary.md](05-executive-summary.md), and the longer write-up is [06-business-report.md](06-business-report.md). The file is a historical extract, not a live feed, with delivered purchases from **15 Sep 2016** to **29 Aug 2018** and all purchases from **4 Sep 2016** to **17 Oct 2018**.
 
@@ -58,7 +58,7 @@ There is no dollar impact and no conversion to dollars, since the file is in Bra
 
 The dashboard is the interactive HTML page, published at <https://grjesusalves.github.io/supply-chain-portfolio/05-logistics-dashboard/>. Tooltips, the weekly date range, band highlighting and the state picker change only the view, because the KPI cards stay full-period.
 
-Tableau Public is the tool the plan named, and it was not published, so there is no Tableau Public URL to look for. Should that publication happen later, `02-visualizations/TABLEAU.md` is the sheet list, and the extracts are `03-data/02-processed/09-weekly_scorecard.csv`, `03-data/02-processed/10-distance_bands.csv` and `03-data/02-processed/11-state_coverage.csv`.
+The extracts behind the page are `03-data/02-processed/09-weekly_scorecard.csv`, `03-data/02-processed/10-distance_bands.csv` and `03-data/02-processed/11-state_coverage.csv`, and `04-src/05-make_charts.py` draws the weekly and band charts from the same files.
 
 ## Where to look
 

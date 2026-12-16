@@ -89,11 +89,11 @@ A coefficient is not savings. The savings figure is a scenario: take a stated sh
 | Lead time | Context dates only, no recommendation | USAID says line-item lead-time conclusions will not be accurate. |
 | Model | Later, in Construct: regression of freight per kg | Explanation after the scorecard, not instead of it. |
 | Tools | Python for the rollup and the model; SQL for the grouped rates | Same split as the other projects in this portfolio. |
-| Dashboard | Not in this stage | Tableau Public starts in Construct, once a clean shipment table exists, and the published story is Execute. |
+| Dashboard | Not in this stage | The dashboard starts in Construct, once a clean shipment table exists, and the published story is Execute. |
 
 ## Out of scope
 
-Demand and freight forecasting are out. So is a lead time or on-time delivery scorecard, since project 03 already owns late delivery on a different dataset; so is rebuilding a vendor's price list, because pack price and unit price describe the commodity, not the freight. Nor is this extract a guide to current market rates: the file is the 2015 SCMS delivery history, so any dollar figure is historical. Tableau Public, the executive summary and the business report are out of scope at this stage.
+Demand and freight forecasting are out. So is a lead time or on-time delivery scorecard, since project 03 already owns late delivery on a different dataset; so is rebuilding a vendor's price list, because pack price and unit price describe the commodity, not the freight. Nor is this extract a guide to current market rates: the file is the 2015 SCMS delivery history, so any dollar figure is historical. The dashboard, the executive summary and the business report are out of scope at this stage.
 
 ## What Analyze will check
 
@@ -109,10 +109,10 @@ Demand and freight forecasting are out. So is a lead time or on-time delivery sc
 
 ## Decisions locked here
 
-Money sits at `ASN/DN #` grain, subject to the constancy check; if freight is not constant inside a delivery note, the work stops and the rule is rewritten. Non-numeric freight is excluded, never zeroed, and the exclusion is reported. The headline metric is median freight per kilogram on the weighed set, with freight-to-value beside it and insurance left out. Vendor and country comparisons must survive a control for mode and shipment size before anyone is called expensive. The regression explains freight per kilogram; it does not produce the savings figure, which is a labeled scenario. No Tableau and no executive write-up come before a clean shipment table exists; Tableau Public comes in at Construct.
+Money sits at `ASN/DN #` grain, subject to the constancy check; if freight is not constant inside a delivery note, the work stops and the rule is rewritten. Non-numeric freight is excluded, never zeroed, and the exclusion is reported. The headline metric is median freight per kilogram on the weighed set, with freight-to-value beside it and insurance left out. Vendor and country comparisons must survive a control for mode and shipment size before anyone is called expensive. The regression explains freight per kilogram; it does not produce the savings figure, which is a labeled scenario. No dashboard and no executive write-up come before a clean shipment table exists; the dashboard comes in at Construct.
 
 ## Before Analyze
 
-Nothing needs downloading. `SCMS_Delivery_History_Dataset.csv` already sits in `03-data/01-raw/` on the project machine, git-ignored because of its size, and Tableau Public is not needed until Construct.
+Nothing needs downloading. `SCMS_Delivery_History_Dataset.csv` already sits in `03-data/01-raw/` on the project machine, git-ignored because of its size.
 
 Send **A** for Analyze. Any wish to keep the grain at line item, or to fold insurance into the headline cost, should be raised before sending A; otherwise both decisions stand.

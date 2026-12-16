@@ -1,6 +1,6 @@
 # Construct: freight cost (USAID SCMS)
 
-PACE stage: **Construct**. Holding weight, INCO term and one vendor constant, truck freight runs about 36% cheaper per kilogram than air, air charter about 66% dearer, and ocean cannot be told apart from air; this page shows the regression behind those statements and why none of them is a saving. The outcome is freight per kilogram on the weighed set, and the model interpreted is OLS of the log of that rate. It prices no savings scenario, writes no executive summary and publishes no Tableau workbook.
+PACE stage: **Construct**. Holding weight, INCO term and one vendor constant, truck freight runs about 36% cheaper per kilogram than air, air charter about 66% dearer, and ocean cannot be told apart from air; this page shows the regression behind those statements and why none of them is a saving. The outcome is freight per kilogram on the weighed set, and the model interpreted is OLS of the log of that rate. It prices no savings scenario, writes no executive summary and publishes no dashboard; the dashboard and the summary charts live in `02-visualizations/`.
 
 Every figure below comes from one run of `04-src/02-construct_freight.py` on the local raw file (Latin-1). The shipment table is the Yes-line rollup from `04-src/01-analyze_freight.py`; this stage neither parses freight a second way nor chooses a new grain. Metric tables are the `construct` files in `03-data/02-processed/`, the chart is `02-visualizations/05-construct_mode_coefficients.png`, and the dashboard extract is `03-data/02-processed/42-shipment_weighed.csv`. The raw CSV stays git-ignored.
 
@@ -39,8 +39,7 @@ Dropping rates above the weighed-set 95th percentile shrinks the charter premium
 | `03-data/02-processed/50-construct_orgenics_by_mode.csv` | Where the 600 Orgenics rows sit |
 | `03-data/02-processed/53-construct_run.csv` | Library version and the headline formula |
 | `02-visualizations/05-construct_mode_coefficients.png` | Mode coefficients versus Air, full model and the p95 cut |
-| `02-visualizations/42-shipment_weighed.csv` | Weighed set, one row per ASN/DN, for a later Tableau workbook |
-| `02-visualizations/TABLEAU.md` | Sheets and filters. Not a published URL |
+| `03-data/02-processed/42-shipment_weighed.csv` | Weighed set, one row per ASN/DN, which the dashboard and the summary charts summarize |
 
 No SQL file was added. `05-sql/01-kpi_freight.sql` already defines the Yes-line grouped rates, and Analyze matched them; a SQL regression would be a second, fake estimate. The coefficients come from statsmodels **0.14.4+dfsg**, with pandas **3.0.6**.
 
@@ -252,11 +251,11 @@ The fit is observational, so a coefficient is a partial association in this extr
 
 ## Dashboard extract
 
-`03-data/02-processed/42-shipment_weighed.csv` is the weighed set, **6,174** rows, one per ASN/DN, with the columns `asn_dn`, `shipment_mode`, `country`, `vendor`, `vendor_inco_term`, `weight_kg`, `freight_usd`, `freight_per_kg`, `line_item_value_sum` and `in_regression_sample`, which is 1 on the 5,963 model rows and 0 on the 211 blank-mode rows. There is no manufacturing site, no insurance and no savings column, and the included and invoiced shipments are absent from the file rather than zeros. `02-visualizations/TABLEAU.md` specifies which sheets to build and which filters to put on them. Nothing was published to Tableau Public, since this machine was not signed in; publishing belongs to Execute.
+`03-data/02-processed/42-shipment_weighed.csv` is the weighed set, **6,174** rows, one per ASN/DN, with the columns `asn_dn`, `shipment_mode`, `country`, `vendor`, `vendor_inco_term`, `weight_kg`, `freight_usd`, `freight_per_kg`, `line_item_value_sum` and `in_regression_sample`, which is 1 on the 5,963 model rows and 0 on the 211 blank-mode rows. There is no manufacturing site, no insurance and no savings column, and the included and invoiced shipments are absent from the file rather than zeros. The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), and the summary charts drawn by `04-src/04-make_charts.py` read this file's aggregates rather than its rows.
 
 ## What Execute still has to do
 
-A **savings scenario**, if one is published at all, must take a stated share of priced air shipments above a stated weight, price them at a cheaper mode's observed median freight per kilogram, and show them beside the excluded shipments and the reasons the scenario could be wrong: the goods may be unable to move by that mode, the INCO term may mean the invoice is not the real cost, and the extract covers deliveries from 2006-05-02 to 2015-09-14. The charter and ocean coefficients above are not inputs to a dollar saving, and since ocean is not distinguished from air once INCO is held constant, any 'air to ocean' dollar figure that ignores terms deserves suspicion. The **executive summary** and the **business report** remain to be written, and Key Findings, Recommendation and Impact in the project README stay empty by design. As for **Tableau Public**, the extract and the sheet list exist, but the workbook does not, and there is no URL.
+A **savings scenario**, if one is published at all, must take a stated share of priced air shipments above a stated weight, price them at a cheaper mode's observed median freight per kilogram, and show them beside the excluded shipments and the reasons the scenario could be wrong: the goods may be unable to move by that mode, the INCO term may mean the invoice is not the real cost, and the extract covers deliveries from 2006-05-02 to 2015-09-14. The charter and ocean coefficients above are not inputs to a dollar saving, and since ocean is not distinguished from air once INCO is held constant, any 'air to ocean' dollar figure that ignores terms deserves suspicion. The **executive summary** and the **business report** remain to be written, and Key Findings, Recommendation and Impact in the project README stay empty by design. The dashboard and the summary charts already exist in `02-visualizations/`.
 
 ## Before Execute
 

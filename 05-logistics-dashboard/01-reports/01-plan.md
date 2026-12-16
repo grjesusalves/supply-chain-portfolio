@@ -103,12 +103,12 @@ Those definitions live in SQL (`05-sql/01-kpi_definitions.sql`), and the dashboa
 | Weight | Joined from products, freight per kg | Stops a weight effect from being called a distance effect. |
 | Weekly page | The seven items listed above | An executive page, not the whole analysis. |
 | Tool for the metrics | SQL | The skill this project is meant to show is joins and KPI definitions. |
-| Dashboard | Tableau Public, at Construct | Not in this stage. Power BI is the fallback only if you say so before Construct. |
+| Dashboard | An interactive HTML page on GitHub Pages, at Construct | Not in this stage. |
 | Executive summary and business report | Execute | Plan only reserves `01-reports/`. |
 
 ## Out of scope
 
-A routing or warehouse-location solver is out of scope; the work may show that demand and sellers sit in different states, but it will not recommend a new building from a centroid. Carrier choice is out as well, since the files name no carrier. So is a regression leaderboard, because distance bands, the transit split and freight per kilogram make the argument, and a model is optional rather than the deliverable. Review text, payments and marketing stay out, and so does any conversion of reais to dollars, which would rest on a rate nobody observed. Tableau Public, finally, has no role at this stage.
+A routing or warehouse-location solver is out of scope; the work may show that demand and sellers sit in different states, but it will not recommend a new building from a centroid. Carrier choice is out as well, since the files name no carrier. So is a regression leaderboard, because distance bands, the transit split and freight per kilogram make the argument, and a model is optional rather than the deliverable. Review text, payments and marketing stay out, and so does any conversion of reais to dollars, which would rest on a rate nobody observed. The dashboard, finally, has no role at this stage.
 
 ## What Analyze will check
 
@@ -125,10 +125,10 @@ A routing or warehouse-location solver is out of scope; the work may show that d
 
 ## Decisions locked here
 
-Customer location is the order's customer, counted as a person with `customer_unique_id` and as demand with `order_id`. Distance is haversine kilometers between zip-prefix centroids, and missing prefixes are excluded rather than imputed. Delivery time is compared with the farthest seller on the order, while freight stays at item grain and is also shown per kilogram. The headline time is purchase-to-door, with transit beside it; on-time uses Olist's estimated date and is never the only time metric. The weekly page holds the seven items listed above, with no review score, and Tableau Public is the dashboard tool from Construct onward.
+Customer location is the order's customer, counted as a person with `customer_unique_id` and as demand with `order_id`. Distance is haversine kilometers between zip-prefix centroids, and missing prefixes are excluded rather than imputed. Delivery time is compared with the farthest seller on the order, while freight stays at item grain and is also shown per kilogram. The headline time is purchase-to-door, with transit beside it; on-time uses Olist's estimated date and is never the only time metric. The weekly page holds the seven items listed above, with no review score, and an interactive HTML page on GitHub Pages is the dashboard from Construct onward.
 
 ## Before Analyze
 
-Nothing needs downloading. The nine CSVs already sit in `03-data/01-raw/`, git-ignored, GitHub is already connected, and Tableau Public is not needed until Construct.
+Nothing needs downloading. The nine CSVs already sit in `03-data/01-raw/`, git-ignored, and GitHub is already connected.
 
-Send **A** for Analyze. Any wish to tie delivery time to the nearest seller instead of the farthest, to add review score to the weekly page, or to use Power BI instead of Tableau Public should be raised before sending A; otherwise, those decisions stand.
+Send **A** for Analyze. Any wish to tie delivery time to the nearest seller instead of the farthest, or to add review score to the weekly page, should be raised before sending A; otherwise, those decisions stand.

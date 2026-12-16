@@ -1,12 +1,12 @@
 # Execute: freight cost (USAID SCMS)
 
-PACE stage: **Execute**. The typical weighed shipment cost 7.26 USD per kilogram, and the largest dollar figure this project will put on a slide, 25.8 million USD, is an upper bound on a what-if, not a saving; this page ties together that scenario, the two write-ups and the Tableau status. It fits no new formula and publishes no workbook. The scorecard comes from Analyze and the log model from Construct, and both were checked again in `04-src/03-execute_freight.py`; where this run prints a coefficient one digit longer than [Construct](03-construct.md), the value comes from that fit, and the headline model's R-squared matched `43-construct_metrics.csv` at **0.666**.
+PACE stage: **Execute**. The typical weighed shipment cost 7.26 USD per kilogram, and the largest dollar figure this project will put on a slide, 25.8 million USD, is an upper bound on a what-if, not a saving; this page ties together that scenario, the two write-ups and the dashboard. It fits no new formula and publishes no workbook. The scorecard comes from Analyze and the log model from Construct, and both were checked again in `04-src/03-execute_freight.py`; where this run prints a coefficient one digit longer than [Construct](03-construct.md), the value comes from that fit, and the headline model's R-squared matched `43-construct_metrics.csv` at **0.666**.
 
 ## How I would say this in an interview
 
 I would lead with the decision. The typical weighed shipment costs **7.26 USD** per kilogram, not the mean of **38.93 USD**, and on the median, air is the expensive mode. Charter's 66% premium is not a planning factor; the cautious figure, after dropping rates above the weighed-set 95th percentile, is about 21%, and even that is not dollars. Orgenics stays high. No country keeps its uncontrolled lead. Ocean's cheap median is tangled with DDP, on **193** of **282** model rows.
 
-The dollar figure is a what-if. Weighed air at or above the weighed-set median weight, **1,054.5** kg, is priced at the observed truck median on that slice, **1.53 USD** per kilogram, but only where the air rate is higher: **1,477** notes, **4.76 million** kg, actual freight of **33.1 million USD** and a difference of **25.8 million USD**. A 25% share of that gap is **6.45 million USD**. Both are upper bounds. The **593** included-in-price shipments and the **239** invoiced-separately shipments are not in the figure, and the prices run from **2006-05-02** to **2015-09-14**. No Tableau Public workbook was published.
+The dollar figure is a what-if. Weighed air at or above the weighed-set median weight, **1,054.5** kg, is priced at the observed truck median on that slice, **1.53 USD** per kilogram, but only where the air rate is higher: **1,477** notes, **4.76 million** kg, actual freight of **33.1 million USD** and a difference of **25.8 million USD**. A 25% share of that gap is **6.45 million USD**. Both are upper bounds. The **593** included-in-price shipments and the **239** invoiced-separately shipments are not in the figure, and the prices run from **2006-05-02** to **2015-09-14**.
 
 ## What I deliver
 
@@ -38,11 +38,11 @@ Several groups are excluded from the sum, and none is treated as a zero: the 593
 
 Five things could make the figure wrong. First, truck may not be feasible for the lane, the lead time, the cold chain or the commodity. Second, INCO terms can hide freight in the goods price. Third, the dollars date from 2006 to 2015. Fourth, the Yes-line rule itself is a choice. Fifth, and in the scenario's favor, the 4 kg charter (`DN-1683`, about **31,088 USD** per kilogram) sits outside this weight cut and is not the source of the gap.
 
-## Where Tableau Public fits
+## Where the dashboard fits
 
 `03-data/02-processed/42-shipment_weighed.csv` is the weighed set, **6,174** rows, which this stage checked against the Yes-line rollup. It was not rewritten, and it carries no savings column, because a summed counterfactual on that file would look like an invoice; the what-if stays in the scenario CSVs.
 
-`02-visualizations/TABLEAU.md` lists the sheets a public workbook should contain. Publishing that workbook is a manual step; this stage neither logged in nor published, and there is no public URL.
+The interactive dashboard, [02-visualizations/01-freight_dashboard.html](../02-visualizations/01-freight_dashboard.html), summarizes that file with a mode picker and sortable tables, and GitHub Pages serves it at <https://grjesusalves.github.io/supply-chain-portfolio/04-freight-cost-analysis/>; the summary charts come from `04-src/04-make_charts.py`.
 
 ## Where to look
 

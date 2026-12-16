@@ -2,7 +2,7 @@
 
 PACE stage: **Analyze**. Of 110,189 delivered items, 70,328 cross a state line, and that single count already says more about this network than any map would; this page checks the grain, builds distance, and sets delivery time and freight beside that distance. It neither builds the dashboard, nor freezes the distance bands, nor writes a recommendation.
 
-The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from `04-src/01-analyze_logistics.py`, run on the local raw files rather than a fresh download; the joins and the KPI filters are the SQL in `05-sql/02-kpi_analyze.sql`, the aggregate tables sit in `03-data/02-processed/`, and the charts in `02-visualizations/`. The raw CSVs stay git-ignored. Purchase timestamps in the file carry no timezone, so they are reported as stored, and the currency is Brazilian reais throughout, with nothing converted.
+Every figure comes from `04-src/01-analyze_logistics.py`, run on the local raw files rather than a fresh download; the joins and the KPI filters are the SQL in `05-sql/02-kpi_analyze.sql`, the aggregate tables sit in `03-data/02-processed/`, and the charts in `02-visualizations/`. The raw CSVs stay git-ignored. Purchase timestamps in the file carry no timezone, so they are reported as stored, and the currency is Brazilian reais throughout, with nothing converted.
 
 ## What was checked
 

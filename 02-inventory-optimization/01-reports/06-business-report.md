@@ -33,7 +33,7 @@ The planning forecast is `lgbm`, and `actual` only scores the policy; it is not 
 
 ![Share of items vs share of units by class](../02-visualizations/05-items_vs_units_by_class.png)
 
-Class A therefore runs to **558** items for about 80% of units, hardly a short list, and even after the ten busiest items the cumulative share is still under 13%. Volume is spread thinly across many products, and the policy below covers those 558 items and nothing else.
+Class A runs to **558** items for about 80% of units, hardly a short list, and even after the ten busiest items the cumulative share is still under 13%. Volume is spread thinly across many products, and the policy below covers those 558 items and nothing else.
 
 ## The forecast the policy used
 

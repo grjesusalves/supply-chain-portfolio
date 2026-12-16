@@ -2,7 +2,7 @@
 
 PACE stage: **Analyze**. On the typical weighed shipment in this extract, freight cost about 7.26 USD per kilogram, yet the mean is above 38, because a single 4 kg air charter billed 124,351 USD; this page explains how those numbers were earned and why the median, not the mean, is the figure to quote. It checks the grain, classifies the freight and weight text, records that the raw-string gate failed, and then computes the scorecard under the Yes-line rule accepted on 2026-09-29. It publishes median freight per kilogram on the weighed set, with the mean beside it, and freight divided by the sum of line item value. It fits no regression, prices no savings scenario and builds no dashboard.
 
-The checks below are the ones [the plan](01-plan.md) said Analyze would confirm. Every figure comes from one run of `04-src/01-analyze_freight.py` on the local raw file. Aggregate tables are in `03-data/02-processed/`; the line-level classes, the constancy counts and the Yes-line rates that SQLite can express are in `05-sql/01-kpi_freight.sql`; and the charts are in `02-visualizations/`. The raw CSV stays git-ignored.
+Every figure comes from one run of `04-src/01-analyze_freight.py` on the local raw file. Aggregate tables are in `03-data/02-processed/`; the line-level classes, the constancy counts and the Yes-line rates that SQLite can express are in `05-sql/01-kpi_freight.sql`; and the charts are in `02-visualizations/`. The raw CSV stays git-ignored.
 
 ## What was checked
 

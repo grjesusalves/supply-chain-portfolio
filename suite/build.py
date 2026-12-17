@@ -10,7 +10,7 @@ ROOT = HERE.parent
 PROJECTS = runpy.run_path(str(ROOT / '01-visualizations/06-sync_visualizations.py'))['PROJECTS']
 FILES = ['ca3_foods_dashboard', 'class_a_policy_dashboard', 'late_delivery_dashboard',
          'freight_dashboard', 'logistics_weekly']
-TITLES = ['Supply Chain Intelligence Suite', 'Demand forecasting', 'Inventory optimization',
+TITLES = ['Supply Chain Portfolio', 'Demand forecasting', 'Inventory optimization',
           'Late delivery risk', 'Freight cost analysis', 'Logistics network']
 THEMES = ['102A43 2457A7 60A5FA', '102A43 2457A7 60A5FA', '123D32 087F68 56BFA4',
           '591C31 A63450 D99B58', '46341C A47524 D4AF63', '302653 6750A4 A393D6']

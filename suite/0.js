@@ -58,7 +58,7 @@ const cases = [
 root.className = "home";
 root.innerHTML =
   `<section class="intro"><div class="eyebrow">Guilherme Alves &nbsp; / &nbsp; Business Analytics &nbsp; · &nbsp; UMass Amherst</div>
-<h1>Supply Chain Intelligence Suite</h1>
+<h1>Supply Chain Portfolio</h1>
 <p class="decision">Five operating decisions, from what to stock at a Walmart store to where Brazilian customers wait the longest.</p></section>
 <div class="flex"><span class="tag">Interactive dashboards &nbsp; / &nbsp; 01 – 05</span><a href="${repo}">View research &amp; code ↗</a></div>` +
   cases

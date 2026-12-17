@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Supply chain portfolio</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply chain analytics portfolio: dashboards</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 720px; margin: 48px auto; padding: 0 20px; color: #1d1b17; background: #f7f4ee; line-height: 1.55; }
+  h1 { font-size: 1.7rem; margin-bottom: 4px; }
+  p.lede { color: #4a463e; }
+  ol { padding-left: 1.2em; }
+  li { margin: 14px 0; }
+  a { color: #1f4e79; }
+  span.q { display: block; color: #5c584f; font-size: 0.95rem; }
+</style>
+</head>
 <body>
-<p><a href="05-logistics-dashboard/">Weekly logistics review</a></p>
+<h1>Supply chain analytics portfolio</h1>
+<p class="lede">Five projects, five interactive dashboards, each built from the processed tables in its project folder. Every figure on these pages can be traced back to a CSV in the <a href="https://github.com/grjesusalves/supply-chain-portfolio">repository</a>.</p>
+<ol>
+  <li><a href="01-demand-forecasting/">Demand forecasting: CA_3 foods</a><span class="q">How much better than a seasonal naive forecast does LightGBM do on a 28-day holdout?</span></li>
+  <li><a href="02-inventory-optimization/">Inventory optimization: class A policy</a><span class="q">What safety stock and reorder point does each class A item need for its service target?</span></li>
+  <li><a href="03-late-delivery-risk/">Late delivery risk</a><span class="q">Which orders arrive late, and what can be known before they ship?</span></li>
+  <li><a href="04-freight-cost-analysis/">Freight cost per kilogram</a><span class="q">What does a typical shipment cost per kilogram, and where does the rate stay high?</span></li>
+  <li><a href="05-logistics-dashboard/">Weekly logistics review</a><span class="q">Where do customers sit relative to sellers, and what does distance do to delivery time and freight?</span></li>
+</ol>
 </body>
 </html>

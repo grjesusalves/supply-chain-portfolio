@@ -118,7 +118,6 @@ def main() -> None:
 </head>
 <body>
 <main>
-  <p class="meta">PACE Execute · Walmart M5 · FOODS at store CA_3 · class A only · nothing was rerun for this page</p>
   <h1>CA_3 class A inventory policy</h1>
   <p class="lede">Of the 1,437 food items at CA_3, 558 sold about 80% of the units, and for those 558 the question was which reorder point and safety stock keep the unfilled share of units under 5% while holding as few units as possible. The answer is the policy in <code>06-policy.csv</code>: about {unfilled:.1f}% of class A units go unfilled, and no item exceeds the cap. The data records no costs, so no dollar saving is claimed.</p>
 
@@ -148,7 +147,7 @@ def main() -> None:
   <h2>What not to conclude</h2>
   <p>Although the unit cap was met, about {cyc_share:.0f}% of cycles had a stockout, and most items complete only about four cycles in this window; the shelf should therefore not be managed by cycle service. The lead time is an assumed 7 days, since the data records none, and the shelf opened on 2016-04-25 at the reorder point, with the first receipt on 2016-05-02. The safety stocks were searched against the LightGBM forecast as it stands, so it should not be debiased before ordering. Finally, these files hold no unit cost, holding cost rate or order cost; there is no dollar saving to claim.</p>
 
-  <footer>Built by <code>04-src/04-build_dashboard.py</code> from <code>03-data/02-processed/07-policy_summary.csv</code> and <code>08-class_a_policy.csv</code>, class A only, with no new simulation. Source: <a href="https://github.com/grjesusalves/supply-chain-portfolio/tree/main/02-inventory-optimization">02-inventory-optimization on GitHub</a>.</footer>
+  <footer>Built by <code>04-src/04-build_dashboard.py</code> from <code>03-data/02-processed/07-policy_summary.csv</code> and <code>08-class_a_policy.csv</code>, class A only, with no new simulation.</footer>
 </main>
 <script id="policy" type="application/json">{data}</script>
 <script>{SCRIPT}</script>

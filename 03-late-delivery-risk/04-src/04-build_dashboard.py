@@ -145,7 +145,6 @@ def main() -> None:
 </head>
 <body>
 <main>
-  <p class="meta">PACE Execute · DataCo supply chain · non-canceled order lines · no model was refit for this page</p>
   <h1>Late delivery is the shipping mode</h1>
   <p class="lede">First Class is late on every one of its {int(fc.lines):,} lines, and on held-out orders neither model beat a rule that knows only the shipping mode. The question was which order lines miss the promised date and whether a classifier can rank them better than the mode; it cannot, so the answer is to manage the mode.</p>
 
@@ -183,7 +182,7 @@ def main() -> None:
   <h2>What to do</h2>
   <p>Fix the First Class promise or the operation behind it, because the promise is 1 day and delivery takes 2 on all {int(fc.lines):,} non-canceled First Class lines. Second Class is the other mode to manage, late on {int(sec.late_lines):,} of {int(sec.lines):,} lines with a median slip of {int(sec.median_slip)} days. Deploy neither classifier, and set no threshold on one. The file records no cost for a late day, so there is no dollar figure here.</p>
 
-  <footer>Built by <code>04-src/04-build_dashboard.py</code> from the tables in <code>03-data/02-processed</code>, with no model refit. Source: <a href="{REPO}">03-late-delivery-risk on GitHub</a>.</footer>
+  <footer>Built by <code>04-src/04-build_dashboard.py</code> from the tables in <code>03-data/02-processed</code>, with no model refit.</footer>
 </main>
 <script id="data" type="application/json">{json.dumps(data)}</script>
 <script>{SCRIPT}</script>

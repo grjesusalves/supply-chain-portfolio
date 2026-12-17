@@ -1,238 +1,1365 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CA_3 food forecast: 28-day holdout dashboard</title>
-<style>
-  :root { color-scheme: light; }
-  body { margin: 0; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; background: #f7f4ee; color: #1c1915; }
-  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
-  h1 { font-size: 1.7rem; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.02em; }
-  h2 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 8px; }
-  p, li { line-height: 1.45; }
-  .lede { font-size: 1.05rem; max-width: 68ch; }
-  .meta { color: #5c584f; font-family: "Segoe UI", sans-serif; font-size: 0.92rem; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
-  .card { background: #fff; border: 1px solid #e2dcd0; border-radius: 10px; padding: 12px 14px; }
-  .card .k { font-family: "Segoe UI", sans-serif; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: #5c584f; }
-  .card .v { font-size: 1.55rem; margin-top: 4px; }
-  .card .s { font-family: "Segoe UI", sans-serif; font-size: 0.85rem; color: #3d3a34; }
-  .win { color: #0f6b4c; }
-  .high { color: #8a4b08; }
-  figure { margin: 12px 0; background: #fff; border: 1px solid #e2dcd0; border-radius: 10px; padding: 12px; }
-  figcaption { font-family: "Segoe UI", sans-serif; font-size: 0.85rem; color: #5c584f; margin-top: 6px; }
-  .legend { font-family: "Segoe UI", sans-serif; font-size: 0.85rem; display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 8px; }
-  .swatch { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; }
-  table { width: 100%; border-collapse: collapse; background: #fff; font-family: "Segoe UI", sans-serif; font-size: 0.88rem; }
-  th, td { border-bottom: 1px solid #eee8de; padding: 6px 8px; text-align: left; }
-  th { background: #1f4e79; color: #fff; font-weight: 600; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .note { font-family: "Segoe UI", sans-serif; font-size: 0.9rem; background: #fff8e8; border-left: 4px solid #c47b2b; padding: 10px 12px; }
-  img.chart { max-width: 100%; height: auto; display: block; }
-  footer { margin-top: 28px; font-family: "Segoe UI", sans-serif; font-size: 0.82rem; color: #5c584f; }
-</style>
-</head>
-<body>
-<main>
-  <h1>CA_3 food demand, 28-day holdout</h1>
-  <p class="lede">Over 28 days, store CA_3 sold 109,870 food units. LightGBM forecasts them with a lower WAPE than a copy of the same weekday four weeks earlier; both forecasts, however, run high, so the miss points toward extra inventory rather than empty shelves.</p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="k">WAPE · the one to quote</div>
-      <div class="v win">64.9%</div>
-      <div class="s">LightGBM, against 77.7% for lag-28.</div>
-    </div>
-    <div class="card">
-      <div class="k">MAPE · actual &gt; 0 only</div>
-      <div class="v">56.3%</div>
-      <div class="s">LightGBM, against 87.8% for lag-28, on the 25,302 of 40,236 item-days with sales.</div>
-    </div>
-    <div class="card">
-      <div class="k">Bias · both high</div>
-      <div class="v high">+2.6%</div>
-      <div class="s">LightGBM, against +1.1% for lag-28; both plan extra inventory.</div>
-    </div>
-    <div class="card">
-      <div class="k">Holdout units</div>
-      <div class="v">109,870</div>
-      <div class="s">1,437 series · 2016-04-25 to 2016-05-22</div>
-    </div>
-  </div>
-
-  <h2>Daily total: actual vs both forecasts</h2>
-  <p class="meta">Hover over the chart to read any day; click a name in the legend to hide or show its line.</p>
-  <div class="legend">
-    <span class="toggle" data-series="actual"><i class="swatch" style="background:#1f4e79"></i>Actual</span>
-    <span class="toggle" data-series="baseline"><i class="swatch" style="background:#c47b2b"></i>Lag-28 baseline</span>
-    <span class="toggle" data-series="lgbm"><i class="swatch" style="background:#0f6b4c"></i>LightGBM</span>
-    <span><i class="swatch" style="background:#f3e2b8; height:10px"></i>SNAP days (May 1 to 10)</span>
-  </div>
-  <figure>
-    <svg viewBox="0 0 980 440" width="100%" role="img" aria-label="Daily CA_3 FOODS units, actual versus lag-28 and LightGBM, 28 holdout days">
-      <rect x="0" y="0" width="980" height="440" fill="#ffffff"/>
-      <rect x="242.15" y="24" width="334.81" height="368" fill="#f3e2b8" opacity="0.85"/>
-      <line x1="58" y1="392.00" x2="962" y2="392.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="396.00" text-anchor="end" font-size="11" fill="#5c584f">0</text><line x1="58" y1="300.00" x2="962" y2="300.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="304.00" text-anchor="end" font-size="11" fill="#5c584f">1,400</text><line x1="58" y1="208.00" x2="962" y2="208.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="212.00" text-anchor="end" font-size="11" fill="#5c584f">2,800</text><line x1="58" y1="116.00" x2="962" y2="116.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="120.00" text-anchor="end" font-size="11" fill="#5c584f">4,200</text><line x1="58" y1="24.00" x2="962" y2="24.00" stroke="#e6e2da" stroke-width="1"/><text x="50" y="28.00" text-anchor="end" font-size="11" fill="#5c584f">5,600</text>
-      <path d="M58.00,172.84 L91.48,162.46 L124.96,175.21 L158.44,166.47 L191.93,130.65 L225.41,98.52 L258.89,52.19 L292.37,116.33 L325.85,120.47 L359.33,140.38 L392.81,151.03 L426.30,133.28 L459.78,69.34 L493.26,33.66 L526.74,115.87 L560.22,149.38 L593.70,168.37 L627.19,172.25 L660.67,163.91 L694.15,108.97 L727.63,55.08 L761.11,140.51 L794.59,164.10 L828.07,176.06 L861.56,191.18 L895.04,167.98 L928.52,98.98 L962.00,83.27" data-series="baseline" fill="none" stroke="#c47b2b" stroke-width="2" stroke-dasharray="5 3"/>
-      <path d="M58.00,132.23 L91.48,150.57 L124.96,155.25 L158.44,154.43 L191.93,143.54 L225.41,94.84 L258.89,85.01 L292.37,117.50 L325.85,129.75 L359.33,132.72 L392.81,134.06 L426.30,126.06 L459.78,83.32 L493.26,74.76 L526.74,109.89 L560.22,127.33 L593.70,150.56 L627.19,151.54 L660.67,148.32 L694.15,101.79 L727.63,93.62 L761.11,133.78 L794.59,154.72 L828.07,157.72 L861.56,159.90 L895.04,155.51 L928.52,108.72 L962.00,102.90" data-series="lgbm" fill="none" stroke="#0f6b4c" stroke-width="2.2"/>
-      <path d="M58.00,122.18 L91.48,182.90 L124.96,179.48 L158.44,187.30 L191.93,161.80 L225.41,108.44 L258.89,71.45 L292.37,118.76 L325.85,136.83 L359.33,121.72 L392.81,153.92 L426.30,152.60 L459.78,95.69 L493.26,107.65 L526.74,90.83 L560.22,137.36 L593.70,154.44 L627.19,187.30 L660.67,138.08 L694.15,108.71 L727.63,64.74 L761.11,149.84 L794.59,162.59 L828.07,166.93 L861.56,164.89 L895.04,162.20 L928.52,108.44 L962.00,58.89" data-series="actual" fill="none" stroke="#1f4e79" stroke-width="2.4"/>
-      <circle data-series="actual" cx="58.00" cy="122.18" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="91.48" cy="182.90" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="124.96" cy="179.48" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="158.44" cy="187.30" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="191.93" cy="161.80" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="225.41" cy="108.44" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="258.89" cy="71.45" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="292.37" cy="118.76" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="325.85" cy="136.83" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="359.33" cy="121.72" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="392.81" cy="153.92" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="426.30" cy="152.60" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="459.78" cy="95.69" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="493.26" cy="107.65" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="526.74" cy="90.83" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="560.22" cy="137.36" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="593.70" cy="154.44" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="627.19" cy="187.30" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="660.67" cy="138.08" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="694.15" cy="108.71" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="727.63" cy="64.74" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="761.11" cy="149.84" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="794.59" cy="162.59" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="828.07" cy="166.93" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="861.56" cy="164.89" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="895.04" cy="162.20" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="928.52" cy="108.44" r="2.4" fill="#1f4e79"/><circle data-series="actual" cx="962.00" cy="58.89" r="2.4" fill="#1f4e79"/>
-      <text x="58.00" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-25</text><text x="124.96" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-27</text><text x="191.93" y="408" text-anchor="middle" font-size="10" fill="#5c584f">04-29</text><text x="258.89" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-01</text><text x="325.85" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-03</text><text x="392.81" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-05</text><text x="459.78" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-07</text><text x="526.74" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-09</text><text x="593.70" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-11</text><text x="660.67" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-13</text><text x="727.63" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-15</text><text x="794.59" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-17</text><text x="861.56" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-19</text><text x="928.52" y="408" text-anchor="middle" font-size="10" fill="#5c584f">05-21</text>
-      <text x="58" y="16" font-size="12" fill="#5c584f">Units (sum of 1,437 items)</text>
-    </svg>
-    <figcaption>Each line is the daily sum over all 1,437 items from <code>20-ca3_foods_holdout_predictions.csv</code>, that is, the Construct result redrawn rather than a new model. The shaded band marks the California SNAP window (2016-05-01 to 2016-05-10), and both forecasts keep the weekend peaks.</figcaption>
-  </figure>
-
-  <h2>Scorecard</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Model</th>
-        <th class="num">WAPE</th>
-        <th class="num">MAPE</th>
-        <th class="num">Bias</th>
-        <th class="num">Sum of absolute error</th>
-        <th class="num">Sum of forecast minus actual</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Seasonal naive (lag-28)</td>
-        <td class="num">77.7%</td>
-        <td class="num">87.8%</td>
-        <td class="num">+1.1%</td>
-        <td class="num">85,369.0</td>
-        <td class="num">1,175.0</td>
-      </tr>
-      <tr>
-        <td>LightGBM</td>
-        <td class="num">64.9%</td>
-        <td class="num">56.3%</td>
-        <td class="num">+2.6%</td>
-        <td class="num">71,314.0</td>
-        <td class="num">2,824.6</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="meta">The scores are the Construct ratios written as percents to one decimal; the unit sums come from the same file.</p>
-
-  <h2>What to do with this</h2>
-  <p>Use LightGBM for CA_3 food replenishment planning and keep the lag-28 forecast as the benchmark at every refresh; no dollar savings are claimed, because none were calculated. The one clear exception is FOODS_3_090, the busiest item (250,502 training units and 3,357 in the holdout), on which the baseline's WAPE of 19.7% beats LightGBM's 21.3%. Other stores, other categories and inventory policy lie outside this page; inventory is project 02.</p>
-  <p class="note">A high forecast means extra inventory, not protection against stockouts. Although its absolute error is smaller, LightGBM runs higher than the baseline (+2.6% against +1.1%); and given that about 66% of California item-days are zeros, WAPE is the headline, not MAPE.</p>
-
-  <h2>Daily totals</h2>
-  <p class="meta">Click a column header to sort.</p>
-  <table>
-    <thead>
-      <tr>
-        <th>Date</th><th>Weekday</th>
-        <th class="num">Actual</th>
-        <th class="num">Lag-28</th>
-        <th class="num">LightGBM</th>
-        <th class="num">Lag-28 minus actual</th>
-        <th class="num">LightGBM minus actual</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>2016-04-25</td><td>Monday</td><td class='num'>4,106</td><td class='num'>3,335</td><td class='num'>3,953.1</td><td class='num'>-771</td><td class='num'>-152.9</td></tr><tr><td>2016-04-26</td><td>Tuesday</td><td class='num'>3,182</td><td class='num'>3,493</td><td class='num'>3,673.9</td><td class='num'>311</td><td class='num'>491.9</td></tr><tr><td>2016-04-27</td><td>Wednesday</td><td class='num'>3,234</td><td class='num'>3,299</td><td class='num'>3,602.7</td><td class='num'>65</td><td class='num'>368.7</td></tr><tr><td>2016-04-28</td><td>Thursday</td><td class='num'>3,115</td><td class='num'>3,432</td><td class='num'>3,615.1</td><td class='num'>317</td><td class='num'>500.1</td></tr><tr><td>2016-04-29</td><td>Friday</td><td class='num'>3,503</td><td class='num'>3,977</td><td class='num'>3,781.0</td><td class='num'>474</td><td class='num'>278.0</td></tr><tr><td>2016-04-30</td><td>Saturday</td><td class='num'>4,315</td><td class='num'>4,466</td><td class='num'>4,522.0</td><td class='num'>151</td><td class='num'>207.0</td></tr><tr><td>2016-05-01</td><td>Sunday</td><td class='num'>4,878</td><td class='num'>5,171</td><td class='num'>4,671.5</td><td class='num'>293</td><td class='num'>-206.5</td></tr><tr><td>2016-05-02</td><td>Monday</td><td class='num'>4,158</td><td class='num'>4,195</td><td class='num'>4,177.2</td><td class='num'>37</td><td class='num'>19.2</td></tr><tr><td>2016-05-03</td><td>Tuesday</td><td class='num'>3,883</td><td class='num'>4,132</td><td class='num'>3,990.7</td><td class='num'>249</td><td class='num'>107.7</td></tr><tr><td>2016-05-04</td><td>Wednesday</td><td class='num'>4,113</td><td class='num'>3,829</td><td class='num'>3,945.6</td><td class='num'>-284</td><td class='num'>-167.4</td></tr><tr><td>2016-05-05</td><td>Thursday</td><td class='num'>3,623</td><td class='num'>3,667</td><td class='num'>3,925.2</td><td class='num'>44</td><td class='num'>302.2</td></tr><tr><td>2016-05-06</td><td>Friday</td><td class='num'>3,643</td><td class='num'>3,937</td><td class='num'>4,046.9</td><td class='num'>294</td><td class='num'>403.9</td></tr><tr><td>2016-05-07</td><td>Saturday</td><td class='num'>4,509</td><td class='num'>4,910</td><td class='num'>4,697.2</td><td class='num'>401</td><td class='num'>188.2</td></tr><tr><td>2016-05-08</td><td>Sunday</td><td class='num'>4,327</td><td class='num'>5,453</td><td class='num'>4,827.5</td><td class='num'>1,126</td><td class='num'>500.5</td></tr><tr><td>2016-05-09</td><td>Monday</td><td class='num'>4,583</td><td class='num'>4,202</td><td class='num'>4,293.0</td><td class='num'>-381</td><td class='num'>-290.0</td></tr><tr><td>2016-05-10</td><td>Tuesday</td><td class='num'>3,875</td><td class='num'>3,692</td><td class='num'>4,027.6</td><td class='num'>-183</td><td class='num'>152.6</td></tr><tr><td>2016-05-11</td><td>Wednesday</td><td class='num'>3,615</td><td class='num'>3,403</td><td class='num'>3,674.2</td><td class='num'>-212</td><td class='num'>59.2</td></tr><tr><td>2016-05-12</td><td>Thursday</td><td class='num'>3,115</td><td class='num'>3,344</td><td class='num'>3,659.2</td><td class='num'>229</td><td class='num'>544.2</td></tr><tr><td>2016-05-13</td><td>Friday</td><td class='num'>3,864</td><td class='num'>3,471</td><td class='num'>3,708.1</td><td class='num'>-393</td><td class='num'>-155.9</td></tr><tr><td>2016-05-14</td><td>Saturday</td><td class='num'>4,311</td><td class='num'>4,307</td><td class='num'>4,416.2</td><td class='num'>-4</td><td class='num'>105.2</td></tr><tr><td>2016-05-15</td><td>Sunday</td><td class='num'>4,980</td><td class='num'>5,127</td><td class='num'>4,540.6</td><td class='num'>147</td><td class='num'>-439.4</td></tr><tr><td>2016-05-16</td><td>Monday</td><td class='num'>3,685</td><td class='num'>3,827</td><td class='num'>3,929.4</td><td class='num'>142</td><td class='num'>244.4</td></tr><tr><td>2016-05-17</td><td>Tuesday</td><td class='num'>3,491</td><td class='num'>3,468</td><td class='num'>3,610.8</td><td class='num'>-23</td><td class='num'>119.8</td></tr><tr><td>2016-05-18</td><td>Wednesday</td><td class='num'>3,425</td><td class='num'>3,286</td><td class='num'>3,565.1</td><td class='num'>-139</td><td class='num'>140.1</td></tr><tr><td>2016-05-19</td><td>Thursday</td><td class='num'>3,456</td><td class='num'>3,056</td><td class='num'>3,531.9</td><td class='num'>-400</td><td class='num'>75.9</td></tr><tr><td>2016-05-20</td><td>Friday</td><td class='num'>3,497</td><td class='num'>3,409</td><td class='num'>3,598.8</td><td class='num'>-88</td><td class='num'>101.8</td></tr><tr><td>2016-05-21</td><td>Saturday</td><td class='num'>4,315</td><td class='num'>4,459</td><td class='num'>4,310.8</td><td class='num'>144</td><td class='num'>-4.2</td></tr><tr><td>2016-05-22</td><td>Sunday</td><td class='num'>5,069</td><td class='num'>4,698</td><td class='num'>4,399.3</td><td class='num'>-371</td><td class='num'>-669.7</td></tr>
-      <tr>
-        <td colspan="2"><strong>Total</strong></td>
-        <td class="num"><strong>109,870</strong></td>
-        <td class="num"><strong>111,045</strong></td>
-        <td class="num"><strong>112,694.6</strong></td>
-        <td class="num"><strong>1,175</strong></td>
-        <td class="num"><strong>2,824.6</strong></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="meta">The total row adds the rounded daily LightGBM values; the exact sum of forecast minus actual is about 2,825. Actual and lag-28 values are whole units.</p>
-
-  <footer>
-    <pre id="series" hidden>2016-04-25,4106.000000,3335.000000,3953.061808
-2016-04-26,3182.000000,3493.000000,3673.875654
-2016-04-27,3234.000000,3299.000000,3602.655764
-2016-04-28,3115.000000,3432.000000,3615.120256
-2016-04-29,3503.000000,3977.000000,3780.963008
-2016-04-30,4315.000000,4466.000000,4522.006969
-2016-05-01,4878.000000,5171.000000,4671.527366
-2016-05-02,4158.000000,4195.000000,4177.152925
-2016-05-03,3883.000000,4132.000000,3990.705338
-2016-05-04,4113.000000,3829.000000,3945.629166
-2016-05-05,3623.000000,3667.000000,3925.221875
-2016-05-06,3643.000000,3937.000000,4046.880442
-2016-05-07,4509.000000,4910.000000,4697.246674
-2016-05-08,4327.000000,5453.000000,4827.530914
-2016-05-09,4583.000000,4202.000000,4293.000083
-2016-05-10,3875.000000,3692.000000,4027.575420
-2016-05-11,3615.000000,3403.000000,3674.160207
-2016-05-12,3115.000000,3344.000000,3659.229732
-2016-05-13,3864.000000,3471.000000,3708.118659
-2016-05-14,4311.000000,4307.000000,4416.169006
-2016-05-15,4980.000000,5127.000000,4540.628797
-2016-05-16,3685.000000,3827.000000,3929.379955
-2016-05-17,3491.000000,3468.000000,3610.763173
-2016-05-18,3425.000000,3286.000000,3565.078900
-2016-05-19,3456.000000,3056.000000,3531.936169
-2016-05-20,3497.000000,3409.000000,3598.834471
-2016-05-21,4315.000000,4459.000000,4310.824804
-2016-05-22,5069.000000,4698.000000,4399.323369</pre>
-  </footer>
-</main>
-<script>
-  // Checks that the embedded series has 28 days and that actual units add up to 109,870.
-  const lines = document.getElementById("series").textContent.trim().split(/\n/);
-  let actual = 0;
-  for (const line of lines) {
-    const parts = line.split(",");
-    actual += Number(parts[1]);
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102A43"><link rel="icon" href="data:,">
+<title>Demand forecasting | Guilherme Alves</title>
+<style>:root{--ink:#102A43;--brand:#2457A7;--accent:#60A5FA}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --line: #dce3eb;
+  --muted: #526174;
+  --bg: #f5f7fa;
+  --pale: color-mix(in srgb, var(--brand) 7%, white);
+  --key: color-mix(in srgb, var(--brand) 82%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  font:
+    14px/1.48 Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+a {
+  text-decoration: none;
+  color: var(--key);
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #1684de;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  background: white;
+  padding: 10px;
+}
+.skip:focus {
+  top: 2px;
+  z-index: 9;
+}
+main,
+.nav,
+footer {
+  width: min(1240px, 92%);
+  margin: auto;
+}
+header {
+  color: white;
+  background: var(--ink);
+}
+.nav,
+.flex,
+.tools,
+.logo,
+nav,
+.actions,
+.segment,
+.brand,
+.tab,
+.download {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav,
+.flex,
+footer {
+  justify-content: space-between;
+}
+.nav {
+  min-height: 64px;
+}
+.nav a {
+  color: white;
+  white-space: nowrap;
+}
+.nav a:hover {
+  text-decoration: none;
+}
+.logo {
+  font: 21px var(--serif);
+  letter-spacing: -0.4px;
+}
+.logo svg {
+  color: var(--accent);
+}
+nav {
+  gap: 24px;
+}
+nav a {
+  font-size: 13px;
+  opacity: 0.8;
+  border-bottom: 3px solid transparent;
+  padding: 23px 0 19px;
+}
+nav a[aria-current],
+nav a:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.source {
+  font-size: 13px;
+  border: 1px solid #ffffff55;
+  padding: 7px 12px;
+  border-radius: 5px;
+}
+main {
+  padding: 30px 0;
+}
+.tools,
+.flex,
+.actions {
+  flex-wrap: wrap;
+}
+.tools {
+  gap: 8px;
+}
+.actions {
+  margin-top: 20px;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1 {
+  color: var(--ink);
+  font: clamp(30px, 3vw, 44px)/1.12 var(--serif);
+  letter-spacing: -0.95px;
+  margin: 10px 0;
+}
+h2 {
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+h3 {
+  font-size: 15px;
+  color: var(--ink);
+}
+.eyebrow,
+.tag {
+  color: var(--key);
+  font-size: 11px;
+  letter-spacing: 1.45px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tag {
+  color: var(--muted);
+  font-size: 10px;
+}
+.meta,
+small,
+.sub,
+footer {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sub {
+  margin: 5px 0 16px;
+}
+.decision {
+  font-size: 16px;
+  color: #36465a;
+  max-width: 1000px;
+}
+.decision strong {
+  color: var(--key);
+}
+button,
+select,
+input,
+.btn {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 8px 11px;
+  border: 1px solid #ccd5df;
+  background: white;
+  border-radius: 5px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select,
+.btn {
+  cursor: pointer;
+  font-weight: 550;
+}
+button:hover,
+.btn:hover,
+select:hover {
+  background: var(--pale);
+  border-color: var(--brand);
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+input[type="range"] {
+  accent-color: var(--brand);
+  width: 100%;
+  padding: 0;
+}
+.segment {
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+.segment button {
+  padding: 5px 10px;
+  background: none;
+  border: 0;
+  font-weight: 500;
+  border-radius: 4px;
+}
+.segment button[aria-pressed="true"],
+.solid,
+.solid:hover {
+  color: white;
+  background: var(--ink);
+}
+.segment button:hover {
+  box-shadow: inset 0 0 0 1px var(--key);
+}
+.kpis,
+.panel,
+.brief,
+.entry,
+.read {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px #102a4304;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  margin: 22px 0 18px;
+  overflow: hidden;
+}
+.metric,
+.metric:hover {
+  border: none;
+  border-right: 1px solid var(--line);
+  text-align: left;
+  padding: 17px 19px;
+  border-radius: 0;
+  font-weight: 400;
+  position: relative;
+}
+.metric:last-child {
+  border: none;
+}
+.metric:focus-visible {
+  outline-offset: -4px;
+}
+.metric:after {
+  content: "↘";
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  color: #698096;
+}
+.metric b {
+  display: block;
+  font-size: clamp(23px, 2.2vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin: 5px 0;
+}
+.metric small,
+.metric span {
+  font-size: 12px;
+  display: block;
+}
+.metric span {
+  color: var(--muted);
+  font-weight: 600;
+  padding-right: 12px;
+}
+.metric:first-child {
+  background: var(--pale);
+  box-shadow: inset 0 3px var(--brand);
+}
+.grid,
+.twins {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 18px;
+  margin: 18px 0;
+  align-items: stretch;
+}
+.twins {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.panel,
+.brief {
+  padding: 22px;
+  min-width: 0;
+  margin: 18px 0;
+}
+.grid > .panel,
+.twins > .panel {
+  margin: 0;
+}
+.panel > * + h3 {
+  margin-top: 20px;
+}
+.panel .tools {
+  margin: 12px 0;
+}
+.panel .flex .tools {
+  margin: 0;
+}
+.brief {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ink);
+  color: white;
+  padding: 20px 24px;
+}
+.brief p {
+  color: #e5ebf2;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.brief b {
+  font-size: 15px;
+}
+.brief div + div {
+  border-left: 1px solid #ffffff44;
+  padding-left: 22px;
+}
+section,
+figure,
+article,
+div {
+  scroll-margin: 16px;
+}
+.note,
+.empty {
+  padding: 12px 15px;
+  background: var(--pale);
+  color: var(--ink);
+  border-left: 3px solid var(--brand);
+  font-size: 13px;
+  margin-top: 16px;
+}
+.big {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -1px;
+}
+.good {
+  color: #087f5b;
+}
+.bad {
+  color: #b42318;
+}
+.stat {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stat b {
+  text-align: right;
+}
+.lineplot {
+  position: relative;
+}
+.lineplot svg {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+.lineplot text,
+.mini text {
+  font:
+    11px "Segoe UI",
+    Arial,
+    sans-serif;
+  fill: var(--muted);
+}
+.legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.legend button {
+  border: 0;
+  padding: 5px;
+  font-size: 12px;
+}
+.legend i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 17px;
+  border-top: 3px solid;
+  margin-right: 6px;
+}
+.legend [aria-pressed="false"] {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+.bar {
+  width: 100%;
+  border: 1px solid transparent;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(100px, 26%) 1fr minmax(52px, auto);
+  align-items: center;
+  padding: 10px 6px;
+  text-align: left;
+}
+.bar[aria-pressed="true"] {
+  background: var(--pale);
+  border-color: color-mix(in srgb, var(--brand) 30%, white);
+}
+.bar b {
+  text-align: right;
+}
+.track {
+  background: #edf1f6;
+  height: 13px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.track i {
+  background: var(--brand);
+  display: block;
+  height: 100%;
+}
+.bar[aria-pressed="true"] i {
+  background: var(--ink);
+}
+.bar small {
+  display: block;
+  font-size: 11px;
+}
+.bar span:first-child {
+  overflow-wrap: anywhere;
+}
+.tablebox {
+  overflow: auto;
+  max-height: 440px;
+  margin: 12px 0;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 13px;
+}
+td,
+th {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 12px;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+  color: var(--muted);
+}
+th button,
+td button {
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: inherit;
+}
+td button {
+  color: var(--key);
+  text-decoration: underline;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+tr:hover td {
+  background: var(--pale);
+}
+summary {
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+details p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+details a {
+  font-weight: 600;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 40px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.home h1 {
+  font-size: clamp(34px, 4vw, 54px);
+}
+.home .intro {
+  margin: 12px 0 32px;
+}
+.entry {
+  --key: color-mix(in srgb, var(--brand) 80%, var(--ink));
+  display: grid;
+  grid-template-columns: 40px 1.45fr 2fr 1fr 1fr 36px;
+  gap: 24px;
+  align-items: center;
+  margin: 12px 0;
+  padding: 22px 24px;
+  border-left: 4px solid var(--brand);
+  transition: box-shadow 0.18s;
+}
+.entry:hover {
+  box-shadow: 0 4px 16px #102a4312;
+  border-color: var(--brand);
+}
+.entry h2 {
+  font: 23px/1.15 var(--serif);
+  margin-bottom: 4px;
+}
+.entry h2 a {
+  color: inherit;
+}
+.entry .number {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--key);
+  align-self: start;
+  padding-top: 5px;
+}
+.entry .big {
+  font-size: 27px;
+}
+.entry p {
+  color: #324155;
+  font-size: 14px;
+}
+.entry small {
+  font-size: 12px;
+}
+.go {
+  background: var(--ink);
+  color: white;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 19px;
+}
+.entry .mini {
+  width: 100%;
+  display: block;
+}
+.entry .mini text {
+  font-size: 10px;
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 470px;
+  margin: auto;
+}
+.map button {
+  padding: 0;
+  aspect-ratio: 1.1;
+  font-size: 12px;
+  border-radius: 3px;
+}
+.map button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (max-width: 1060px) {
+  .nav {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 4px;
   }
-  if (lines.length !== 28 || Math.round(actual) !== 109870) {
-    document.body.insertAdjacentHTML("afterbegin", "<p style='background:#f8d0d0;padding:8px'>Embedded series failed a total check.</p>");
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 15px;
   }
-</script>
-
-<div id="tip" style="position:fixed;pointer-events:none;display:none;background:#1c1915;color:#fff;font:12px 'Segoe UI',sans-serif;padding:6px 8px;border-radius:6px;z-index:9"></div>
+  nav a {
+    padding: 10px 0;
+  }
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .metric {
+    border-bottom: 1px solid var(--line);
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .entry {
+    grid-template-columns: 24px 1fr 1.4fr 0.8fr 34px;
+    gap: 14px;
+  }
+  .mini {
+    display: none !important;
+  }
+}
+@media (max-width: 790px) {
+  .grid,
+  .twins,
+  .brief {
+    grid-template-columns: 1fr;
+  }
+  .brief div + div {
+    border: 0;
+    border-top: 1px solid #ffffff44;
+    padding: 14px 0 0;
+  }
+  .panel {
+    padding: 17px;
+  }
+  .entry {
+    grid-template-columns: 1fr auto 36px;
+    padding: 17px;
+  }
+  .entry p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .number {
+    display: none;
+  }
+  .entry .big {
+    font-size: 22px;
+  }
+  .entry h2 {
+    font-size: 19px;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metric:nth-last-child(1):nth-child(odd) {
+    grid-column: span 2;
+  }
+  nav {
+    overflow: auto;
+    gap: 18px;
+  }
+  nav a {
+    font-size: 12px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  .metric {
+    padding: 13px;
+  }
+  .metric:after {
+    display: none;
+  }
+  .metric span {
+    padding: 0;
+  }
+  main {
+    padding: 18px 0;
+  }
+  .decision {
+    font-size: 15px;
+  }
+  .brand {
+    flex-wrap: wrap;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tag {
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 520px) {
+  .entry {
+    grid-template-columns: 1fr 36px;
+    gap: 10px;
+  }
+  .entry .kval {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .entry p {
+    grid-row: 3;
+  }
+  .bar {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .bar small {
+    font-size: 10px;
+  }
+  .nav nav {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: start;
+  }
+  nav a {
+    padding: 9px 0;
+  }
+  .metric b {
+    font-size: 23px;
+  }
+  .map button {
+    font-size: 10px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .brief {
+    padding: 18px;
+  }
+  .source {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+@media print {
+  header,
+  footer,
+  button:not(.metric, .bar),
+  .tools,
+  select,
+  input,
+  details,
+  .data-panel,
+  .no-print,
+  .actions,
+  .metric:after {
+    display: none !important;
+  }
+  main {
+    width: 100%;
+    padding: 0;
+  }
+  .panel,
+  .kpis,
+  .brief,
+  .entry {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .brief {
+    background: white;
+    color: black;
+  }
+  .brief p {
+    color: #111827;
+  }
+  .kpis {
+    grid-template-columns: repeat(var(--n), 1fr);
+  }
+  .metric {
+    padding: 8px;
+  }
+  .metric b {
+    font-size: 21px;
+  }
+  .grid {
+    grid-template-columns: 1.8fr 1fr;
+  }
+  .panel {
+    padding: 12px;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  .legend button[aria-pressed="true"] {
+    display: block !important;
+  }
+  body {
+    background: white;
+  }
+}
+#brazil svg {
+  width: 100%;
+  height: 340px;
+  display: block;
+}
+#brazil path {
+  stroke: white;
+  stroke-width: 1.4;
+  cursor: pointer;
+}
+#brazil path:hover,
+#brazil path[aria-pressed="true"],
+#brazil path:focus-visible {
+  stroke: #111827;
+  stroke-width: 3.5;
+  outline: none;
+}
+#brazil path[aria-pressed="true"] {
+  fill: #302653;
+}
+.printonly {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 9mm;
+  }
+  .printonly {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .nav,
+  footer,
+  .no-print,
+  .data-panel,
+  .actions,
+  details,
+  .tools {
+    display: none !important;
+  }
+  .kpis {
+    margin: 12px 0;
+  }
+  .metric small,
+  .metric span {
+    font-size: 11px;
+  }
+  .panel,
+  .grid,
+  .twins,
+  .brief {
+    margin: 10px 0;
+  }
+  .brief {
+    padding: 10px;
+  }
+  .brief p {
+    font-size: 12px;
+  }
+  .grid,
+  .twins {
+    gap: 10px;
+    break-inside: avoid;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .bar {
+    padding: 4px 6px;
+  }
+  .decision,
+  .sub,
+  .note {
+    font-size: 12px;
+  }
+  .sub {
+    margin-bottom: 6px;
+  }
+  .note {
+    margin-top: 6px;
+    padding: 7px 10px;
+  }
+  .stat {
+    padding: 6px 0;
+  }
+  .segment {
+    display: none;
+  }
+  .big {
+    font-size: 26px;
+  }
+  .panel .legend button[aria-pressed="true"] {
+    display: inline-block !important;
+  }
+}
+</style></head>
+<body><a href="#main" class="skip">Skip to analysis</a>
+<header></header><main id="main"><noscript>Enable JavaScript to explore this analysis.</noscript></main>
+<footer></footer><script type="application/json" id="dataset">[{"day":"2016-04-25","actual":4106,"baseline":3335,"lgbm":3953.061807622657,"baselineAbs":3183,"baselinePct":701.4281145864081,"lgbmAbs":2702.0198736289003,"lgbmPct":469.5585804395801,"positive":890},{"day":"2016-04-26","actual":3182,"baseline":3493,"lgbm":3673.875654188222,"baselineAbs":2789,"baselinePct":773.9913213408875,"lgbmAbs":2241.0832575681034,"lgbmPct":490.9700059031971,"positive":839},{"day":"2016-04-27","actual":3234,"baseline":3299,"lgbm":3602.655763697087,"baselineAbs":2799,"baselinePct":746.6973941063505,"lgbmAbs":2403.671379526108,"lgbmPct":514.9556986573945,"positive":826},{"day":"2016-04-28","actual":3115,"baseline":3432,"lgbm":3615.1202558289215,"baselineAbs":2751,"baselinePct":774.3451042856202,"lgbmAbs":2425.098643716071,"lgbmPct":513.2343032231619,"positive":803},{"day":"2016-04-29","actual":3503,"baseline":3977,"lgbm":3780.9630078745745,"baselineAbs":2702,"baselinePct":782.5564223012844,"lgbmAbs":2374.104365612983,"lgbmPct":484.7947141569449,"positive":853},{"day":"2016-04-30","actual":4315,"baseline":4466,"lgbm":4522.0069687371815,"baselineAbs":3177,"baselinePct":829.697087959328,"lgbmAbs":2630.2244859788343,"lgbmPct":527.7331999390475,"positive":964},{"day":"2016-05-01","actual":4878,"baseline":5171,"lgbm":4671.5273656963345,"baselineAbs":3611,"baselinePct":856.0460403501309,"lgbmAbs":2846.0738269597005,"lgbmPct":529.4825355180064,"positive":998},{"day":"2016-05-02","actual":4158,"baseline":4195,"lgbm":4177.15292466089,"baselineAbs":3067,"baselinePct":805.2663691032676,"lgbmAbs":2575.9769902099706,"lgbmPct":513.6042129562748,"positive":943},{"day":"2016-05-03","actual":3883,"baseline":4132,"lgbm":3990.705337722822,"baselineAbs":3049,"baselinePct":797.0906342185091,"lgbmAbs":2456.420718747342,"lgbmPct":525.0209790817195,"positive":925},{"day":"2016-05-04","actual":4113,"baseline":3829,"lgbm":3945.6291660381835,"baselineAbs":3026,"baselinePct":772.7243226181673,"lgbmAbs":2627.1685894790116,"lgbmPct":495.7744447401403,"positive":908},{"day":"2016-05-05","actual":3623,"baseline":3667,"lgbm":3925.2218748121204,"baselineAbs":2778,"baselinePct":706.2277104242092,"lgbmAbs":2483.7581067155747,"lgbmPct":495.62814608153167,"positive":891},{"day":"2016-05-06","actual":3643,"baseline":3937,"lgbm":4046.880441804943,"baselineAbs":3118,"baselinePct":804.465060135135,"lgbmAbs":2586.3549799695656,"lgbmPct":529.4038895426169,"positive":863},{"day":"2016-05-07","actual":4509,"baseline":4910,"lgbm":4697.246673723784,"baselineAbs":3427,"baselinePct":873.8802588775482,"lgbmAbs":2833.060138185226,"lgbmPct":575.1319461393814,"positive":953},{"day":"2016-05-08","actual":4327,"baseline":5453,"lgbm":4827.530914121306,"baselineAbs":3840,"baselinePct":999.2186937292851,"lgbmAbs":2875.782314366636,"lgbmPct":585.1330524234396,"positive":957},{"day":"2016-05-09","actual":4583,"baseline":4202,"lgbm":4293.000082841356,"baselineAbs":3345,"baselinePct":792.3129528101614,"lgbmAbs":2749.794306248617,"lgbmPct":500.1246233728593,"positive":944},{"day":"2016-05-10","actual":3875,"baseline":3692,"lgbm":4027.5754200602,"baselineAbs":3065,"baselinePct":827.4173705471519,"lgbmAbs":2504.0635691684847,"lgbmPct":525.4073248004388,"positive":930},{"day":"2016-05-11","actual":3615,"baseline":3403,"lgbm":3674.1602071311413,"baselineAbs":2872,"baselinePct":694.0445275988803,"lgbmAbs":2440.660064408328,"lgbmPct":455.4717178710994,"positive":874},{"day":"2016-05-12","actual":3115,"baseline":3344,"lgbm":3659.229732278845,"baselineAbs":2707,"baselinePct":712.2687085228281,"lgbmAbs":2322.742901712669,"lgbmPct":483.91879280907506,"positive":825},{"day":"2016-05-13","actual":3864,"baseline":3471,"lgbm":3708.118659317792,"baselineAbs":2857,"baselinePct":788.8894348848617,"lgbmAbs":2509.5212428065306,"lgbmPct":522.4891105339419,"positive":922},{"day":"2016-05-14","actual":4311,"baseline":4307,"lgbm":4416.169005750623,"baselineAbs":3214,"baselinePct":895.580634162971,"lgbmAbs":2639.653451603974,"lgbmPct":590.1440695360548,"positive":946},{"day":"2016-05-15","actual":4980,"baseline":5127,"lgbm":4540.628797444503,"baselineAbs":3681,"baselinePct":833.7900195065662,"lgbmAbs":3016.6411399193107,"lgbmPct":559.8692251726955,"positive":995},{"day":"2016-05-16","actual":3685,"baseline":3827,"lgbm":3929.3799549250525,"baselineAbs":3002,"baselinePct":765.8495419135984,"lgbmAbs":2390.0945926139716,"lgbmPct":475.2119049050713,"positive":890},{"day":"2016-05-17","actual":3491,"baseline":3468,"lgbm":3610.763172953451,"baselineAbs":2815,"baselinePct":780.1246010137768,"lgbmAbs":2342.4557833430235,"lgbmPct":453.92701573133655,"positive":858},{"day":"2016-05-18","actual":3425,"baseline":3286,"lgbm":3565.0789000698214,"baselineAbs":2705,"baselinePct":772.455998474113,"lgbmAbs":2277.4896197050216,"lgbmPct":471.9931694553153,"positive":856},{"day":"2016-05-19","actual":3456,"baseline":3056,"lgbm":3531.936169462593,"baselineAbs":2500,"baselinePct":693.2033529258518,"lgbmAbs":2220.540490081274,"lgbmPct":437.4426630833139,"positive":857},{"day":"2016-05-20","actual":3497,"baseline":3409,"lgbm":3598.834470537945,"baselineAbs":2656,"baselinePct":768.2007160693153,"lgbmAbs":2355.411901458338,"lgbmPct":489.8072139079859,"positive":866},{"day":"2016-05-21","actual":4315,"baseline":4459,"lgbm":4310.824804041507,"baselineAbs":3102,"baselinePct":828.1155429446977,"lgbmAbs":2582.2865382102323,"lgbmPct":514.8872831762582,"positive":929},{"day":"2016-05-22","actual":5069,"baseline":4698,"lgbm":4399.32336888661,"baselineAbs":3531,"baselinePct":842.4312193396484,"lgbmAbs":2901.891604378911,"lgbmPct":523.7574702792167,"positive":997}]</script>
 <script>
-  // Small interactive layer: legend toggles, a hover readout on the chart and sortable tables.
-  (function () {
-    const rows = document.getElementById("series").textContent.trim().split(/\n/).map(l => l.split(","));
-    document.querySelectorAll(".toggle").forEach(t => {
-      t.style.cursor = "pointer";
-      t.addEventListener("click", () => {
-        const off = t.classList.toggle("off");
-        t.style.opacity = off ? 0.35 : 1;
-        document.querySelectorAll('[data-series="' + t.dataset.series + '"]').forEach(el => { el.style.display = off ? "none" : ""; });
+'use strict';
+const project=1, paths=["01-demand-forecasting", "02-inventory-optimization", "03-late-delivery-risk", "04-freight-cost-analysis", "05-logistics-dashboard"], titles=["Supply Chain Intelligence Suite", "Demand forecasting", "Inventory optimization", "Late delivery risk", "Freight cost analysis", "Logistics network"];
+const $ = (s) => document.querySelector(s),
+  all = (s) => Array.from(document.querySelectorAll(s));
+const D = JSON.parse($("#dataset").textContent),
+  root = $("main");
+const repo = "https://github.com/grjesusalves/supply-chain-portfolio";
+const page = (i) => {
+  const prefix = project ? "../" : "./";
+  if (project && !location.pathname.endsWith("/") && !location.pathname.endsWith("/index.html"))
+    return "https://grjesusalves.github.io/supply-chain-portfolio/" + (i ? paths[i - 1] + "/" : "");
+  return i ? prefix + paths[i - 1] + "/index.html" : prefix + "index.html";
+};
+const docs = (i) => repo + "/tree/main/" + paths[i - 1];
+const report = (i) => repo + "/blob/main/" + paths[i - 1] + "/01-reports/05-executive-summary.md";
+const esc = (x) =>
+  String(x)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const fmt = (v, n = 0) =>
+  v == null ? "—" : Number(v).toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n });
+const pct = (v) => (v == null ? "—" : fmt(v * 100, 1) + "%"),
+  usd = (v) => "$" + fmt(v, 2);
+const sign = (x, n = 0) => (x > 0 ? "+" : "") + fmt(x, n),
+  sum = (a, k) => a.reduce((n, r) => n + (r[k] || 0), 0);
+const rank = (a, k) => a.slice().sort((x, y) => y[k] - x[k]);
+const shortDate = (d) =>
+  new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+$("header").innerHTML =
+  `<div class="nav"><a class="logo" href="${page(0)}"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 19l7-4v15H1zm10-7 7-4v22h-7zm10-7 7-4v29h-7z"/></svg>Supply Chain Intelligence</a>
+<nav aria-label="Dashboard navigation">${["Overview", "Demand", "Inventory", "Delivery", "Freight", "Network"].map((l, i) => `<a href="${page(i)}" ${i === project ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+<a class="source" href="${project ? docs(project) : repo}">GitHub ↗</a></div>`;
+$("footer").innerHTML =
+  `<span>Guilherme Alves &nbsp; / &nbsp; UMass Amherst · Business Analytics</span><a href="${repo}">Portfolio repository ↗</a>`;
+function start(source, title, action, body, steps, method) {
+  root.innerHTML = `<div class="flex"><div class="brand"><span class="eyebrow">0${project} &nbsp; / &nbsp; ${titles[project]}</span><span class="meta">${source}</span></div>
+    <div class="tools"><button id="reset">↻ &nbsp; Reset all</button><button id="print">Print summary</button><a class="btn" href="${report(project)}">Executive brief ↗</a></div></div>
+    <h1>${title}</h1><p class="decision"><strong>Priority &nbsp;·&nbsp;</strong> ${action}</p>
+    <div id="filters" class="actions"></div><p class="printonly" id="scope"></p><div id="kpis"></div>${body}
+    <div class="brief">${steps.map(([h, t], i) => `<div><b>0${i + 1} &nbsp; ${h}</b><p>${t}</p></div>`).join("")}</div>
+    <div id="explore"></div><details class="panel"><summary>Methodology &amp; source data</summary><p>${method}</p><p><a href="${docs(project)}/03-data/02-processed">Processed tables ↗</a> &nbsp; · &nbsp; <a href="${docs(project)}/04-src">Analysis code ↗</a> &nbsp; · &nbsp; <a href="${docs(project)}/01-reports">Research reports ↗</a></p></details>
+    <div class="flex no-print"><a href="${page(0)}">← Suite overview</a><a href="${page((project % 5) + 1)}">Next &nbsp; / &nbsp; ${titles[(project % 5) + 1]} →</a></div>`;
+  $("#reset").onclick = () => {
+    window.scrollTo(0, 0);
+    location.reload();
+  };
+  window.addEventListener("beforeprint", () => {
+    $("#scope").textContent =
+      "Selection · " +
+      all(
+        "#filters input,#filters select,#filters [aria-pressed=true],#measure [aria-pressed=true],#lens [aria-pressed=true],#view [aria-pressed=true],#weekly #dates select",
+      )
+        .map((n) => (n.selectedOptions ? n.selectedOptions[0].textContent : n.value || n.textContent))
+        .filter(Boolean)
+        .join(" / ");
+  });
+  $("#print").onclick = () => window.print();
+}
+function kpis(items) {
+  $("#kpis").innerHTML =
+    `<div class="kpis" style="--n:${items.length}">${items.map(([name, value, detail, id]) => `<button class="metric" data-to="${id}"><span>${name}</span><b>${value}</b><small>${detail}</small></button>`).join("")}</div>`;
+  all("[data-to]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const target = $("#" + b.dataset.to);
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+      }),
+  );
+}
+const note = (t) => `<p class="note">${t}</p>`;
+const stat = (k, v) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`;
+function segment(id, options, selected, fn) {
+  const host = $("#" + id);
+  host.className = "segment";
+  host.innerHTML = options.map((l, i) => `<button aria-pressed="${i === selected}">${l}</button>`).join("");
+  Array.from(host.children).forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        for (const e of host.children) e.setAttribute("aria-pressed", e === b);
+        fn(i);
+      }),
+  );
+}
+function bars(id, rows, select, max = Math.max(...rows.map((r) => r[1]))) {
+  const host = $("#" + id);
+  host.innerHTML = rows
+    .map(
+      ([label, value, display, sub, active]) =>
+        `<button class="bar" aria-pressed="${!!active}" title="${esc(label + " · " + display + " · " + (sub || ""))}"><span>${esc(label)}<small>${esc(sub || "")}</small></span><span class="track"><i style="width:${max ? (100 * value) / max : 0}%"></i></span><b>${display}</b></button>`,
+    )
+    .join("");
+  Array.from(host.children).forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        for (const e of host.children) e.setAttribute("aria-pressed", e === b);
+        select(i);
+      }),
+  );
+}
+function download(id, rows) {
+  const cell = (x) => '"' + String(x ?? "").replaceAll('"', '""') + '"';
+  const url = URL.createObjectURL(
+    new Blob(["\ufeff", rows.map((r) => r.map(cell).join(",")).join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = paths[project - 1] + "-" + id + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+// Each column has a label, underlying field and optional display formatter.
+function table(id, title, cols, rows, opts = {}) {
+  const host = $("#" + id);
+  host.className = "panel data-panel";
+  host.innerHTML = `<div class="flex"><h2>${title}</h2><div class="tools"><input type="search" aria-label="Search ${title}" placeholder="Search table"><button class="csv">Export CSV ↓</button></div></div><p class="sub">${opts.info || ""}</p>
+   <div class="tablebox"><table aria-label="${title}"><thead><tr>${cols.map((c) => `<th><button>${c[0]}</button></th>`).join("")}</tr></thead><tbody></tbody></table></div><div class="flex"><small aria-live="polite"></small><div class="tools"><button class="prev">Previous</button><button class="next">Next</button></div></div>`;
+  const q = (s) => host.querySelector(s);
+  let col = opts.col ?? 0,
+    dir = opts.desc ? -1 : 1,
+    offset = 0,
+    view = [];
+  function draw() {
+    const term = q("input").value.trim().toLowerCase();
+    const key = cols[col][1];
+    view = rows
+      .filter(
+        (r) =>
+          !term ||
+          cols.some((c) =>
+            String(r[c[1]] ?? "")
+              .toLowerCase()
+              .includes(term),
+          ),
+      )
+      .sort((a, b) => dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]));
+    const chunk = view.slice(offset, offset + 25);
+    q("tbody").innerHTML = chunk
+      .map(
+        (r) =>
+          "<tr>" +
+          cols
+            .map(([l, k, f], i) => {
+              const val = r[k] == null ? "—" : esc(f ? f(r[k]) : typeof r[k] === "number" ? fmt(r[k]) : r[k]);
+              return "<td>" + (!i && opts.select ? `<button>${val}</button>` : val) + "</td>";
+            })
+            .join("") +
+          "</tr>",
+      )
+      .join("");
+    host.querySelectorAll("tbody button").forEach((b, i) => (b.onclick = () => opts.select(chunk[i])));
+    host.querySelectorAll("th").forEach((th, i) => {
+      th.setAttribute("aria-sort", col !== i ? "none" : dir === 1 ? "ascending" : "descending");
+      th.firstChild.textContent = cols[i][0] + (col !== i ? " ↕" : dir === 1 ? " ↑" : " ↓");
+    });
+    q("small").textContent = view.length
+      ? `${offset + 1}–${offset + chunk.length} of ${fmt(view.length)} rows`
+      : "No matching rows";
+    q(".csv").disabled = !view.length;
+    q(".next").disabled = offset + 25 >= view.length;
+    q(".prev").disabled = !offset;
+    q(".tablebox").scrollTop = 0;
+  }
+  host.querySelectorAll("th button").forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        dir = i === col ? -dir : i ? -1 : 1;
+        col = i;
+        offset = 0;
+        draw();
+      }),
+  );
+  q("input").oninput = () => {
+    offset = 0;
+    draw();
+  };
+  q(".next").onclick = () => {
+    offset += 25;
+    draw();
+  };
+  q(".prev").onclick = () => {
+    offset -= 25;
+    draw();
+  };
+  q(".csv").onclick = () =>
+    download(id, [
+      cols.map((c) => c[0]),
+      ...view.map((r) =>
+        cols.map((c) =>
+          r[c[1]] == null ? "" : c[2] === pct || c[1] === "fill_rate" ? r[c[1]] * 100 : r[c[1]],
+        ),
+      ),
+    ]);
+  draw();
+}
+function dateRange(id, dates, callback) {
+  const host = $("#" + id);
+  host.innerHTML = ["From", "To"]
+    .map(
+      (l, i) =>
+        `<label>${l} <select aria-label="${l} date">${dates.map((d, j) => `<option value="${j}" ${j === (i ? dates.length - 1 : 0) ? "selected" : ""}>${d}</option>`).join("")}</select></label>`,
+    )
+    .join("");
+  const [a, b] = host.querySelectorAll("select");
+  function set(x, y) {
+    a.value = x;
+    b.value = y;
+    callback(+x, +y);
+  }
+  a.onchange = () => set(+a.value, Math.max(+a.value, +b.value));
+  b.onchange = () => set(Math.min(+a.value, +b.value), +b.value);
+  return set;
+}
+// A focusable SVG supports pointer, touch and keyboard exploration. Missing weeks break the path.
+function plot(id, rows, series, unit, inspect, initial = 0, ref = null) {
+  const host = $("#" + id);
+  if (host.observer) host.observer.disconnect();
+  let pos = initial;
+  const visible = new Set(series.map((s) => s[0]));
+  host.innerHTML = '<div class="legend"></div><div class="lineplot"></div>';
+  const legend = host.firstChild,
+    box = host.lastChild;
+  function paint() {
+    const w = Math.max(250, Math.floor(box.clientWidth)),
+      h = 235,
+      L = 51,
+      R = w - 14,
+      T = 17,
+      B = h - 30;
+    const x = (i) => (rows.length === 1 ? (L + R) / 2 : L + (i * (R - L)) / (rows.length - 1));
+    const vals = series.flatMap(([k]) =>
+      visible.has(k) ? rows.map((r) => r[k]).filter((v) => v != null) : [],
+    );
+    const lo = Math.min(0, ...vals),
+      hi = Math.max(1, ...vals, ref || 0),
+      step = (hi - lo) / 4;
+    const y = (v) => B - ((B - T) * (v - lo)) / (hi - lo);
+    let svg = `<svg viewBox="0 0 ${w} ${h}" tabindex="0" role="slider" aria-label="Inspect dates with arrow keys" aria-valuemin="1" aria-valuemax="${rows.length}">`;
+    for (let i = 0; i < 5; i++) {
+      const v = lo + step * i;
+      svg += `<path d="M${L} ${y(v)}H${R}" stroke="#dce3eb"/><text x="${L - 7}" y="${y(v) + 4}" text-anchor="end">${fmt(v, hi < 10 ? 1 : 0)}${unit}</text>`;
+    }
+    if (lo < 0) svg += `<path d="M${L} ${y(0)}H${R}" stroke="#526174"/>`;
+    if (ref !== null) svg += `<path d="M${L} ${y(ref)}H${R}" stroke="#996211" stroke-dasharray="4 4"/>`;
+    const tick = Math.ceil(rows.length / Math.max(2, Math.floor((R - L) / 78)));
+    rows.forEach((r, i) => {
+      if (i % tick === 0)
+        svg += `<text x="${Math.min(w - 31, x(i))}" y="${h - 7}" text-anchor="middle">${rows.length > 45 ? new Date(r.d + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "2-digit" }) : shortDate(r.d)}</text>`;
+    });
+    for (const [k, label, color, dash] of series) {
+      if (!visible.has(k)) continue;
+      const path = rows
+        .map((r, i) => (r[k] == null ? "" : `${!i || rows[i - 1][k] == null ? "M" : "L"}${x(i)} ${y(r[k])}`))
+        .join("");
+      svg += `<path d="${path}" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="${dash || "none"}"/>`;
+      rows.forEach((r, i) => {
+        if (r[k] != null && (rows.length < 35 || rows[i - 1]?.[k] == null || rows[i + 1]?.[k] == null))
+          svg += `<circle cx="${x(i)}" cy="${y(r[k])}" r="2.7" fill="${color}"/>`;
       });
-    });
-    const svg = document.querySelector("figure svg");
-    const tip = document.getElementById("tip");
-    const fmt = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
-    svg.addEventListener("mousemove", e => {
-      const box = svg.getBoundingClientRect();
-      const x = (e.clientX - box.left) * 980 / box.width;
-      const i = Math.max(0, Math.min(27, Math.round((x - 58) / ((962 - 58) / 27))));
-      const r = rows[i];
-      tip.innerHTML = r[0] + "<br>Actual " + fmt(r[1]) + "<br>Lag-28 " + fmt(r[2]) + "<br>LightGBM " + fmt(r[3]);
-      tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; tip.style.display = "block";
-    });
-    svg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-    document.querySelectorAll("table").forEach(table => {
-      const body = table.tBodies[0];
-      table.querySelectorAll("th").forEach((th, col) => {
-        th.style.cursor = "pointer";
-        th.addEventListener("click", () => {
-          const all = Array.from(body.rows);
-          const total = all.filter(r => r.cells.length < table.rows[0].cells.length);
-          const data = all.filter(r => !total.includes(r));
-          const dir = th.dataset.dir === "asc" ? -1 : 1; th.dataset.dir = dir === 1 ? "asc" : "desc";
-          const val = r => { const t = r.cells[col].textContent.replace(/[,%+]/g, ""); const n = parseFloat(t); return isNaN(n) ? t : n; };
-          data.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * dir);
-          data.concat(total).forEach(r => body.appendChild(r));
-        });
-      });
-    });
-  })();
-</script>
-</body>
-</html>
+    }
+    box.innerHTML = svg + "<g></g></svg>";
+    const node = box.firstChild;
+    function focus(i) {
+      pos = Math.max(0, Math.min(i, rows.length - 1));
+      const r = rows[pos];
+      node.setAttribute("aria-valuenow", pos + 1);
+      node.setAttribute("aria-valuetext", r.d);
+      node.lastChild.innerHTML =
+        `<path d="M${x(pos)} ${T}V${B}" stroke="#7e8a9b" stroke-dasharray="3 3"/>` +
+        series
+          .map(([k, l, c]) =>
+            !visible.has(k) || r[k] == null
+              ? ""
+              : `<circle cx="${x(pos)}" cy="${y(r[k])}" r="5" stroke="white" stroke-width="2" fill="${c}"/>`,
+          )
+          .join("");
+      inspect(r);
+    }
+    node.onpointermove = node.onpointerdown = (e) =>
+      focus(Math.round(((e.clientX - node.getBoundingClientRect().left - L) / (R - L)) * (rows.length - 1)));
+    node.onkeydown = (e) => {
+      if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+        e.preventDefault();
+        focus(pos + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    };
+    focus(pos);
+  }
+  legend.innerHTML = series
+    .map(
+      ([k, l, c, d]) =>
+        `<button aria-pressed="true"><i style="border-color:${c};border-top-style:${d ? "dashed" : "solid"}"></i>${l}</button>`,
+    )
+    .join("");
+  Array.from(legend.children).forEach((b, i) => {
+    b.disabled = series.length === 1;
+    b.onclick = () => {
+      const k = series[i][0];
+      if (visible.has(k)) {
+        if (visible.size === 1) return;
+        visible.delete(k);
+      } else visible.add(k);
+      b.setAttribute("aria-pressed", visible.has(k));
+      paint();
+    };
+  });
+  host.observer = new ResizeObserver(paint);
+  host.observer.observe(box);
+  paint();
+}
+
+start(
+  "Walmart M5 · CA_3 foods · 25 Apr – 22 May 2016",
+  "LightGBM cut forecast error by 12.8 percentage points.",
+  "Use LightGBM for planning. It overforecast demand by 2.6%, so check excess units before replenishing.",
+  `<div class="grid"><section class="panel" id="timeline"><div class="flex"><h2 id="trend"></h2><div id="view"></div></div>
+ <p class="sub">Daily store totals in units · Select a legend entry to hide a line. Hover or tap a date to inspect it.</p><div id="plot"></div><div id="finding"></div></section>
+ <section class="panel"><div class="tag">Daily breakdown</div><div id="day" aria-live="polite"></div></section></div>
+ <section class="panel" id="scores"><h2 id="winner"></h2><p class="sub">WAPE weights absolute errors by total demand. MAPE excludes days with zero sales per item. Results cover 1,437 food items · Lower error is better. A positive bias means excess planned units.</p><div id="models" class="tablebox"></div></section>`,
+  [
+    [
+      "Use the four-week benchmark",
+      "On the full holdout, the model reduced WAPE from 77.7% to 64.9%. Repeat this comparison on each new window before expanding beyond CA_3.",
+    ],
+    [
+      "Monitor excess orders",
+      "The model planned 2,825 extra units versus 1,175 for the benchmark. Check stock on hand before ordering. Store totals can hide shortages for individual items.",
+    ],
+  ],
+  "Weighted absolute percentage error (WAPE) divides summed absolute item-day errors by total demand. MAPE averages absolute percentage errors on positive-sales item-days only. Bias is net error divided by actual units. Lag 28 copies sales from four weeks earlier. The daily line chart aggregates items, so opposing errors can cancel. SNAP benefit days in this window run from May 1 through May 10.",
+);
+$("#filters").innerHTML =
+  '<div class="tools" id="dates"></div><div id="days"></div><span class="meta">Headline and actions cover the full holdout.</span>';
+$("#explore").innerHTML = '<section id="daily"></section>';
+let lo = 0,
+  hi = 27,
+  mode = 0;
+const data = D.map((r) => ({
+  ...r,
+  d: r.day,
+  lerr: r.lgbm - r.actual,
+  berr: r.baseline - r.actual,
+  zero: 0,
+}));
+function draw() {
+  const a = data.slice(lo, hi + 1),
+    actual = sum(a, "actual");
+  const scores = ["lgbm", "baseline"].map((k) => ({
+    total: sum(a, k),
+    bias: sum(a, k) / actual - 1,
+    wape: sum(a, k + "Abs") / actual,
+    mape: sum(a, k + "Pct") / sum(a, "positive"),
+    abs: sum(a, k + "Abs"),
+  }));
+  const [m, b] = scores;
+  kpis([
+    ["Model WAPE", pct(m.wape), "Lag 28 · " + pct(b.wape), "scores"],
+    ["Actual demand", fmt(actual), a.length + " days · units", "timeline"],
+    ["Model forecast", fmt(m.total), sign(m.total - actual) + " net units", "daily"],
+    ["Model MAPE", pct(m.mape), "Positive sales only", "scores"],
+    ["Model bias", sign(m.bias * 100, 1) + "%", "Lag 28 · " + sign(b.bias * 100, 1) + "%", "scores"],
+  ]);
+  $("#winner").textContent =
+    (b.wape >= m.wape ? "LightGBM" : "Lag 28") +
+    " has lower WAPE by " +
+    fmt(Math.abs(b.wape - m.wape) * 100, 1) +
+    " percentage points";
+  $("#models").innerHTML =
+    "<table><thead><tr><th>Forecast</th><th>Units</th><th>WAPE</th><th>MAPE</th><th>Bias</th><th>Absolute error</th><th>Net error</th></tr></thead><tbody>" +
+    scores
+      .map(
+        (r, i) =>
+          `<tr><td>${i ? "Lag 28" : "LightGBM"}</td><td>${fmt(r.total)}</td><td>${pct(r.wape)}</td><td>${pct(r.mape)}</td><td>${sign(r.bias * 100, 1)}%</td><td>${fmt(r.abs, 1)}</td><td>${sign(r.total - actual, 1)}</td></tr>`,
+      )
+      .join("") +
+    "</tbody></table>";
+  const worst = a.reduce((x, y) => (Math.abs(x.lerr) > Math.abs(y.lerr) ? x : y));
+  $("#trend").textContent = mode ? "Daily forecast minus sales" : "Sales vs. daily forecasts";
+  $("#finding").innerHTML = note(
+    `<b>Largest daily miss &nbsp;·&nbsp; ${shortDate(worst.d)}</b> &nbsp; LightGBM forecast ${fmt(Math.abs(worst.lerr))} units too ${worst.lerr > 0 ? "many" : "few"}. It ran high on ${a.filter((r) => r.lerr > 0).length} of ${a.length} days.`,
+  );
+  plot(
+    "plot",
+    a,
+    [
+      ...(mode ? [] : [["actual", "Actual", "#102A43"]]),
+      [mode ? "lerr" : "lgbm", "LightGBM", "#2563cf"],
+      [mode ? "berr" : "baseline", "Lag 28", "#a15c07", "6 4"],
+    ],
+    "",
+    (r) => {
+      $("#day").innerHTML =
+        `<div class="big">${shortDate(r.d)}</div><small>${r.d >= "2016-05-01" && r.d <= "2016-05-10" ? "SNAP benefit day" : "Outside SNAP window"} · Units</small>` +
+        stat("Actual sales", fmt(r.actual)) +
+        stat("LightGBM", fmt(r.lgbm)) +
+        stat("Lag 28", fmt(r.baseline)) +
+        stat("Model error", sign(r.lerr)) +
+        stat("Lag 28 error", sign(r.berr)) +
+        note(
+          `${Math.abs(r.lerr) < Math.abs(r.berr) ? "LightGBM" : "Lag 28"} was closer by ${fmt(Math.abs(Math.abs(r.lerr) - Math.abs(r.berr)))} units on this day.`,
+        );
+    },
+    a.indexOf(worst),
+  );
+  table(
+    "daily",
+    "Daily demand and forecast errors",
+    [
+      ["Date", "d"],
+      ["Actual", "actual"],
+      ["LightGBM", "lgbm"],
+      ["Model error", "lerr", (v) => sign(v)],
+      ["Lag 28", "baseline"],
+      ["Lag error", "berr", (v) => sign(v)],
+    ],
+    a,
+    { info: "Positive values indicate overforecasting. Errors are computed before rounding." },
+  );
+}
+const range = dateRange(
+  "dates",
+  data.map((r) => r.d),
+  (a, b) => {
+    lo = a;
+    hi = b;
+    draw();
+    all("#days button").forEach((el, i) =>
+      el.setAttribute("aria-pressed", i ? lo === 6 && hi === 15 : lo === 0 && hi === 27),
+    );
+  },
+);
+segment("days", ["Full period", "SNAP days"], 0, (i) => (i ? range(6, 15) : range(0, 27)));
+segment("view", ["Levels", "Errors"], 0, (i) => {
+  mode = i;
+  draw();
+});
+draw();
+
+</script></body></html>

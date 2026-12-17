@@ -45,7 +45,6 @@ CSS = """
   .bar { background: #1f4e79; height: 14px; border-radius: 3px; }
   .controls { font-family: "Segoe UI", sans-serif; font-size: 0.9rem; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
   input[type=search] { padding: 6px 8px; border: 1px solid #c9c1b2; border-radius: 6px; min-width: 220px; }
-  footer { margin-top: 28px; font-family: "Segoe UI", sans-serif; font-size: 0.82rem; color: #5c584f; }
   code { font-family: ui-monospace, monospace; font-size: 0.9em; }
 """
 
@@ -146,8 +145,6 @@ def main() -> None:
 
   <h2>What not to conclude</h2>
   <p>Although the unit cap was met, about {cyc_share:.0f}% of cycles had a stockout, and most items complete only about four cycles in this window; the shelf should therefore not be managed by cycle service. The lead time is an assumed 7 days, since the data records none, and the shelf opened on 2016-04-25 at the reorder point, with the first receipt on 2016-05-02. The safety stocks were searched against the LightGBM forecast as it stands, so it should not be debiased before ordering. Finally, these files hold no unit cost, holding cost rate or order cost; there is no dollar saving to claim.</p>
-
-  <footer>Built by <code>04-src/04-build_dashboard.py</code> from <code>03-data/02-processed/07-policy_summary.csv</code> and <code>08-class_a_policy.csv</code>, class A only, with no new simulation.</footer>
 </main>
 <script id="policy" type="application/json">{data}</script>
 <script>{SCRIPT}</script>

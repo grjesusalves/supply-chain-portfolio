@@ -48,8 +48,6 @@ CSS = """
   .bar { background: #1f4e79; height: 14px; border-radius: 3px; }
   .controls { font-family: "Segoe UI", sans-serif; font-size: 0.9rem; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
   input[type=search] { padding: 6px 8px; border: 1px solid #c9c1b2; border-radius: 6px; min-width: 220px; }
-  footer { margin-top: 28px; font-family: "Segoe UI", sans-serif; font-size: 0.82rem; color: #5c584f; }
-  code { font-family: ui-monospace, monospace; font-size: 0.9em; }
 """
 
 CSS += """
@@ -181,8 +179,6 @@ def main() -> None:
 
   <h2>What to do</h2>
   <p>Fix the First Class promise or the operation behind it, because the promise is 1 day and delivery takes 2 on all {int(fc.lines):,} non-canceled First Class lines. Second Class is the other mode to manage, late on {int(sec.late_lines):,} of {int(sec.lines):,} lines with a median slip of {int(sec.median_slip)} days. Deploy neither classifier, and set no threshold on one. The file records no cost for a late day, so there is no dollar figure here.</p>
-
-  <footer>Built by <code>04-src/04-build_dashboard.py</code> from the tables in <code>03-data/02-processed</code>, with no model refit.</footer>
 </main>
 <script id="data" type="application/json">{json.dumps(data)}</script>
 <script>{SCRIPT}</script>

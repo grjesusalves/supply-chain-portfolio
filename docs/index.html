@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102A43"><link rel="icon" href="data:,">
-<title>Supply Chain Portfolio | Guilherme Alves</title>
+<title>Supply Chain Analytics Portfolio | Guilherme Alves</title>
 <style>:root{--ink:#102A43;--brand:#2457A7;--accent:#60A5FA}
 * {
   box-sizing: border-box;
@@ -920,7 +920,7 @@ footer {
 <footer></footer><script type="application/json" id="dataset">null</script>
 <script>
 'use strict';
-const project=0, paths=["01-demand-forecasting", "02-inventory-optimization", "03-late-delivery-risk", "04-freight-cost-analysis", "05-logistics-dashboard"], titles=["Supply Chain Portfolio", "Demand forecasting", "Inventory optimization", "Late delivery risk", "Freight cost analysis", "Logistics network"];
+const project=0, paths=["01-demand-forecasting", "02-inventory-optimization", "03-late-delivery-risk", "04-freight-cost-analysis", "05-logistics-dashboard"], titles=["Supply Chain Analytics Portfolio", "Demand forecasting", "Inventory optimization", "Late delivery risk", "Freight cost analysis", "Logistics network"];
 const $ = (s) => document.querySelector(s),
   all = (s) => Array.from(document.querySelectorAll(s));
 const D = JSON.parse($("#dataset").textContent),
@@ -950,7 +950,7 @@ const rank = (a, k) => a.slice().sort((x, y) => y[k] - x[k]);
 const shortDate = (d) =>
   new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
 $("header").innerHTML =
-  `<div class="nav"><a class="logo" href="${page(0)}"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 19l7-4v15H1zm10-7 7-4v22h-7zm10-7 7-4v29h-7z"/></svg>Supply Chain Portfolio</a>
+  `<div class="nav"><a class="logo" href="${page(0)}"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 19l7-4v15H1zm10-7 7-4v22h-7zm10-7 7-4v29h-7z"/></svg>Supply Chain Analytics Portfolio</a>
 <nav aria-label="Dashboard navigation">${["Overview", "Demand", "Inventory", "Delivery", "Freight", "Network"].map((l, i) => `<a href="${page(i)}" ${i === project ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
 <a class="source" href="${project ? docs(project) : repo}">GitHub ↗</a></div>`;
 $("footer").innerHTML =
@@ -1295,7 +1295,7 @@ const cases = [
 root.className = "home";
 root.innerHTML =
   `<section class="intro"><div class="eyebrow">Guilherme Alves &nbsp; / &nbsp; Business Analytics &nbsp; · &nbsp; UMass Amherst</div>
-<h1>Supply Chain Portfolio</h1>
+<h1>Supply Chain Analytics Portfolio</h1>
 <p class="decision">Five operating decisions, from what to stock at a Walmart store to where Brazilian customers wait the longest.</p></section>
 <div class="flex"><span class="tag">Interactive dashboards &nbsp; / &nbsp; 01 – 05</span><a href="${repo}">View research &amp; code ↗</a></div>` +
   cases

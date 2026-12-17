@@ -27,7 +27,7 @@ const rank = (a, k) => a.slice().sort((x, y) => y[k] - x[k]);
 const shortDate = (d) =>
   new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
 $("header").innerHTML =
-  `<div class="nav"><a class="logo" href="${page(0)}"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 19l7-4v15H1zm10-7 7-4v22h-7zm10-7 7-4v29h-7z"/></svg>Supply Chain Portfolio</a>
+  `<div class="nav"><a class="logo" href="${page(0)}"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 19l7-4v15H1zm10-7 7-4v22h-7zm10-7 7-4v29h-7z"/></svg>Supply Chain Analytics Portfolio</a>
 <nav aria-label="Dashboard navigation">${["Overview", "Demand", "Inventory", "Delivery", "Freight", "Network"].map((l, i) => `<a href="${page(i)}" ${i === project ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
 <a class="source" href="${project ? docs(project) : repo}">GitHub ↗</a></div>`;
 $("footer").innerHTML =
